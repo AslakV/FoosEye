@@ -14,7 +14,7 @@ No AI and no trained models: only geometry, colours and rules. It runs offline.
     python run.py match.mp4 --start 600 --seconds 120 --save out.mp4
     python run.py --list                            which cameras are there?
 
-Keys in the window: `q` quit, `p` pause, `c` find the table again, `r` show the rod statistics so far, `g` another goalie has taken over.
+Keys in the window: `q` quit, `p` pause, `c` find the table again, `r` show the rod statistics so far, `g` another goalie has taken over, `s` another shooter has taken over.
 
 Every run writes these files to the folder `results`:
 
@@ -25,7 +25,10 @@ Every run writes these files to the folder `results`:
 | `..._match1_goals.png` | where the goals went in, with the way of the ball |
 | `..._rods.csv` | one line for each rod in each match and each game, for a spreadsheet |
 | `..._summary.txt` / `.json` | all matches together, and the practice in between |
-| `..._goalie_red_1.txt` / `.png` / `.json` | habits of a goalie and what to shoot at, see "Reading the goalie" |
+| `..._goalie_red_1.txt` / `.png` / `.json` | habits and scores of a goalie and what to shoot at, see "Reading the goalie" |
+| `..._shooter_blue_1.txt` / `.png` / `.json` | where the shots of a 3-rod went, why they failed, and how well the shooter reads the goalie, see "Reading the shooter" |
+| `..._shots.csv` | one line for every shot of the 3-rods: when, where, goal or why not, and which spot was the best at that moment |
+| `..._possessions.npz` | where ball and defenders were in every possession of the 3-rods, so that all of this can be worked out again without the video (`foos.goalie.load`) |
 | `..._events.csv` / `.json` | every shot, pass, goal, catch and stop (`.json` also has the way of the ball in metres) |
 
 ## Cameras
@@ -151,6 +154,7 @@ while the 3-rod has the ball.
 
 | Part | What it says |
 |---|---|
+| scores | goal coverage, hard to read, race, total, and whether the goalie adapts, see below |
 | how often is each spot open | five spots, 1 = post nearest to the shooter ... 5 = far post, with the range that chance leaves |
 | and when | the same for 0-3, 3-6, 6-9, 9-12 and 12-16 s. `*` = more than chance (the same possessions, started at random moments) |
 | when the 2-rod changes its man | where the goalkeeper goes, what is open in the half second after it, what is seen just before it |
@@ -159,9 +163,32 @@ while the 3-rod has the ball.
 | what to look for | the clearest signs that a spot will be open. Found in one half of the possessions, tried in the other half |
 | how easy to read | open goals for a shooter who shoots anywhere / at the weakest spot / at the widest hole / knows the habits. Always on possessions that were not used for learning |
 
+**Scores**: 0 to 100. 50 is the average of the 21 goalies measured so far, 15 points are one step by which goalies really differ
+(`SCALE` in the file). With few possessions a score stays closer to 50, and the range behind it is wide. From 12 possessions on.
+
+| Score | What is counted | How sure? (the same goalie in two halves, 1 = the same) |
+|---|---|---|
+| Goal coverage | share of the goal that is closed while the shooter waits. Spots count by how often they are shot at (20, 19, 17, 17, 27 % for 1 to 5), so posts weigh more | 0.91 |
+| Hard to read | how much more open goal a shooter gets who knows the habits, compared with shooting anywhere. Less is better: the timing is more random | 0.87 |
+| Race | how far goalkeeper and 2-rod are carried towards the shot 0.27 s after the ball starts to run, on top of the usual movement. Joins how often, how early and how fast | 0.72 |
+| Total | how often the goal is closed for a shooter who knows this goalie | from the three others |
+| Adaption | is a spot that lately got twice its share of the shots closed more? In points, with what luck alone gives. **Not a score yet**: over all goalies 0.0 points, luck gives up to 1.2 | cannot be told |
+
+None of the scores goes together clearly with fewer goals yet (6 to 52 shots for each goalie, the shooters differ too).
+
 How a spot is judged: a ball going straight in must pass the 2-rod and the goalkeeper without touching a foot. The ball gets there after
 0.3 s from seeing the hole to starting (a player's estimate, `SEE` in the file), 0.075 s + 1.05 s per metre of sideways run (measured on 201 shots) and 0.02 / 0.045 s of flight. Against a goalie who clearly races,
 every one of the earlier answers to a shot is played against every possible shot, and the share that leaves the spot open counts.
+
+All graphs, one sheet for each of the 21 goalies and all numbers: **[analysis/goalie-analysis.md](analysis/goalie-analysis.md)**
+
+![How often each spot is open, by seconds](analysis/pictures/g_open.png)
+
+![Open goal for five kinds of shooters](analysis/pictures/g_habits.png)
+
+![Movement towards the shot after the ball starts to run](analysis/pictures/g_race.png)
+
+![Scores of all 21 goalies](analysis/pictures/g_scores.png)
 
 What was measured (five videos, 868 possessions, 106 minutes, 21 goalies with enough material):
 
@@ -172,15 +199,58 @@ What was measured (five videos, 868 possessions, 106 minutes, 21 goalies with en
 | Open goal: shooting anywhere / weakest spot / widest hole seen / knowing the habits / and waiting for the best moments | 47 / 63 / 64 / 69 / 77 % |
 | ... habits better than the widest hole | for 18 of 21 goalies |
 | Does the forecast say which spot is open when a real shot is hit? | yes, but weakly: 0.62 (0.5 = chance, 1 = always), 600 shots |
-| **Do shots at spots with a good forecast give more goals?** | **not proven**: under 40 %: 73 of 203, 40-60 %: 85 of 215, over 60 %: 76 of 182. This can be chance |
-| Goals in the first second after a change of man | 49 % against 35 %, but compared inside each goalie only +7 points, which can be chance |
-| First 3 seconds of a possession | spots 2, 3 and 4 are 7 to 10 points more open than later; 19 of 21 goalies are more open on average |
+| **Do shots at spots with a good forecast give more goals?** | **a little**: at the best of the five spots 65 of 125 (52 %), at the others 167 of 412 (41 %). Compared inside each shooter 13 points, by luck in about 1 of 100 cases. Not yet tried by a shooter who follows it |
+| Goals in the first second after a change of man | 52 % against 41 %, but compared inside each goalie only +4 points, which can be chance |
+| First 3 seconds of a possession | spots 2, 3 and 4 are 6 to 9 points more open than later; 18 of 21 goalies are more open on average |
 | Movement towards the ball after the start of the run-up (490 shots) | nothing before 0.17 s, 6 mm after 0.2 s, 17 mm after 0.3 s |
 | When do the 10 goalies who race start? | 0.12 to 0.22 s after the ball, together 0.15 s (0.14 to 0.17). About 0.03 s must be added, because the first 4 mm of the run are not seen. For most goalies the range is too wide to tell them apart: a clear racer needs about 8 shots, others more than 25 |
 
 Limits: only straight shots count as possible, no banks and no sharp angles. The boxes over the goal say what is usual, a goalie who
 notices will change it. In the 2019 video (low camera) the near goalkeeper is out of sight, and even the stop on his rod: no report there.
-In these numbers a person decided from sleeves and gloves who was defending; the program only knows matches and `g`.
+In these numbers it was decided from sleeves and gloves in the pictures who was defending; the program only knows matches and `g`.
+
+## Reading the shooter
+
+`foos/shooter.py` looks at the same possessions from the other side. After a video or a live session there is one report for each shooter
+(from 5 possessions). A new sheet starts with a new match, when everybody has left, or with `s` while the 3-rod has the ball.
+
+| Part | What it says |
+|---|---|
+| where do the shots go, and why do they fail | shots and goals for each of the five spots. A failed shot was *already closed* (0.3 s before the ball ran, when it was decided), *closed too soon* (by normal movement before the hit), or *the goalie got there* (open when the ball began to run) |
+| does the shooter read the goalie | how much more often the chosen spots are open than shooting anywhere, by the habits of this goalie. Score as above, 50 = average of 15 shooters. Split into knowing the weak spots and choosing the moment |
+| good chances | how long before the shot one spot was likely to be open (3 of 4 times), and how many shots took such a chance |
+| learns / follows the goalie | first against second half of the shots; does the shooter go to spots that have just opened up |
+| what can a goalie learn | time until the shot, where the run starts, favourite spot, repeated spots, how quick the run-up is |
+
+All graphs, one sheet for each of the 15 shooters and all numbers: **[analysis/shooter-analysis.md](analysis/shooter-analysis.md)**
+
+![Where the shots went, and why they failed](analysis/pictures/s_map.png)
+
+![Reading the hole: 2 of 24 possible points](analysis/pictures/s_read.png)
+
+![Waiting time of every shooter](analysis/pictures/s_wait.png)
+
+![Goals by how good the chosen spot was](analysis/pictures/g_forecast.png)
+
+What was measured (562 shots by 24 players, 247 goals; about 70 balls that only got away from the rod are not counted):
+
+| What | Result |
+|---|---|
+| Goals at spot 1 / 2 / 3 / 4 / 5 | 44 / 41 / 51 / 34 / 49 %. These differences can be luck |
+| Who stopped it | 2-rod 103, goalkeeper 138, beside the goal 15, cannot be told 59 |
+| Why (241 stops that could be judged) | already closed 36 %, closed before the hit 35 %, the goalie got there 29 % |
+| Reading the hole | the chosen spots are open 2 points more often than shooting anywhere, 24 were possible. Nearly all of it comes from the place, not from the moment |
+| Good chances | 3.1 of the 7.3 s before a shot. 498 of 523 possessions had one, 63 shots took one |
+| Reading that the goalie adapts | not seen. The goalies did not adapt clearly either. Goals in the first / second half of the shots at the same goalie: 42 / 46 % |
+| Time until the shot | very personal (0.9 in two halves), 3.7 to 11 s. The clearest habit of all |
+| Favourite spot | more than luck for 3 of 15 shooters |
+| Open 0.3 s before the run-up / closed then | 44 / 44 % goals. Open / closed 0.1 s after the start: 52 / 38 % |
+
+Limits: the spot of a stopped shot is known to about 1.5 cm, so neighbours can be mixed up. The reason of a single shot is often wrong
+(a figure stood within 3 cm of the ball in 73 % of the stopped shots, 54 % would be luck). Only the totals are useful.
+
+Everything from the five videos is kept in `analysis/`: the two documents with graphs, a report, picture and `.json` for 21 goalies and 15 shooters, `goalies/scores.csv`,
+`shooters/shooters.csv`, `shooters/shots.csv` and `possessions.npz` (868 possessions).
 
 ## How it works
 
@@ -290,3 +360,4 @@ The test pictures are in `FoosEye/samples`:
     python tests/check_match.py                                   practice or match, 20 recordings
     python tests/check_start.py                                   when a match starts, 13 real starts
     python tests/check_goalie.py                                  habits of four goalies, from measured possessions
+    python tests/check_shooter.py                                 shots of two shooters and why they failed, from measured possessions

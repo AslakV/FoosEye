@@ -9,7 +9,8 @@
 
 Any camera will do. It finds the table by itself, from behind a goal, from above, from the side or from a corner.
 Keys in the window: q = quit, p = pause, c = find the table again, r = report so far,
-g = another goalie has taken over (starts a new sheet for him).
+g = another goalie has taken over (starts a new sheet), s = another shooter has taken over. Both mean the goal
+where the ball is with a 3-rod, or was last.
 """
 import argparse, csv, json, os, threading, time
 from collections import deque
@@ -18,6 +19,7 @@ from foos.session import Session
 from foos.source import Live, VideoFile, SourceError, cameras, is_live
 from foos.table import CalibrationError
 from foos.draw import screen, goal_map
+from foos import goalie, shooter
 from foos.scout import tell, sheet as goalie_sheet
 from foos.report import hit_name, summary, match_report, match_sheet, spans, inside, table
 
@@ -139,7 +141,9 @@ def main():
                 if k == ord("r") and se.matches:
                     sheet, until = match_sheet(se, se.matches[-1]), time.time() + 60
                 if k == ord("g") and se.scout:
-                    se.scout.new(se.scout.rec.now)
+                    se.scout.new(se.scout.last)
+                if k == ord("s") and se.scout:
+                    se.scout.new_shooter(se.scout.last)
                 if k == ord("q"):
                     break
         if live and o.seconds and t > o.seconds:
@@ -185,15 +189,7 @@ def save_all(se, t, base):
         save_match(se, m, base)
     if not se.matches and se.goals:
         cv2.imwrite(base + "_goals.png", goal_map([e for e in log if e["kind"] == "GOAL"], se.tr, os.path.basename(base)))
-    for g in se.scout.all():                                  # the goalies: habits, and what to shoot at
-        h = g.habits()
-        if h["possessions"] >= 5:
-            name = "%s_goalie_%s" % (base, g.name.replace(" ", "_"))
-            with open(name + ".txt", "w", encoding="utf-8") as fh:
-                fh.write(tell(h))
-            with open(name + ".json", "w", encoding="utf-8") as fh:
-                json.dump(h, fh, indent=1, default=float)
-            cv2.imwrite(name + ".png", goalie_sheet(h))
+    save_players(se.scout, log, base)
     text, data = summary(se, t)
     with open(base + "_rods.csv", "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(table(data))
@@ -202,6 +198,31 @@ def save_all(se, t, base):
     with open(base + "_summary.txt", "w", encoding="utf-8") as fh:
         fh.write(text)
     return text
+
+
+def save_players(scout, log, base):
+    """Both sides of every shot from the 3-rods: a report for each goalie and each shooter, and everything as tables"""
+    men, G = scout.shooters(log), scout.all()                # the shooters first: they tell where every goalie was shot at
+    A = [dict(kind="goalie", tell=tell, sheet=goalie_sheet, h=g.habits(), least=5) for g in G]
+    A += [dict(kind="shooter", tell=shooter.tell, sheet=shooter.sheet, h=m.habits(), least=5) for m in men]
+    for a in A:
+        h = a["h"]
+        if h["possessions"] >= a["least"]:
+            name = "%s_%s_%s" % (base, a["kind"], h["name"].replace(" ", "_"))
+            with open(name + ".txt", "w", encoding="utf-8") as fh:
+                fh.write(a["tell"](h))
+            with open(name + ".json", "w", encoding="utf-8") as fh:
+                json.dump(h, fh, indent=1, default=float)
+            cv2.imwrite(name + ".png", a["sheet"](h))
+    R = [r for m in men for r in m.rows()]
+    if R:
+        with open(base + "_shots.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, list(R[0]))
+            w.writeheader()
+            w.writerows(sorted(R, key=lambda r: r["seconds"]))
+    who = {id(p): m.name for m in men for p in m.p}
+    if G:
+        goalie.save(base + "_possessions.npz", sorted(((p, g.name, who.get(id(p))) for g in G for p in g.p), key=lambda r: r[0].t0))
 
 
 def describe(e):

@@ -76,7 +76,7 @@ class Session:
             self._g = 0
             old, self.scout = self.scout, Scout(self.prof, self.game.ys, tr.team)
             if old:                                          # the teams have changed sides: other goalies
-                self.scout.old = old.all()
+                self.scout.old, self.scout.old_men = old.all(), old.old_men + [m for m in old.men.values() if m.p]
         return err
 
     def find_again(self, frames):
@@ -135,6 +135,7 @@ class Session:
         self.scout.step(s)
         if any(e["kind"] in ("match started", "table left") for e in s["events"]):
             self.scout.new()
+            self.scout.new_shooter()
         q = self.shown                                       # latest shot or goal, for a few seconds
         s["replay"] = q if q and t - q["at"] < (9 if q["goal"] else 2.5) else None
         s["goals"] = self.goals

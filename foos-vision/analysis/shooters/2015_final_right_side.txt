@@ -1,0 +1,35 @@
+SHOOTER 2015 final, right side
+34 shots from the 3-rod in 41 possessions, 16 goals (47%). 6 more balls got away and are not counted.
+
+Seen from the shooter. 1 = post nearest to him, 5 = far post.
+
+WHERE DO THE SHOTS GO, AND WHY DO THEY FAIL?   (range: with other shots it could have been this)
+  place        shots  goals                   already  closed   goalie   beside   cannot   
+                                              closed   too soon got there         be told  
+  1 near post      5  4     80% (44% to 95%)  -        1        -        -        -        
+  2 near half      7  4     57% (29% to 81%)  -        1        -        -        2        
+  3 centre         8  3     38% (16% to 65%)  2        2        -        -        1        
+  4 far half       5  3     60% (27% to 86%)  -        1        -        -        1        
+  5 far post       9  2     22% (8% to 50%)   -        2        2        1        2        
+
+  Stopped by the 2-rod 4, by the goalkeeper 7, beside the goal 1, cannot be told 6.
+  Already closed = the way was closed at the time to decide (0.3 s before the ball ran). Closed too soon = it closed
+  before the hit: normal movement, bad moment. Goalie got there = open when the ball began to run, then closed.
+  One shot can be judged wrong. Look at the totals.
+
+DOES THE SHOOTER READ THE GOALIE?
+  Score  41  (32 to 50)
+  The chosen places are open -0 points more often than shooting anywhere (13 were possible).
+     from knowing the weak places of this goalie -1, from choosing the moment +1
+  Took the best of the five places 5 of 34 times (1 of 5 is luck).
+     Goals then: 4 of 5. At all other places: 12 of 29.
+  Good chances (a place that is open 3 of 4 times): 4.5 of the 10.0 s before a shot, taken in 1 of 34 shots.
+  Learns the goalie: -0 points in the first half of the shots, -0 in the second (no clear difference).
+  Follows the goalie: places that were more open than usual in the last three possessions: +1 points (no more than chance).
+
+WHAT CAN A GOALIE LEARN FROM THIS?
+  Quick run-up: score  69  (64 to 75), the ball runs 0.13 s from start to hit.
+  Shoots after 9.3 s (half of the shots between 7.9 and 10.8 s, 15% after 13 s).
+  Starts the run with the ball +4 mm from the centre (half between -10 and +14).
+  Favourite place: 5 far post, 26% of the shots (can be luck).
+  Same place twice in a row: 12% (19% would be chance), no habit.

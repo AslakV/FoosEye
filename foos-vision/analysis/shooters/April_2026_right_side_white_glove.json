@@ -1,0 +1,172 @@
+{
+ "name": "April 2026, right side, white glove",
+ "possessions": 19,
+ "shots": 14,
+ "goals": 4,
+ "enough": true,
+ "got_away": 4,
+ "spots": [
+  {
+   "spot": 1,
+   "shots": 7,
+   "goals": 3,
+   "low": 0.1864288315948942,
+   "high": 0.7105423795857898,
+   "why": {
+    "already closed": 1,
+    "closed before the hit": 2,
+    "the goalie got there": 1,
+    "beside the goal": 0,
+    "unclear": 0
+   }
+  },
+  {
+   "spot": 2,
+   "shots": 2,
+   "goals": 0,
+   "low": 0.0,
+   "high": 0.5750128824220015,
+   "why": {
+    "already closed": 1,
+    "closed before the hit": 0,
+    "the goalie got there": 1,
+    "beside the goal": 0,
+    "unclear": 0
+   }
+  },
+  {
+   "spot": 3,
+   "shots": 1,
+   "goals": 0,
+   "low": 0.0,
+   "high": 0.7301691165062297,
+   "why": {
+    "already closed": 1,
+    "closed before the hit": 0,
+    "the goalie got there": 0,
+    "beside the goal": 0,
+    "unclear": 0
+   }
+  },
+  {
+   "spot": 4,
+   "shots": 2,
+   "goals": 1,
+   "low": 0.12085198061245211,
+   "high": 0.8791480193875478,
+   "why": {
+    "already closed": 1,
+    "closed before the hit": 0,
+    "the goalie got there": 0,
+    "beside the goal": 0,
+    "unclear": 0
+   }
+  },
+  {
+   "spot": 5,
+   "shots": 2,
+   "goals": 0,
+   "low": 0.0,
+   "high": 0.5750128824220015,
+   "why": {
+    "already closed": 1,
+    "closed before the hit": 0,
+    "the goalie got there": 1,
+    "beside the goal": 0,
+    "unclear": 0
+   }
+  }
+ ],
+ "stopped": {
+  "2-rod": {
+   "already closed": 2,
+   "closed before the hit": 0,
+   "the goalie got there": 1,
+   "beside the goal": 0,
+   "unclear": 0
+  },
+  "goalkeeper": {
+   "already closed": 3,
+   "closed before the hit": 2,
+   "the goalie got there": 2,
+   "beside the goal": 0,
+   "unclear": 0
+  },
+  "beside": {
+   "already closed": 0,
+   "closed before the hit": 0,
+   "the goalie got there": 0,
+   "beside the goal": 0,
+   "unclear": 0
+  },
+  "unclear": {
+   "already closed": 0,
+   "closed before the hit": 0,
+   "the goalie got there": 0,
+   "beside the goal": 0,
+   "unclear": 0
+  }
+ },
+ "when": {
+  "p10": 3.7,
+  "p25": 4.8,
+  "p50": 5.7,
+  "p75": 9.0,
+  "p90": 10.7
+ },
+ "after_13": 0.07142857142857142,
+ "starts_at": [
+  -0.002,
+  0.008,
+  0.019
+ ],
+ "favourite": {
+  "spot": 1,
+  "share": 0.5,
+  "chance": 0.3445357142857143,
+  "sure": false
+ },
+ "again": {
+  "same": 0.15384615384615385,
+  "chance": 0.2640769230769231,
+  "sure": false,
+  "pairs": 13
+ },
+ "quick": {
+  "seconds": 0.2595238095275321,
+  "score": 32,
+  "low": 18,
+  "high": 47,
+  "raw": 0.2595
+ },
+ "reading": {
+  "shots": 13,
+  "gain": 0.09897754365808566,
+  "se": 0.07223997562140862,
+  "weak_spots": 0.08678979575677886,
+  "moment": 0.012187747901306787,
+  "possible": 0.3232269307709885,
+  "best": 5,
+  "best_goals": 2,
+  "other_goals": 1,
+  "score": 56,
+  "low": 36,
+  "high": 77,
+  "raw": 0.099,
+  "early": 0.09455619385821278,
+  "late": 0.06054215126774134,
+  "learns_se": 0.14327533876719065
+ },
+ "follow": {
+  "shots": 12,
+  "gain": -0.013666236402386006,
+  "se": 0.0550298034260134
+ },
+ "chances": {
+  "shots": 13,
+  "seconds": 4.499999999999999,
+  "of": 5.6692307692307695,
+  "had_one": 13,
+  "taken": 6
+ }
+}

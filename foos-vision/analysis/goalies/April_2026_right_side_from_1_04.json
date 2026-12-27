@@ -1,0 +1,241 @@
+{
+ "name": "April 2026, right side, from 1:04",
+ "possessions": 49,
+ "seconds": 184,
+ "enough": true,
+ "open": [
+  {
+   "spot": 1,
+   "share": 0.8469480166636479,
+   "low": 0.7904439831431944,
+   "high": 0.9022120909379576
+  },
+  {
+   "spot": 2,
+   "share": 0.38072812896214453,
+   "low": 0.312997058765494,
+   "high": 0.4464422092607472
+  },
+  {
+   "spot": 3,
+   "share": 0.21065024452092013,
+   "low": 0.1546388506998937,
+   "high": 0.2807794800230448
+  },
+  {
+   "spot": 4,
+   "share": 0.3886976996920848,
+   "low": 0.3345858670857455,
+   "high": 0.4519083095522554
+  },
+  {
+   "spot": 5,
+   "share": 0.7422568375294331,
+   "low": 0.6680185390139501,
+   "high": 0.8059747403914329
+  }
+ ],
+ "when": [
+  {
+   "start": 0,
+   "end": 3,
+   "possessions": 49,
+   "share": [
+    0.844,
+    0.36,
+    0.208,
+    0.436,
+    0.779
+   ],
+   "unusual": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "start": 3,
+   "end": 6,
+   "possessions": 37,
+   "share": [
+    0.853,
+    0.396,
+    0.229,
+    0.304,
+    0.689
+   ],
+   "unusual": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "start": 6,
+   "end": 9,
+   "possessions": 5,
+   "share": [
+    0.847,
+    0.674,
+    0.121,
+    0.153,
+    0.447
+   ],
+   "unusual": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "start": 9,
+   "end": 12,
+   "possessions": 0,
+   "share": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "unusual": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "start": 12,
+   "end": 16,
+   "possessions": 0,
+   "share": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "unusual": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ ],
+ "moves": {
+  "goalie_still": 0.6524180402101069,
+  "man_still": 0.5805107770331461,
+  "together": 0.37357095927189443,
+  "changes_per_10s": 0.2716899112479623,
+  "side_by_side": 0.7456982430719072,
+  "apart": 0.10251765984423111,
+  "behind": 0.15178409708386162
+ },
+ "change": [],
+ "before_change": [],
+ "race": {
+  "shots": 38,
+  "during_run_mm": -1.6524848591375456,
+  "after_mm": 2.4740947407521796,
+  "z": [
+   -0.6,
+   0.8
+  ]
+ },
+ "trap": [],
+ "reads": [
+  {
+   "signs": "man of the 2-rod: far, 2-rod moves: near, ball: middle",
+   "rule": [
+    5,
+    9,
+    20
+   ],
+   "spot": 1,
+   "open": 0.9651162790697675,
+   "possessions": 26,
+   "seconds": 6,
+   "usually": 0.836804926643724
+  },
+  {
+   "signs": "man of the 2-rod: far, 2-rod moves: not, ball: near",
+   "rule": [
+    5,
+    10,
+    19
+   ],
+   "spot": 1,
+   "open": 0.9657794676806084,
+   "possessions": 14,
+   "seconds": 11,
+   "usually": 0.836804926643724
+  },
+  {
+   "signs": "man of the 2-rod: middle, goalkeeper moves: not, ball: near",
+   "rule": [
+    4,
+    7,
+    19
+   ],
+   "spot": 5,
+   "open": 0.950207468879668,
+   "possessions": 27,
+   "seconds": 17,
+   "usually": 0.7170802390871219
+  }
+ ],
+ "reads_held": 0.8863263319531125,
+ "average": 0.5040753486687194,
+ "test": {
+  "any_spot": 0.504,
+  "same_spot": 0.837,
+  "widest_hole": 0.858,
+  "habits": 0.899,
+  "habits_best_moments": 0.919
+ },
+ "scores": {
+  "cover": {
+   "score": 40,
+   "low": 37,
+   "high": 44,
+   "raw": 0.456
+  },
+  "random": {
+   "score": 20,
+   "low": 16,
+   "high": 23,
+   "raw": 0.385
+  },
+  "race": {
+   "score": 38,
+   "low": 29,
+   "high": 47,
+   "raw": 2.1666,
+   "goes": 0.34210526315789475,
+   "usual": 0.21929824561403508,
+   "shots": 38
+  },
+  "total": {
+   "score": 22,
+   "low": 19,
+   "high": 25,
+   "raw": 0.8901
+  },
+  "adaption": {
+   "closer": 0.025401224860854294,
+   "chance": 0.06125158121580392,
+   "shots": 34,
+   "seen": false
+  }
+ }
+}

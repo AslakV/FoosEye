@@ -1,7 +1,8 @@
 """What the goalie analysis says, in words, as a picture, and live over the goal."""
 import cv2
 import numpy as np
-from .goalie import DEFENDERS, ENOUGH, NAMES, SPOTS, Goalie, Recorder, room
+from .goalie import DEFENDERS, ENOUGH, NAMES, SPOTS, Goalie, Recorder, in_points, room
+from .shooter import Shooter, results
 
 GREEN, SAND = (85, 138, 47), (78, 154, 211)                  # FoosEye colours, as blue-green-red
 
@@ -21,6 +22,16 @@ def tell(h):
         return "\n".join(o + ["Too little to say anything."])
     if not h["enough"]:
         o.append("Fewer than %d times: take all of this as a first guess." % ENOUGH)
+    q = h.get("scores")
+    if q:
+        r, a = q["race"], q["adaption"]
+        o += ["", "SCORES   (0 to 100, 50 = the average goalie. In brackets: with other possessions it would have been in here)",
+              "  Goal coverage   %s   closed %s of the time, places that are shot at more count more" % (in_points(q["cover"]), _pc(q["cover"]["raw"])),
+              "  Hard to read    %s   knowing the habits gives a shooter %.0f points more open goal" % (in_points(q["random"]), 100 * q["random"]["raw"])]
+        o.append("  Race            %s" % in_points(r) + ("   %+.0f mm towards the shot after 0.27 s, clearly goes along on %s of %d shots (%s would be chance)" % (r["raw"], _pc(r["goes"]), r["shots"], _pc(r["usual"])) if r["score"] is not None else ""))
+        o.append("  Adaption          -" + ("  too few shots to tell" if a is None else "  a place that got twice its share of the shots is then closed %+.0f points more. By luck alone up to %.0f: %s" % (
+            100 * a["closer"], 100 * a["chance"], "this goalie adapts." if a["seen"] and a["closer"] > 0 else "not seen (yet).")))
+        o.append("  Total           %s   a shooter who knows this goalie finds the goal open %s of the time" % (in_points(q["total"]), _pc(q["total"]["raw"])))
     o += ["", "Near = the side of the shooting player. 1 = post nearest to him, 5 = far post.", "",
           "HOW OFTEN IS EACH SPOT OPEN?   (range: with other possessions it could have been this)"]
     for q in h["open"]:
@@ -120,6 +131,22 @@ def sheet(h, w=900):
             cv2.rectangle(im, (x, yy + 4), (x + int(230 * t[k]), yy + 14), SAND if k.startswith("habits") else (120, 110, 100), -1)
             txt(n, x, yy, .42)
             txt(_pc(t[k]), x + 195, yy, .42)
+    q = h.get("scores")
+    if q:
+        txt("Scores  (50 = average)", x, 336, .45, (200, 190, 180))
+        for i, (n, k) in enumerate((("Goal coverage", "cover"), ("Hard to read", "random"), ("Race", "race"), ("Total", "total"))):
+            yy, v = 362 + i * 36, q[k]
+            txt(n, x, yy, .42)
+            if v["score"] is None:
+                txt("-", x + 195, yy, .42)
+                continue
+            at = lambda p: x + int(2.3 * p)
+            cv2.rectangle(im, (x, yy + 6), (at(100), yy + 14), (45, 38, 32), -1)
+            cv2.rectangle(im, (at(v["low"]), yy + 6), (at(v["high"]), yy + 14), (95, 84, 74), -1)
+            cv2.rectangle(im, (at(v["score"]) - 2, yy + 4), (at(v["score"]) + 2, yy + 16), SAND, -1)
+            txt(str(v["score"]), x + 195, yy, .5, (243, 237, 230), 2)
+        a = q["adaption"]
+        txt("Adaption: " + ("too few shots" if a is None else "seen" if a["seen"] and a["closer"] > 0 else "not seen yet"), x, 510, .42)
     y = 528
     txt("What to look for", 24, y, .6, SAND, 2)
     for q in h["reads"]:
@@ -152,11 +179,33 @@ def side_of(rod):
 
 
 class Scout:
-    """Watches both goalies while the game goes on. step(s) after every picture; s["scout"] is what the screen shows."""
+    """Watches both goalies and both shooters while the game goes on. step(s) after every picture; s["scout"] is what the
+    screen shows."""
     def __init__(self, prof, ys, team):
         self.rec, self.team, self.no = Recorder(prof, ys), team, {5: 0, 2: 0}
         self.old, self.now = [], {}
+        self.old_men, self.men, self.man_no = [], {}, {5: 0, 2: 0}
+        self.last = 5                                        # the 3-rod that had the ball last
         self.new()
+        self.new_shooter()
+
+    def new_shooter(self, rod=None):
+        """Another person shoots now (new match, everybody left, or key s)"""
+        for r in (5, 2) if rod is None else (rod,):
+            m = self.men.get(r)
+            if m is None or m.p:
+                if m:
+                    self.old_men.append(m)
+                self.man_no[r] += 1
+                self.men[r] = Shooter("%s %d" % (self.team["L" if side_of(r) == "R" else "R"], self.man_no[r]))
+
+    def shooters(self, log):
+        """All shooters. log: the events of the game, they tell which shots were goals"""
+        S = [m for m in self.old_men + list(self.men.values()) if m.p]
+        for m in S:
+            results(m.p, log)
+            m.shots()                                        # also tells the goalies where they were shot at
+        return S
 
     def new(self, rod=None):
         """Another person defends now (new match, everybody left, or key g): start with an empty sheet"""
@@ -173,7 +222,9 @@ class Scout:
         p = self.rec.step(s)
         if p is not None:
             self.now[rod].add(p)
+            self.men[rod].add(p, self.now[rod])
         rod = self.rec.now
+        self.last = rod or self.last
         s["scout"] = None
         if rod is None or s.get("repeat"):
             return p

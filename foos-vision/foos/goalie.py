@@ -7,7 +7,7 @@ Everything is seen from the shooter: 1 = post nearest to him ... 3 = centre ... 
 A "possession" is one time the 3-rod holds the ball.
 
   Recorder   collects the possessions, picture by picture, live or from a video
-  Goalie     what is known about one goalie: habits, best reads, and the forecast for right now
+  Goalie     what is known about one goalie: habits, best reads, scores, and the forecast for right now
 """
 from collections import deque
 from itertools import combinations
@@ -24,6 +24,9 @@ SIDE = .03                                                   # m from the centre
 MOVES = .15                                                  # m/s: slower counts as standing still
 STOP = .258                                                  # m from the goalkeeper to the rubber stop on his rod
 ENOUGH = 12                                                  # possessions before habits are worth telling
+SHOTS = np.array([.20, .19, .17, .17, .27])                  # where shots go: 635 shots of the 3-rods in five videos
+# the 21 goalies of these videos: average, and how far goalies really differ. A score of 50 is average, 65 is one such step better
+SCALE = dict(cover=(.477, .032), random=(.210, .084), race=(16.2, 15.1), total=(.683, .110))
 DEFENDERS = {5: (6, 7), 2: (1, 0)}                           # 3-rod with the ball -> 2-rod and goalkeeper against it
 
 
@@ -45,11 +48,14 @@ def hidden_keeper(bright, xs, travel=.076):
 # ---------------------------------------------------------------------------------------------------- collecting
 class Possession:
     """One time that a 3-rod held the ball. t: seconds since it got it. g, m: goalkeeper and both men. b: ball."""
-    def __init__(self, rod, t0, t, g, m, b, shot=False, end=None, hit=None):
+    def __init__(self, rod, t0, t, g, m, b, shot=False, end=None, hit=None, way=(), last=None):
         self.rod, self.t0, self.shot = rod, t0, shot
+        self.way = list(way)                                 # the ball after the hit where it was seen: (t, across, forward from the 3-rod)
+        self.spot = self.goal = self.entry = None            # where the shot went (0-4) and whether it was a goal: see shooter.judge
         self.t, self.g, self.m, self.b = (np.asarray(v, float) for v in (t, g, m, b))
         self.end = self.t[-1] if end is None else end        # when the run-up to the shot began, or the ball was lost
         self.hit = self.end + .13 if hit is None else hit    # when the ball left the 3-rod
+        self.last = self.hit if last is None else last       # when it was last seen at the 3-rod
 
     @property
     def slide(self):
@@ -67,7 +73,7 @@ class Recorder:
         self.off = [(np.arange(r["figures"]) - (r["figures"] - 1) / 2) * r["pitch"] for r in prof["rods"]]
         self.reach = np.sqrt(prof["foot_length"] ** 2 - (prof["rod_height"] - self.rb) ** 2) + .012 + self.rb
         self.now, self.rows, self.before = None, [], deque(maxlen=60)
-        self.away = 0
+        self.away, self.tail = 0, None
 
     def row(self, s, rod):
         """goalkeeper, both men, ball: from the shooter's view"""
@@ -77,12 +83,21 @@ class Recorder:
         b, q = s["ball"], s["rods"]
         held = [bool(q[i].get("hand")) for i in (two, one)]
         known = all(q[i].get("known", True) for i in (two, one))
-        return (s["t"], e * q[one]["feet"][0], m[0], m[1], e * b["x"] if b["seen"] else np.nan, *held, q[rod]["turn"], known)
+        return (s["t"], e * q[one]["feet"][0], m[0], m[1], e * b["x"] if b["seen"] else np.nan, *held, q[rod]["turn"], known, self.ahead(b, rod))
+
+    def ahead(self, b, rod):
+        """how far the ball is in front of the 3-rod"""
+        return (b["y"] - self.ys[rod]) * (-1 if rod == 5 else 1) if b["seen"] else np.nan
 
     def step(self, s):
         if s.get("repeat"):
             return None
-        b, t, done = s["ball"], s["t"], None
+        b, t, done, q = s["ball"], s["t"], None, self.tail
+        if q is not None:                                    # the ball is still on its way after the hit
+            if t - q.t0 > q.last + .8:
+                self.tail = None
+            elif b["seen"]:
+                q.way.append((t - q.t0, (1 if q.rod == 5 else -1) * b["x"], self.ahead(b, q.rod)))
         at = next((k for k in (5, 2) if b["seen"] and abs(b["y"] - self.ys[k]) <= self.reach), None)
         if self.now is not None:
             self.rows.append(self.row(s, self.now))
@@ -91,7 +106,7 @@ class Recorder:
             else:
                 self.away += b["seen"]
                 if self.away > 3 or t - self.rows[self.last - 1][0] > 1.0:
-                    done = self.finish()
+                    done = self.tail = self.finish()
         if self.now is None and at is not None:
             self.now, self.away = at, 0
             self.rows = [self.row(q, at) for q in self.before if t - q["t"] < .5] + [self.row(s, at)]
@@ -116,8 +131,9 @@ class Recorder:
         hit = q[last - 1, 0] - t0
         late = np.abs(q[:, 0] - q[last - 1, 0]) < .28
         ok = q[:, 8] > 0
+        out = seen & (q[:, 0] > q[last - 1, 0] - .06)
         return Possession(rod, t0, T - t0, at(q[:, 1], ok), np.c_[at(q[:, 2], ok), at(q[:, 3], ok)], b, shot=bool(np.ptp(q[late, 7]) > 45),
-                          end=run_up(q[seen, 0] - t0, q[seen, 4], hit), hit=hit)
+                          end=run_up(q[seen, 0] - t0, q[seen, 4], hit), hit=hit, way=zip(q[out, 0] - t0, q[out, 4], q[out, 9]))
 
 
 def run_up(t, b, end):
@@ -221,6 +237,20 @@ def in_words(rule):
 
 
 # ---------------------------------------------------------------------------------------------------- one goalie
+def points(x, se, mu, sd, better=1):
+    """A score: 50 = average, 15 points for every step sd that people really differ. The less sure (se), the closer to 50."""
+    if not np.isfinite(x + se):
+        return dict(score=None, raw=None)
+    trust = sd ** 2 / (sd ** 2 + se ** 2)
+    v, r = 50 + 15 * better * trust * (x - mu) / sd, 1.645 * 15 * np.sqrt(1 - trust)
+    v, lo, hi = (round(float(np.clip(q, 0, 100))) for q in (v, v - r, v + r))
+    return dict(score=v, low=lo, high=hi, raw=round(float(x), 4))
+
+
+def in_points(q):
+    return "%3d  (%d to %d)" % (q["score"], q["low"], q["high"]) if q and q.get("score") is not None else "  -  too little to say"
+
+
 class Goalie:
     def __init__(self, name=""):
         self.name, self.p, self._n, self._ans = name, [], 0, (-1, None)
@@ -405,6 +435,7 @@ class Goalie:
         out["trap"] = [dict(spot=i + 1, stands_open=out["open"][i]["share"], open_on_arrival=float(y[i])) for i in range(5) if races and out["open"][i]["share"] - y[i] > .15]
         out["reads"], out["reads_held"], out["average"] = self.reads()
         out["test"] = self.test()
+        out["scores"] = self.scores()
         return out
 
     def race(self, P=None, rng=None):
@@ -441,6 +472,115 @@ class Goalie:
         b = [x for x in b if np.isfinite(x)]
         t = begins(D)
         return dict(starts=float(t), starts_low=float(np.percentile(b, 5)), starts_high=float(np.percentile(b, 95))) if np.isfinite(t) and len(b) > 200 else {}
+
+    # ------------------------------------------------------------ scores
+    def cover(self, P=None):
+        """Goal coverage: share of the goal that is closed, where places that are shot at more often count more"""
+        a, n = [], []
+        for p in P or self.p:
+            i = (p.t > .3) & (p.t < p.end)
+            if i.sum() >= 10:
+                a.append(((room(p.g, p.m, SPOTS)[i] <= 0) * SHOTS).sum(1).mean())
+                n.append(i.sum())
+        return float(np.average(a, weights=n)) if a else np.nan
+
+    def known(self, P=None, moments=1200, reps=3, seed=0):
+        """How much does it help to know this goalie? -> open goal for a shooter who shoots anywhere, and what the habits add to it.
+        Tried on possessions that were not used for learning, and always learned from the same number of moments: only so
+        can goalies be compared."""
+        B = []
+        for p in P or self.p:
+            i, y = self._moments(p)
+            if len(i) >= 10:
+                B.append((picture(p)[i], y))
+        if len(B) < 4:
+            return np.nan, np.nan
+        rng, r, n = np.random.default_rng(seed), [], min(5, len(B))
+        for _ in range(reps):
+            f = rng.permutation(len(B)) % n
+            for k in range(n):
+                X, Y = (np.concatenate([b[j] for b, q in zip(B, f) if q != k]) for j in (0, 1))
+                j = rng.choice(len(X), min(moments, len(X)), replace=False)
+                for b, q in zip(B, f):
+                    if q == k:
+                        y, pr = b[1][::2], self.forecast(b[0][::2], (X[j], Y[j]), k=25)
+                        if pr is None:
+                            return np.nan, np.nan
+                        r.append((len(y), y.mean(), y[np.arange(len(y)), pr.argmax(1)].mean()))
+        r = np.array(r)
+        a, b = (r[:, 1:] * r[:, :1]).sum(0) / r[:, 0].sum()
+        return float(a), float(b - a)
+
+    def chase(self, P=None):
+        """The race: how far (mm) goalkeeper and man are carried towards the shot 0.27 s after the ball began to run, more than
+        they move anyway. And on how many of the shots he clearly goes along, with the share that looks so by chance."""
+        rng, D, go, usual = np.random.default_rng(0), [], [], []
+        for p, j, d in self.runs(P):
+            U = np.array([self._moved(p, int(a), d) for a in rng.integers(6, max(7, j - 8), 12)])
+            q, U = self._moved(p, j, d) - U.mean(0), U - U.mean(0)
+            D.append(1000 * (q[8] - q[3]).mean())
+            go.append(q.max(1)[9] - q.max(1)[3] > .02)
+            usual += [u.max(1)[9] - u.max(1)[3] > .02 for u in U]
+        return (float(np.mean(D)), float(np.mean(go)), float(np.mean(usual)), len(D)) if len(D) >= 5 else (np.nan, np.nan, np.nan, len(D))
+
+    def adaption(self, half=4, pause=1500, seed=0):
+        """Is a spot closed more after it was shot at often? In points of closed time, for a spot that lately got twice its usual
+        share of the shots. chance: the same shots in another order (95 of 100 are smaller than this). Needs p.spot."""
+        C = []
+        for p in self.p:
+            i = (p.t > .3) & (p.t < p.end)
+            C.append((room(p.g, p.m, SPOTS)[i] <= 0).mean(0) if i.sum() >= 20 else np.full(5, np.nan))
+        seq = np.array([-1 if p.spot is None else p.spot for p in self.p])
+        at = np.where(seq >= 0)[0]
+        if len(at) < 8:
+            return None
+        C = np.array(C) - np.nanmean(C, 0)
+        base = np.bincount(seq[at], minlength=5) / len(at)
+
+        def slope(seq):
+            w, X, Y = np.zeros(5), [], []
+            for k, p in enumerate(self.p):
+                if k and p.t0 - self.p[k - 1].t0 > pause:
+                    w[:] = 0
+                if w.sum() > 1.5 and np.isfinite(C[k]).all():
+                    X.append(w / w.sum() - base)
+                    Y.append(C[k])
+                if seq[k] >= 0:
+                    w *= .5 ** (1 / half)
+                    w[seq[k]] += 1
+            if len(X) < 8:
+                return np.nan
+            X = np.array(X) - np.mean(X, 0)
+            return (X * np.array(Y)).sum() / max((X ** 2).sum(), 1e-9)
+        rng, a, null = np.random.default_rng(seed), slope(seq), []
+        for _ in range(200):
+            q = seq.copy()
+            q[at] = seq[rng.permutation(at)]
+            null.append(slope(q))
+        if not np.isfinite(a):
+            return None
+        mid, wide = np.mean(null), 1.645 * np.std(null)
+        return dict(closer=float(.2 * (a - mid)), chance=float(.2 * wide), shots=len(at), seen=bool(abs(a - mid) > 1.2 * wide))
+
+    def scores(self):
+        """Points from 0 to 100, 50 = the average of the goalies measured so far. Few possessions pull a score towards 50.
+        low, high: with other possessions it would have been in here 9 times out of 10."""
+        P = [p for p in self.p if len(self._moments(p)[0]) >= 10]
+        if len(P) < ENOUGH:
+            return None
+
+        def raw(P, reps=3):
+            a, gain = self.known(P, reps=reps)
+            return np.array([self.cover(P), gain, self.chase(P)[0], a + gain])
+        x = raw(P)
+        J = np.array([raw([p for k, p in enumerate(P) if k % 6 != j], 2) for j in range(6)])       # leave a sixth out, six times
+        se = np.sqrt(5 / 6 * ((J - J.mean(0)) ** 2).sum(0))
+        out = {}
+        for i, (k, better) in enumerate((("cover", 1), ("random", -1), ("race", 1), ("total", -1))):
+            out[k] = points(x[i], se[i], *SCALE[k], better)
+        out["race"].update(zip(("goes", "usual", "shots"), self.chase(P)[1:]))
+        out["adaption"] = self.adaption()
+        return out
 
     def reads(self, how_many=3):
         """The clearest signs that a spot will be open. -> rules, how well such rules held on possessions not used to find them, usual share"""
@@ -492,3 +632,28 @@ class Goalie:
         got = np.array(got)
         v = (got[:, 1:] * got[:, :1]).sum(0) / got[:, 0].sum()
         return dict(zip(("any_spot", "same_spot", "widest_hole", "habits", "habits_best_moments"), (round(float(x), 3) for x in v)))
+
+
+# ---------------------------------------------------------------------------------------------------- keeping them
+def save(path, rows):
+    """All possessions in one small file, so that they can be looked at again without the video. rows: (possession, goalie, shooter)"""
+    P = [r[0] for r in rows]
+    small = lambda v: np.round(np.clip(v, -3.2, 3.2) * 1e4).astype(np.int16)                    # a tenth of a millimetre is enough
+    way = np.concatenate([np.zeros((0, 3))] + [np.array(p.way, float).reshape(-1, 3) for p in P])
+    np.savez_compressed(path, names=np.array([[r[1] or "", r[2] or ""] for r in rows]).reshape(-1, 2),
+                        head=np.array([(p.rod, p.t0, p.t[0], len(p.t), p.end, p.hit, p.last, p.shot, -1 if p.goal is None else p.goal, np.nan if p.entry is None else p.entry, len(p.way))
+                                       for p in P], float).reshape(-1, 11),
+                        track=small(np.concatenate([np.zeros((0, 4))] + [np.c_[p.g, p.m, p.b] for p in P])), way=small(way[:, 1:]), way_t=way[:, 0].astype(np.float32))
+
+
+def load(path):
+    """-> list of (possession, goalie, shooter)"""
+    z, out, a, b = np.load(path), [], 0, 0
+    track, way, names = z["track"] / 1e4, np.c_[z["way_t"].astype(float), z["way"] / 1e4], z["names"]
+    for (rod, t0, first, n, end, hit, last, shot, goal, entry, w), (g, s) in zip(z["head"], names):
+        q, a = track[a:a + int(n)], a + int(n)
+        p = Possession(int(rod), t0, first + np.arange(int(n)) / HZ, q[:, 0], q[:, 1:3], q[:, 3], bool(shot), end, hit, [tuple(v) for v in way[b:b + int(w)]], last)
+        b += int(w)
+        p.goal, p.entry = None if goal < 0 else bool(goal), None if np.isnan(entry) else entry
+        out.append((p, str(g), str(s)))
+    return out

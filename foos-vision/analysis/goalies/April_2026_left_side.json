@@ -1,0 +1,304 @@
+{
+ "name": "April 2026, left side",
+ "possessions": 103,
+ "seconds": 633,
+ "enough": true,
+ "open": [
+  {
+   "spot": 1,
+   "share": 0.7517205148410823,
+   "low": 0.7107146747455886,
+   "high": 0.7960313104197155
+  },
+  {
+   "spot": 2,
+   "share": 0.3621224060940373,
+   "low": 0.3240426729331827,
+   "high": 0.3995914132626768
+  },
+  {
+   "spot": 3,
+   "share": 0.3012345679012346,
+   "low": 0.25867510107918956,
+   "high": 0.35138852480776794
+  },
+  {
+   "spot": 4,
+   "share": 0.4897819805621224,
+   "low": 0.4468274718566944,
+   "high": 0.5309408556773084
+  },
+  {
+   "spot": 5,
+   "share": 0.7445757814552141,
+   "low": 0.7115192258135672,
+   "high": 0.778671955650191
+  }
+ ],
+ "when": [
+  {
+   "start": 0,
+   "end": 3,
+   "possessions": 103,
+   "share": [
+    0.668,
+    0.353,
+    0.365,
+    0.577,
+    0.783
+   ],
+   "unusual": [
+    true,
+    false,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "start": 3,
+   "end": 6,
+   "possessions": 75,
+   "share": [
+    0.809,
+    0.39,
+    0.244,
+    0.41,
+    0.721
+   ],
+   "unusual": [
+    false,
+    false,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "start": 6,
+   "end": 9,
+   "possessions": 45,
+   "share": [
+    0.813,
+    0.302,
+    0.304,
+    0.429,
+    0.684
+   ],
+   "unusual": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "start": 9,
+   "end": 12,
+   "possessions": 26,
+   "share": [
+    0.769,
+    0.379,
+    0.32,
+    0.472,
+    0.716
+   ],
+   "unusual": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "start": 12,
+   "end": 16,
+   "possessions": 8,
+   "share": [
+    0.763,
+    0.34,
+    0.25,
+    0.63,
+    0.769
+   ],
+   "unusual": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ ],
+ "moves": {
+  "goalie_still": 0.4854215918045705,
+  "man_still": 0.43656422379826637,
+  "together": 0.5116248591934976,
+  "changes_per_10s": 0.7092198581560284,
+  "side_by_side": 0.7379038613081166,
+  "apart": 0.13217756763856053,
+  "behind": 0.12991857105332283
+ },
+ "change": [
+  {
+   "slides": "near",
+   "times": 21,
+   "goalie_before": [
+    6,
+    7,
+    8
+   ],
+   "goalie_after": [
+    6,
+    10,
+    5
+   ],
+   "open_after": [
+    0.832,
+    0.44,
+    0.41,
+    0.557,
+    0.451
+   ],
+   "wait": [
+    0.2,
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "slides": "far",
+   "times": 24,
+   "goalie_before": [
+    10,
+    12,
+    2
+   ],
+   "goalie_after": [
+    5,
+    11,
+    8
+   ],
+   "open_after": [
+    0.67,
+    0.343,
+    0.436,
+    0.596,
+    0.667
+   ],
+   "wait": [
+    0.4,
+    1.2,
+    6.2
+   ]
+  }
+ ],
+ "before_change": [
+  {
+   "sign": "2-rod moves: far",
+   "before_change": 0.7111111111111111,
+   "usually": 0.4251012145748988,
+   "n": 45
+  }
+ ],
+ "race": {
+  "shots": 55,
+  "starts": 0.15833333333333333,
+  "starts_low": 0.0,
+  "starts_high": 0.20125,
+  "during_run_mm": -2.786847513663949,
+  "after_mm": 13.529173222382875,
+  "z": [
+   -0.9,
+   4.1
+  ]
+ },
+ "trap": [],
+ "reads": [
+  {
+   "signs": "goalkeeper: far, man of the 2-rod: middle, time: 3-6 s",
+   "rule": [
+    2,
+    4,
+    16
+   ],
+   "spot": 1,
+   "open": 0.910873882820258,
+   "possessions": 36,
+   "seconds": 18,
+   "usually": 0.7231356763315807
+  },
+  {
+   "signs": "goalkeeper: far, man of the 2-rod: middle, time: 0-3 s",
+   "rule": [
+    2,
+    4,
+    15
+   ],
+   "spot": 1,
+   "open": 0.9119600567999634,
+   "possessions": 33,
+   "seconds": 13,
+   "usually": 0.7231356763315807
+  },
+  {
+   "signs": "goalkeeper: far, 2-rod moves: far, time: 0-3 s",
+   "rule": [
+    2,
+    11,
+    15
+   ],
+   "spot": 1,
+   "open": 0.8972967438050379,
+   "possessions": 34,
+   "seconds": 9,
+   "usually": 0.7231356763315807
+  }
+ ],
+ "reads_held": 0.8739885428358578,
+ "average": 0.4986793623705542,
+ "test": {
+  "any_spot": 0.499,
+  "same_spot": 0.723,
+  "widest_hole": 0.781,
+  "habits": 0.775,
+  "habits_best_moments": 0.847
+ },
+ "scores": {
+  "cover": {
+   "score": 36,
+   "low": 31,
+   "high": 40,
+   "raw": 0.4453
+  },
+  "random": {
+   "score": 36,
+   "low": 34,
+   "high": 39,
+   "raw": 0.2866
+  },
+  "race": {
+   "score": 47,
+   "low": 41,
+   "high": 53,
+   "raw": 13.2193,
+   "goes": 0.4727272727272727,
+   "usual": 0.25,
+   "shots": 55
+  },
+  "total": {
+   "score": 36,
+   "low": 34,
+   "high": 39,
+   "raw": 0.7849
+  },
+  "adaption": {
+   "closer": -0.019701890761479438,
+   "chance": 0.05297752936844119,
+   "shots": 52,
+   "seen": false
+  }
+ }
+}

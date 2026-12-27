@@ -1,0 +1,58 @@
+GOALIE April 2026, right side, from 0:00
+The 3-rod had the ball 22 times against this goalie, 167 seconds that count.
+
+SCORES   (0 to 100, 50 = the average goalie. In brackets: with other possessions it would have been in here)
+  Goal coverage    56  (49 to 62)   closed 49% of the time, places that are shot at more count more
+  Hard to read     35  (26 to 43)   knowing the habits gives a shooter 31 points more open goal
+  Race             31  (19 to 43)   -8 mm towards the shot after 0.27 s, clearly goes along on 45% of 11 shots (29% would be chance)
+  Adaption          -  a place that got twice its share of the shots is then closed -0 points more. By luck alone up to 4: not seen (yet).
+  Total            37  (30 to 45)   a shooter who knows this goalie finds the goal open 79% of the time
+
+Near = the side of the shooting player. 1 = post nearest to him, 5 = far post.
+
+HOW OFTEN IS EACH SPOT OPEN?   (range: with other possessions it could have been this)
+  1 near post   50%  (45% to 54%)  ##########
+  2 near half   30%  (27% to 34%)  ######
+  3 centre      41%  (37% to 45%)  ########
+  4 far half    39%  (34% to 43%)  ########
+  5 far post    81%  (76% to 85%)  ################
+
+AND WHEN?   (* = more than chance)
+  seconds          1       2       3       4       5   times
+   0 -  3       53%     42%*    41%     40%     76%       22
+   3 -  6       48%     22%*    42%     37%     86%       20
+   6 -  9       47%     26%     38%     42%     78%       19
+   9 - 12       54%     27%     46%     32%     85%        7
+
+HOW DOES THE GOALIE MOVE?
+  Goalkeeper stands still 49% of the time, the 2-rod 52%.
+  The two move on their own.
+  Side by side as a wall 53%, a hole between them 42%, behind each other 5%.
+
+WHEN THE 2-ROD CHANGES ITS MAN   (5.7 times in 10 seconds)
+  Rod slides near (45 times, usually after 0.4 to 3.2 s): the goalkeeper is then on the near side, 32 of 45 times.
+     Open in the half second after it: 5 far post 83%.
+  Rod slides far (50 times, usually after 0.4 to 1.8 s): the goalkeeper is then on the far side, 26 of 50 times.
+     Open in the half second after it: 5 far post 75%.
+  Just before a change: goalkeeper: near (59%, usually 32%).
+  Just before a change: man of the 2-rod: middle (56%, usually 34%).
+
+DOES THE GOALIE RACE?
+  11 shots. Towards the shot: -2 mm in the first 0.13 s, -5 mm in the next 0.13 s, compared with the usual movement.
+  No clear race.
+
+WHAT TO LOOK FOR
+  2-rod moves: far, time: 3-6 s
+     -> shoot 5 far post: open 89% (usually 80%). Seen in 20 possessions.
+  goalkeeper: far, goalkeeper moves: not, 2-rod moves: not
+     -> shoot 5 far post: open 88% (usually 80%). Seen in 20 possessions.
+  man of the 2-rod: middle, 2-rod moves: far
+     -> shoot 5 far post: open 88% (usually 80%). Seen in 21 possessions.
+  Such signs, found in one half of the possessions, held 77% of the time in the other half (any spot: 48%).
+
+HOW EASY TO READ?   (share of moments with an open goal, on possessions not used for learning)
+  shoot anywhere              48%
+  always the weakest spot     80%
+  at the widest hole seen     69%
+  knowing the habits          78%
+  ... and waiting for the right moment  83%

@@ -1,0 +1,563 @@
+video,seconds,shooter,goalie,rod,waited,run_up,starts_at_mm,spot,goal,stopped_by,why,open_expected,open_average,best_spot,best_open
+20150927_iuGq5bhD6tQ,344.53,"2015 final, left side","2015 final, right side",5,7.13,0.13,-14,4,0,goalkeeper,closed before the hit,0.59,0.49,4,0.59
+20150927_iuGq5bhD6tQ,352.27,"2015 final, left side","2015 final, right side",5,7.47,0.03,-7,2,1,,,0.31,0.45,5,0.59
+20150927_iuGq5bhD6tQ,423.63,"2015 final, right side","2015 final, left side",2,15.43,0.13,13,2,1,,,0.62,0.54,2,0.62
+20150927_iuGq5bhD6tQ,437.97,"2015 final, left side","2015 final, right side",5,6.07,0.07,44,4,0,unclear,unclear,0.53,0.44,4,0.53
+20150927_iuGq5bhD6tQ,480.67,"2015 final, left side","2015 final, right side",5,14.67,0.47,-100,2,1,,,0.26,0.41,5,0.52
+20150927_iuGq5bhD6tQ,548.13,"2015 final, left side","2015 final, right side",5,14.67,0.13,-20,5,0,goalkeeper,closed before the hit,0.51,0.44,4,0.53
+20150927_iuGq5bhD6tQ,564.33,"2015 final, right side","2015 final, left side",2,9.03,0.13,-8,1,1,,,0.72,0.54,1,0.72
+20150927_iuGq5bhD6tQ,601.87,"2015 final, right side","2015 final, left side",2,9.43,0.17,9,2,0,unclear,unclear,0.61,0.56,1,0.64
+20150927_iuGq5bhD6tQ,623.2,"2015 final, right side","2015 final, left side",2,4.73,0.13,25,4,1,,,0.58,0.52,1,0.63
+20150927_iuGq5bhD6tQ,662.73,"2015 final, right side","2015 final, left side",2,12.77,0.13,8,1,0,2-rod,closed before the hit,0.74,0.55,1,0.74
+20150927_iuGq5bhD6tQ,711.53,"2015 final, left side","2015 final, right side",5,8.7,0.1,-18,1,1,,,0.46,0.43,4,0.56
+20150927_iuGq5bhD6tQ,731.23,"2015 final, right side","2015 final, left side",2,10.8,0.1,16,3,0,2-rod,already closed,0.46,0.53,1,0.69
+20150927_iuGq5bhD6tQ,783.5,"2015 final, right side","2015 final, left side",2,10.1,0.1,8,5,0,unclear,unclear,0.57,0.58,4,0.62
+20150927_iuGq5bhD6tQ,792.07,"2015 final, right side","2015 final, left side",2,7.37,0.17,-1,3,0,goalkeeper,closed before the hit,0.4,0.55,1,0.73
+20150927_iuGq5bhD6tQ,849.43,"2015 final, right side","2015 final, left side",2,7.9,0.17,15,1,1,,,0.7,0.57,1,0.7
+20150927_iuGq5bhD6tQ,866.57,"2015 final, left side","2015 final, right side",5,8.5,0.13,-13,4,0,unclear,unclear,0.63,0.46,4,0.63
+20150927_iuGq5bhD6tQ,907.27,"2015 final, right side","2015 final, left side",2,12.93,0.13,-6,5,0,unclear,unclear,0.45,0.57,2,0.68
+20150927_iuGq5bhD6tQ,962.4,"2015 final, left side","2015 final, right side",5,16.07,0.13,14,1,0,2-rod,already closed,0.49,0.44,4,0.59
+20150927_iuGq5bhD6tQ,1032.4,"2015 final, right side","2015 final, left side",2,13.27,0.13,14,3,1,,,0.44,0.54,2,0.59
+20150927_iuGq5bhD6tQ,1096.33,"2015 final, right side","2015 final, left side",2,9.53,0.13,56,2,0,unclear,unclear,0.49,0.52,4,0.66
+20150927_iuGq5bhD6tQ,1113.5,"2015 final, right side","2015 final, left side",2,9.2,0.1,-46,3,0,2-rod,already closed,0.49,0.53,1,0.67
+20150927_iuGq5bhD6tQ,1162.5,"2015 final, right side","2015 final, left side",2,2.87,0.13,-23,5,0,goalkeeper,the goalie got there,0.6,0.57,1,0.68
+20150927_iuGq5bhD6tQ,1173.67,"2015 final, right side","2015 final, left side",2,7.97,0.13,3,5,0,goalkeeper,closed before the hit,0.47,0.57,1,0.7
+20150927_iuGq5bhD6tQ,1200.1,"2015 final, left side","2015 final, right side",5,14.67,0.1,-23,4,0,goalkeeper,already closed,0.64,0.44,4,0.64
+20150927_iuGq5bhD6tQ,1228.13,"2015 final, right side","2015 final, left side",2,7.03,0.1,-71,3,0,unclear,unclear,0.44,0.51,2,0.57
+20150927_iuGq5bhD6tQ,1252.17,"2015 final, left side","2015 final, right side",5,15.1,0.17,-27,5,0,goalkeeper,already closed,0.4,0.45,4,0.57
+20150927_iuGq5bhD6tQ,1326.47,"2015 final, left side","2015 final, right side",5,9.37,0.1,-21,4,0,goalkeeper,closed before the hit,0.62,0.45,4,0.62
+20150927_iuGq5bhD6tQ,1341.13,"2015 final, right side","2015 final, left side",2,8.3,0.13,-10,5,0,goalkeeper,closed before the hit,0.46,0.53,4,0.62
+20150927_iuGq5bhD6tQ,1377.27,"2015 final, right side","2015 final, left side",2,7.7,0.13,3,5,1,,,0.41,0.58,1,0.83
+20150927_iuGq5bhD6tQ,1482.17,"2015 final, right side","2015 final, left side",2,6.87,0.1,-2,4,0,goalkeeper,closed before the hit,0.53,0.54,1,0.68
+20150927_iuGq5bhD6tQ,1511.8,"2015 final, left side","2015 final, right side",5,9.8,0.13,-68,4,1,,,0.5,0.43,1,0.51
+20150927_iuGq5bhD6tQ,1531.63,"2015 final, right side","2015 final, left side",2,10.57,0.43,-50,2,1,,,0.62,0.54,1,0.7
+20150927_iuGq5bhD6tQ,1588.2,"2015 final, right side","2015 final, left side",2,45.0,0.13,-12,4,0,unclear,unclear,0.6,0.52,1,0.63
+20150927_iuGq5bhD6tQ,1678.57,"2015 final, left side","2015 final, right side",5,7.9,0.2,56,2,0,2-rod,the goalie got there,0.36,0.45,1,0.54
+20150927_iuGq5bhD6tQ,1740.6,"2015 final, right side","2015 final, left side",2,13.07,0.13,8,4,1,,,0.59,0.57,1,0.77
+20150927_iuGq5bhD6tQ,1807.47,"2015 final, right side","2015 final, left side",2,8.03,0.13,-12,3,1,,,0.5,0.59,1,0.75
+20150927_iuGq5bhD6tQ,1825.47,"2015 final, left side","2015 final, right side",5,8.37,0.13,-75,4,0,2-rod,closed before the hit,0.5,0.43,4,0.5
+20150927_iuGq5bhD6tQ,1881.1,"2015 final, right side","2015 final, left side",2,8.33,0.13,14,2,0,goalkeeper,closed before the hit,0.62,0.51,1,0.73
+20150927_iuGq5bhD6tQ,1985.1,"2015 final, right side","2015 final, left side",2,10.73,0.1,-11,4,1,,,0.58,0.54,1,0.69
+20150927_iuGq5bhD6tQ,2017.27,"2015 final, right side","2015 final, left side",2,9.77,0.13,62,3,1,,,0.44,0.51,4,0.65
+20150927_iuGq5bhD6tQ,2070.97,"2015 final, right side","2015 final, left side",2,9.77,0.0,-41,2,1,,,0.55,0.52,1,0.67
+20150927_iuGq5bhD6tQ,2177.77,"2015 final, left side","2015 final, right side",5,10.17,0.13,78,2,0,goalkeeper,already closed,0.44,0.43,1,0.57
+20150927_iuGq5bhD6tQ,2212.73,"2015 final, right side","2015 final, left side",2,18.67,0.13,15,1,1,,,0.5,0.55,4,0.64
+20150927_iuGq5bhD6tQ,2249.87,"2015 final, right side","2015 final, left side",2,11.97,0.13,5,3,0,goalkeeper,closed before the hit,0.51,0.56,4,0.6
+20150927_iuGq5bhD6tQ,2259.2,"2015 final, right side","2015 final, left side",2,8.27,0.1,-6,5,0,beside,beside the goal,0.39,0.54,1,0.6
+20150927_iuGq5bhD6tQ,2339.03,"2015 final, right side","2015 final, left side",2,9.2,0.13,-10,5,0,2-rod,the goalie got there,0.44,0.55,2,0.7
+20150927_iuGq5bhD6tQ,2398.33,"2015 final, left side","2015 final, right side",5,44.73,0.1,-72,5,1,,,0.4,0.4,4,0.46
+20150927_iuGq5bhD6tQ,2442.33,"2015 final, left side","2015 final, right side",5,17.17,0.1,-79,3,0,goalkeeper,closed before the hit,0.43,0.44,1,0.52
+20150927_iuGq5bhD6tQ,2447.97,"2015 final, left side","2015 final, right side",5,4.63,0.1,-74,4,1,,,0.41,0.41,1,0.56
+20150927_iuGq5bhD6tQ,2504.57,"2015 final, right side","2015 final, left side",2,2.97,0.13,18,2,1,,,0.64,0.56,1,0.76
+20150927_iuGq5bhD6tQ,2596.7,"2015 final, left side","2015 final, right side",5,8.43,0.13,-72,1,1,,,0.41,0.42,4,0.5
+20150927_iuGq5bhD6tQ,2615.47,"2015 final, right side","2015 final, left side",2,7.17,0.13,18,1,1,,,0.79,0.54,1,0.79
+20150927_iuGq5bhD6tQ,2644.83,"2015 final, left side","2015 final, right side",5,7.97,0.13,-71,2,1,,,0.29,0.43,4,0.51
+20150927_iuGq5bhD6tQ,2691.83,"2015 final, right side","2015 final, left side",2,10.27,0.13,6,5,1,,,0.57,0.59,1,0.68
+20150927_iuGq5bhD6tQ,2711.83,"2015 final, left side","2015 final, right side",5,11.23,0.13,-80,3,0,goalkeeper,closed before the hit,0.47,0.43,4,0.5
+20150927_iuGq5bhD6tQ,2731.27,"2015 final, left side","2015 final, right side",5,15.57,0.13,-72,5,1,,,0.49,0.46,1,0.6
+20150927_iuGq5bhD6tQ,2769.33,"2015 final, left side","2015 final, right side",5,11.87,0.13,-71,5,1,,,0.43,0.46,1,0.65
+20190916_H7gTrAXaDFk,84.67,"2019, right side","2019, left side",2,10.37,0.07,19,2,0,2-rod,closed before the hit,0.46,0.45,1,0.76
+20190916_H7gTrAXaDFk,122.43,"2019, right side","2019, left side",2,5.73,0.13,-44,5,1,,,0.67,0.47,1,0.8
+20190916_H7gTrAXaDFk,174.67,"2019, right side","2019, left side",2,10.17,0.1,-4,3,1,,,0.12,0.49,1,0.79
+20190916_H7gTrAXaDFk,303.13,"2019, right side","2019, left side",2,9.77,0.13,0,5,0,unclear,unclear,0.52,0.46,1,0.77
+20190916_H7gTrAXaDFk,400.83,"2019, right side","2019, left side",2,5.87,0.13,-1,5,0,goalkeeper,already closed,0.61,0.48,1,0.77
+20190916_H7gTrAXaDFk,662.57,"2019, right side","2019, left side",2,5.5,0.13,16,2,0,2-rod,already closed,0.53,0.49,1,0.81
+20190916_H7gTrAXaDFk,674.1,"2019, right side","2019, left side",2,11.13,0.1,-54,4,0,goalkeeper,already closed,0.4,0.46,1,0.84
+20190916_H7gTrAXaDFk,689.9,"2019, right side","2019, left side",2,10.87,0.13,2,5,1,,,0.41,0.44,1,0.72
+20190916_H7gTrAXaDFk,769.97,"2019, right side","2019, left side",2,9.47,0.13,24,2,0,2-rod,closed before the hit,0.37,0.43,1,0.66
+20190916_H7gTrAXaDFk,814.23,"2019, right side","2019, left side",2,10.27,0.07,32,3,0,goalkeeper,already closed,0.4,0.46,1,0.81
+20190916_H7gTrAXaDFk,873.63,"2019, right side","2019, left side",2,49.43,0.13,11,1,0,beside,beside the goal,0.78,0.46,1,0.78
+20190916_H7gTrAXaDFk,883.17,"2019, right side","2019, left side",2,6.67,0.13,13,2,0,2-rod,already closed,0.53,0.46,1,0.82
+20190916_H7gTrAXaDFk,945.97,"2019, right side","2019, left side",2,10.17,0.13,13,2,0,2-rod,closed before the hit,0.42,0.47,1,0.76
+20190916_H7gTrAXaDFk,976.77,"2019, right side","2019, left side",2,10.23,0.13,-5,5,0,2-rod,closed before the hit,0.49,0.46,1,0.78
+20190916_H7gTrAXaDFk,1039.93,"2019, right side","2019, left side",2,5.33,0.03,37,3,1,,,0.24,0.47,1,0.73
+20190916_H7gTrAXaDFk,1065.83,"2019, right side","2019, left side",2,12.77,0.1,40,4,1,,,0.28,0.43,1,0.79
+20190916_H7gTrAXaDFk,1164.77,"2019, right side","2019, left side",2,8.17,0.13,-9,5,1,,,0.54,0.45,1,0.74
+20190916_H7gTrAXaDFk,1207.43,"2019, right side","2019, left side",2,10.07,0.13,24,3,1,,,0.19,0.5,1,0.95
+20190916_H7gTrAXaDFk,1289.03,"2019, right side","2019, left side",2,5.87,0.1,9,5,0,unclear,unclear,0.85,0.25,5,0.85
+20190916_H7gTrAXaDFk,1331.63,"2019, right side","2019, left side",2,5.4,0.03,11,2,1,,,0.66,0.49,1,0.88
+20190916_H7gTrAXaDFk,1367.07,"2019, right side","2019, left side",2,9.7,0.13,-45,4,0,2-rod,already closed,0.31,0.47,1,0.8
+20190916_H7gTrAXaDFk,1388.5,"2019, right side","2019, left side",2,11.13,0.1,14,2,0,2-rod,already closed,0.37,0.47,1,0.76
+20190916_H7gTrAXaDFk,1505.83,"2019, right side","2019, left side",2,6.63,0.27,-29,1,1,,,0.8,0.47,1,0.8
+20250327_KcjWzmT_Np4,73.4,"2025, right side, white glove",2025 C1 left,2,0.47,1.13,-319,2,1,,,0.07,0.56,3,0.93
+20250327_KcjWzmT_Np4,166.5,"2025, right side, white glove",2025 C1 left,2,4.93,0.03,21,3,0,goalkeeper,closed before the hit,0.26,0.46,1,0.76
+20250327_KcjWzmT_Np4,245.57,"2025, right side, white glove",2025 C1 left,2,1.7,0.2,47,5,1,,,0.58,0.5,1,0.78
+20250327_KcjWzmT_Np4,291.2,"2025, other player A",2025 C1 right,5,3.6,0.03,-28,2,1,,,0.49,0.55,1,0.64
+20250327_KcjWzmT_Np4,311.57,"2025, right side, white glove",2025 C1 left,2,0.93,0.17,2,5,0,2-rod,closed before the hit,0.6,0.51,1,0.81
+20250327_KcjWzmT_Np4,349.77,"2025, other player A",2025 C1 right,5,2.3,0.03,-18,3,1,,,0.29,0.49,5,0.71
+20250327_KcjWzmT_Np4,409.97,"2025, right side, white glove",2025 C1 left,2,3.3,1.17,-7,4,0,2-rod,the goalie got there,0.43,0.49,1,0.79
+20250327_KcjWzmT_Np4,422.47,"2025, other player A",2025 C1 right,5,1.63,0.63,-255,2,1,,,0.71,0.63,4,0.71
+20250327_KcjWzmT_Np4,496.27,"2025, other player A",2025 C1 right,5,1.17,0.37,-170,2,1,,,0.6,0.63,4,0.77
+20250327_KcjWzmT_Np4,541.43,"2025, other player A",2025 C1 right,5,1.37,1.13,312,4,1,,,0.46,0.64,5,0.88
+20250327_KcjWzmT_Np4,566.13,"2025, right side, white glove",2025 C1 left,2,4.13,0.1,6,2,0,goalkeeper,closed before the hit,0.31,0.5,1,0.82
+20250327_KcjWzmT_Np4,598.57,"2025, other player A",2025 C1 right,5,4.33,0.03,56,5,1,,,0.66,0.52,1,0.89
+20250327_KcjWzmT_Np4,845.23,"2025, right side, white glove",2025 C1 left,2,4.5,0.43,12,5,1,,,0.69,0.49,1,0.72
+20250327_KcjWzmT_Np4,976.8,"2025, other player A",2025 C1 right,5,2.93,0.07,56,4,1,,,0.22,0.5,1,0.73
+20250327_KcjWzmT_Np4,1235.07,"2025, left side, from 0:22",,5,7.6,0.1,67,1,0,goalkeeper,already closed,,,,
+20250327_KcjWzmT_Np4,1245.17,"2025, left side, from 0:22",,5,5.37,0.97,276,5,1,,,,,,
+20250327_KcjWzmT_Np4,1382.27,"2025, left side, from 0:22","2025, right side, from 0:22",5,5.93,0.53,50,5,1,,,0.43,0.4,3,0.5
+20250327_KcjWzmT_Np4,1405.2,"2025, right side, white glove","2025, left side, from 0:22",2,4.6,0.03,4,3,0,goalkeeper,the goalie got there,0.36,0.59,1,0.79
+20250327_KcjWzmT_Np4,1436.03,"2025, right side, white glove","2025, left side, from 0:22",2,7.5,0.27,10,2,1,,,0.45,0.54,1,0.8
+20250327_KcjWzmT_Np4,1481.23,"2025, right side, white glove","2025, left side, from 0:22",2,4.67,0.27,14,2,0,2-rod,the goalie got there,0.26,0.49,5,0.65
+20250327_KcjWzmT_Np4,1538.8,"2025, left side, from 0:22","2025, right side, from 0:22",5,2.93,0.03,78,3,0,unclear,unclear,0.42,0.4,5,0.55
+20250327_KcjWzmT_Np4,1631.7,"2025, left side, from 0:22","2025, right side, from 0:22",5,6.47,0.07,75,2,0,goalkeeper,already closed,0.42,0.43,5,0.6
+20250327_KcjWzmT_Np4,1675.5,"2025, left side, from 0:22","2025, right side, from 0:22",5,2.87,0.1,54,5,1,,,0.64,0.43,5,0.64
+20250327_KcjWzmT_Np4,1695.17,"2025, right side, white glove","2025, left side, from 0:22",2,6.1,0.37,22,2,0,goalkeeper,the goalie got there,0.54,0.52,1,0.68
+20250327_KcjWzmT_Np4,1718.67,"2025, right side, white glove","2025, left side, from 0:22",2,5.07,0.33,-13,3,1,,,0.32,0.5,1,0.71
+20250327_KcjWzmT_Np4,1800.5,"2025, right side, white glove","2025, left side, from 0:22",2,1.7,0.03,7,3,1,,,0.25,0.58,5,0.79
+20250327_KcjWzmT_Np4,1878.9,"2025, right side, white glove","2025, left side, from 0:22",2,4.9,0.33,46,2,1,,,0.28,0.55,4,0.67
+20250327_KcjWzmT_Np4,1998.27,"2025, left side, from 0:22","2025, right side, from 0:22",5,3.7,0.17,87,2,0,2-rod,the goalie got there,0.36,0.42,5,0.58
+20250327_KcjWzmT_Np4,2028.03,"2025, left side, from 0:22","2025, right side, from 0:22",5,0.53,1.1,-217,5,0,unclear,unclear,0.42,0.54,1,0.64
+20250327_KcjWzmT_Np4,2047.9,"2025, right side, white glove","2025, left side, from 0:22",2,5.17,0.2,-10,3,1,,,0.48,0.56,1,0.84
+20250327_KcjWzmT_Np4,2089.33,"2025, right side, white glove","2025, left side, from 0:22",2,3.03,0.57,5,4,0,goalkeeper,already closed,0.5,0.52,5,0.69
+20250327_KcjWzmT_Np4,2237.67,"2025, left side, from 0:22","2025, right side, from 0:22",5,3.37,0.07,78,3,0,goalkeeper,the goalie got there,0.44,0.4,5,0.52
+20250327_KcjWzmT_Np4,2297.97,"2025, left side, from 0:22","2025, right side, from 0:22",5,5.53,0.13,60,3,1,,,0.46,0.39,5,0.51
+20250327_KcjWzmT_Np4,2311.47,"2025, right side, white glove","2025, left side, from 0:22",2,3.47,0.6,17,2,1,,,0.55,0.54,1,0.77
+20250327_KcjWzmT_Np4,2325.9,"2025, left side, from 0:22","2025, right side, from 0:22",5,4.2,0.63,49,5,0,beside,beside the goal,0.44,0.37,3,0.45
+20250327_KcjWzmT_Np4,2332.2,"2025, left side, from 0:22","2025, right side, from 0:22",5,5.17,0.67,49,5,0,2-rod,closed before the hit,0.53,0.41,5,0.53
+20250327_KcjWzmT_Np4,2343.33,"2025, right side, white glove","2025, left side, from 0:22",2,3.73,0.0,61,5,0,goalkeeper,the goalie got there,0.48,0.51,1,0.65
+20250327_KcjWzmT_Np4,2349.87,"2025, right side, white glove","2025, left side, from 0:22",2,5.9,0.03,16,2,1,,,0.5,0.56,5,0.67
+20250327_KcjWzmT_Np4,2538.67,"2025, left side, from 0:22","2025, right side, from 0:22",5,4.0,0.43,83,3,0,unclear,unclear,0.58,0.42,3,0.58
+20250327_KcjWzmT_Np4,2569.4,"2025, left side, from 0:22","2025, right side, from 0:22",5,6.07,0.1,-41,5,0,unclear,unclear,0.56,0.43,5,0.56
+20250327_KcjWzmT_Np4,2584.17,"2025, left side, from 0:22","2025, right side, from 0:22",5,6.33,0.13,89,2,0,goalkeeper,closed before the hit,0.45,0.42,3,0.52
+20250327_KcjWzmT_Np4,2647.73,"2025, right side, white glove","2025, left side, from 0:22",2,3.8,0.1,10,5,0,2-rod,closed before the hit,0.43,0.49,1,0.69
+20250327_KcjWzmT_Np4,2657.57,"2025, right side, white glove","2025, left side, from 0:22",2,5.83,0.17,46,2,1,,,0.41,0.51,1,0.74
+20250327_KcjWzmT_Np4,2732.57,"2025, right side, white glove","2025, left side, from 0:22",2,3.7,0.17,32,3,1,,,0.43,0.52,5,0.67
+20250327_KcjWzmT_Np4,2756.13,"2025, right side, white glove","2025, left side, from 0:22",2,3.33,0.03,33,4,0,goalkeeper,closed before the hit,0.44,0.55,1,0.81
+20250327_KcjWzmT_Np4,2771.27,"2025, right side, white glove","2025, left side, from 0:22",2,5.43,0.47,34,2,0,goalkeeper,already closed,0.53,0.5,1,0.78
+20250327_KcjWzmT_Np4,2800.17,"2025, left side, from 0:22","2025, right side, from 0:22",5,9.2,0.2,80,2,0,goalkeeper,already closed,0.43,0.41,5,0.52
+20250327_KcjWzmT_Np4,2837.17,"2025, right side, white glove","2025, left side, from 0:22",2,5.0,0.07,-6,5,1,,,0.58,0.51,1,0.65
+20250327_KcjWzmT_Np4,2877.03,"2025, left side, from 0:22","2025, right side, from 0:22",5,5.03,0.6,69,5,0,2-rod,the goalie got there,0.56,0.45,5,0.56
+20250327_KcjWzmT_Np4,3230.4,"2025, other player B",,5,2.5,0.23,-157,4,0,unclear,unclear,,,,
+20250327_KcjWzmT_Np4,3282.67,"2025, right side, white glove",,2,2.17,0.17,-92,4,0,goalkeeper,closed before the hit,,,,
+20250327_KcjWzmT_Np4,3409.83,"2025, other player B",2025 C3 right,5,0.07,1.0,-87,1,1,,,,,,
+20250327_KcjWzmT_Np4,3513.13,"2025, other player B",2025 C3 right,5,1.2,0.17,-49,5,1,,,,,,
+20250327_KcjWzmT_Np4,3565.03,"2025, other player B",2025 C3 right,5,1.63,0.37,145,3,1,,,,,,
+20250327_KcjWzmT_Np4,3692.27,"2025, right side, white glove",2025 C3 left,2,0.67,1.77,-201,3,1,,,0.32,0.5,5,0.81
+20250327_KcjWzmT_Np4,3766.07,"2025, other player B",2025 C3 right,5,3.4,0.0,-35,1,1,,,,,,
+20250327_KcjWzmT_Np4,3854.7,"2025, right side, white glove",2025 C3 left,2,1.7,0.23,71,4,1,,,0.5,0.5,1,0.74
+20250327_KcjWzmT_Np4,3891.4,"2025, right side, white glove",2025 C3 left,2,4.13,0.0,-2,3,1,,,0.31,0.5,1,0.7
+20250327_KcjWzmT_Np4,3902.27,"2025, other player B",2025 C3 right,5,1.8,0.53,-277,3,1,,,,,,
+20250327_KcjWzmT_Np4,3937.2,"2025, right side, white glove",2025 C3 left,2,1.07,0.13,42,1,1,,,0.82,0.49,1,0.82
+20250327_KcjWzmT_Np4,4019.43,"2025, other player B",2025 C3 right,5,0.27,0.97,-332,2,1,,,,,,
+20250327_KcjWzmT_Np4,4046.13,"2025, right side, white glove",2025 C3 left,2,0.23,0.97,56,5,1,,,0.61,0.48,1,0.71
+20250327_KcjWzmT_Np4,4136.5,"2025, right side, white glove",2025 C3 left,2,2.0,0.27,7,3,1,,,0.35,0.49,1,0.86
+20250327_KcjWzmT_Np4,4153.77,"2025, right side, white glove",2025 C3 left,2,3.33,0.17,20,2,1,,,0.21,0.5,5,0.77
+20250327_KcjWzmT_Np4,4280.3,"2025, other player B",2025 C3 right,5,0.47,1.2,-291,5,1,,,,,,
+20260417_fwW8medPktY,7.5,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,7.3,0.17,-73,2,1,,,0.25,0.49,5,0.87
+20260417_fwW8medPktY,33.02,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,8.43,0.17,-79,5,0,beside,beside the goal,0.75,0.42,5,0.75
+20260417_fwW8medPktY,49.58,"April 2026, right side, white glove","April 2026, left side",2,5.6,0.27,8,1,1,,,0.91,0.5,1,0.91
+20260417_fwW8medPktY,69.38,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,6.6,0.28,-75,1,1,,,0.71,0.51,5,0.94
+20260417_fwW8medPktY,104.73,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,7.1,0.2,-72,5,0,beside,beside the goal,0.8,0.45,5,0.8
+20260417_fwW8medPktY,193.0,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,11.3,0.32,-72,2,0,2-rod,closed before the hit,0.39,0.5,5,0.75
+20260417_fwW8medPktY,199.42,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,5.77,0.17,-73,4,0,goalkeeper,already closed,0.38,0.47,5,0.74
+20260417_fwW8medPktY,207.58,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,7.5,0.25,-72,1,0,2-rod,closed before the hit,0.62,0.48,5,0.88
+20260417_fwW8medPktY,212.58,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,2.7,0.28,-77,1,0,2-rod,the goalie got there,0.43,0.46,5,0.86
+20260417_fwW8medPktY,216.73,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,2.5,1.02,-60,4,1,,,0.36,0.45,5,0.67
+20260417_fwW8medPktY,248.52,"April 2026, right side, white glove","April 2026, left side",2,8.1,0.2,9,1,1,,,0.78,0.46,1,0.78
+20260417_fwW8medPktY,271.13,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,8.07,0.83,-76,5,1,,,0.77,0.51,5,0.77
+20260417_fwW8medPktY,287.88,"April 2026, right side, white glove","April 2026, left side",2,5.87,0.48,37,2,0,goalkeeper,the goalie got there,0.19,0.45,1,0.77
+20260417_fwW8medPktY,334.22,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,8.03,0.17,-76,1,1,,,0.38,0.45,5,0.86
+20260417_fwW8medPktY,391.68,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,9.33,0.13,-72,4,0,2-rod,already closed,0.34,0.51,5,0.83
+20260417_fwW8medPktY,410.55,"April 2026, right side, white glove","April 2026, left side",2,9.9,0.17,2,5,0,goalkeeper,already closed,0.52,0.47,1,0.74
+20260417_fwW8medPktY,423.65,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,9.7,0.32,-80,3,1,,,0.4,0.48,5,0.79
+20260417_fwW8medPktY,451.13,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,7.0,0.15,-74,2,1,,,0.37,0.49,5,0.83
+20260417_fwW8medPktY,503.4,"April 2026, right side, white glove","April 2026, left side",2,1.3,0.47,-214,2,0,goalkeeper,already closed,0.27,0.54,5,0.78
+20260417_fwW8medPktY,551.4,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,10.7,0.17,-75,5,1,,,0.89,0.47,5,0.89
+20260417_fwW8medPktY,565.9,"April 2026, right side, white glove","April 2026, left side",2,4.37,0.32,9,1,0,goalkeeper,closed before the hit,0.77,0.45,1,0.77
+20260417_fwW8medPktY,571.42,"April 2026, right side, white glove","April 2026, left side",2,4.7,0.28,-3,1,0,goalkeeper,closed before the hit,0.81,0.46,1,0.81
+20260417_fwW8medPktY,643.1,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,9.7,0.08,-78,2,0,goalkeeper,closed before the hit,0.17,0.43,5,0.82
+20260417_fwW8medPktY,689.02,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,8.17,0.22,-76,2,0,goalkeeper,already closed,0.19,0.45,5,0.77
+20260417_fwW8medPktY,700.8,"April 2026, right side, white glove","April 2026, left side",2,6.13,0.12,12,3,0,2-rod,already closed,0.28,0.46,1,0.8
+20260417_fwW8medPktY,763.93,"April 2026, right side, white glove","April 2026, left side",2,5.57,0.13,-12,4,0,2-rod,already closed,0.3,0.45,1,0.78
+20260417_fwW8medPktY,818.53,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,8.3,0.25,-75,5,1,,,0.82,0.45,5,0.82
+20260417_fwW8medPktY,835.5,"April 2026, right side, white glove","April 2026, left side",2,5.17,0.52,39,1,0,goalkeeper,the goalie got there,0.8,0.48,1,0.8
+20260417_fwW8medPktY,864.63,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,10.43,0.12,-74,5,1,,,0.87,0.46,5,0.87
+20260417_fwW8medPktY,888.58,"April 2026, right side, white glove","April 2026, left side",2,11.03,0.23,6,5,0,2-rod,the goalie got there,0.67,0.45,1,0.76
+20260417_fwW8medPktY,893.05,"April 2026, right side, white glove","April 2026, left side",2,3.47,0.57,22,1,0,goalkeeper,already closed,0.78,0.49,5,0.79
+20260417_fwW8medPktY,909.05,"April 2026, left side, dark hoodie","April 2026, right side, from 0:00",5,8.53,0.1,-71,5,1,,,0.76,0.55,5,0.76
+20260417_fwW8medPktY,927.33,"April 2026, right side, white glove","April 2026, left side",2,9.33,0.15,-39,4,1,,,0.3,0.44,1,0.8
+20260417_fwW8medPktY,994.22,"April 2026, right side, white glove",,2,20.93,0.17,53,1,1,,,,,,
+20260417_fwW8medPktY,1518.97,"April 2026, right side, white T-shirt",,2,6.2,0.3,-15,5,0,unclear,unclear,,,,
+20260417_fwW8medPktY,1599.63,"April 2026, right side, white T-shirt",,2,0.73,0.77,-265,2,0,goalkeeper,the goalie got there,,,,
+20260417_fwW8medPktY,1635.03,"April 2026, right side, white T-shirt","April 2026, left side",2,8.57,0.22,-155,1,0,unclear,unclear,0.88,0.56,1,0.88
+20260417_fwW8medPktY,1722.08,"April 2026, right side, white T-shirt","April 2026, left side",2,2.77,0.07,-79,1,0,unclear,unclear,0.82,0.52,1,0.82
+20260417_fwW8medPktY,1741.13,"April 2026, right side, white T-shirt","April 2026, left side",2,15.63,0.07,126,5,0,unclear,unclear,0.76,0.53,5,0.76
+20260417_fwW8medPktY,1748.22,"April 2026, right side, white T-shirt","April 2026, left side",2,2.27,0.13,-145,2,0,2-rod,already closed,0.15,0.5,5,0.82
+20260417_fwW8medPktY,1899.77,"April 2026, right side, white T-shirt","April 2026, left side",2,7.1,0.1,-23,5,0,2-rod,closed before the hit,0.61,0.45,1,0.78
+20260417_fwW8medPktY,1923.32,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,12.8,0.13,-71,4,1,,,0.43,0.38,5,0.58
+20260417_fwW8medPktY,1943.13,"April 2026, right side, white T-shirt","April 2026, left side",2,10.13,0.32,-3,1,1,,,0.84,0.48,1,0.84
+20260417_fwW8medPktY,1964.92,"April 2026, right side, white T-shirt","April 2026, left side",2,5.8,0.28,-12,1,1,,,0.73,0.47,1,0.73
+20260417_fwW8medPktY,1991.07,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,8.63,0.25,-70,2,1,,,0.19,0.39,3,0.6
+20260417_fwW8medPktY,2013.43,"April 2026, right side, white T-shirt","April 2026, left side",2,9.13,0.32,-14,5,1,,,0.69,0.47,1,0.75
+20260417_fwW8medPktY,2035.88,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,11.0,0.15,-74,4,0,goalkeeper,closed before the hit,0.4,0.42,5,0.55
+20260417_fwW8medPktY,2051.15,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,14.53,0.27,-69,5,1,,,0.43,0.4,3,0.55
+20260417_fwW8medPktY,2190.33,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,9.73,0.07,-78,2,1,,,0.59,0.5,1,0.65
+20260417_fwW8medPktY,2230.0,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,11.43,0.23,-73,3,0,2-rod,closed before the hit,0.64,0.39,3,0.64
+20260417_fwW8medPktY,2304.08,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,13.5,0.13,-70,5,1,,,0.56,0.43,5,0.56
+20260417_fwW8medPktY,2339.83,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,12.2,0.22,-78,1,0,goalkeeper,the goalie got there,0.54,0.42,1,0.54
+20260417_fwW8medPktY,2382.87,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,14.17,0.03,-79,1,0,2-rod,already closed,0.21,0.37,3,0.5
+20260417_fwW8medPktY,2412.78,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,6.67,0.3,-78,4,1,,,0.43,0.39,3,0.49
+20260417_fwW8medPktY,2457.62,"April 2026, right side, white T-shirt","April 2026, left side",2,9.47,0.13,-29,4,0,unclear,unclear,0.3,0.49,1,0.85
+20260417_fwW8medPktY,2491.45,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,10.13,0.48,-79,4,0,goalkeeper,already closed,0.47,0.4,3,0.73
+20260417_fwW8medPktY,2577.75,"April 2026, right side, white T-shirt","April 2026, left side",2,8.1,0.17,-13,1,1,,,0.72,0.46,1,0.72
+20260417_fwW8medPktY,2600.25,"April 2026, right side, white T-shirt","April 2026, left side",2,9.07,0.2,1,1,1,,,0.6,0.47,5,0.71
+20260417_fwW8medPktY,2642.75,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,12.47,0.32,-72,3,1,,,0.71,0.39,3,0.71
+20260417_fwW8medPktY,2813.07,"April 2026, right side, white T-shirt","April 2026, left side",2,10.3,0.05,-9,3,1,,,0.32,0.46,1,0.71
+20260417_fwW8medPktY,2891.73,"April 2026, right side, white T-shirt","April 2026, left side",2,8.8,0.27,-8,1,0,goalkeeper,closed before the hit,0.79,0.44,1,0.79
+20260417_fwW8medPktY,2931.95,"April 2026, right side, white T-shirt","April 2026, left side",2,14.0,0.1,-15,5,1,,,0.62,0.46,1,0.69
+20260417_fwW8medPktY,2957.85,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,14.47,0.17,-78,5,0,goalkeeper,the goalie got there,0.49,0.44,1,0.54
+20260417_fwW8medPktY,2977.72,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,8.3,0.03,-79,2,0,2-rod,already closed,0.25,0.4,3,0.49
+20260417_fwW8medPktY,3018.97,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,13.53,0.2,-71,3,0,goalkeeper,already closed,0.45,0.47,1,0.57
+20260417_fwW8medPktY,3045.87,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,17.03,0.15,-78,5,1,,,0.41,0.4,3,0.57
+20260417_fwW8medPktY,3067.18,"April 2026, right side, white T-shirt","April 2026, left side",2,7.4,0.22,-2,5,0,unclear,unclear,0.64,0.47,1,0.76
+20260417_fwW8medPktY,3088.35,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,10.1,0.32,-76,4,0,goalkeeper,closed before the hit,0.49,0.37,3,0.55
+20260417_fwW8medPktY,3100.53,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,5.53,0.18,-73,1,0,beside,beside the goal,0.53,0.48,3,0.6
+20260417_fwW8medPktY,3167.62,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,17.33,0.17,-76,4,0,goalkeeper,closed before the hit,0.36,0.42,1,0.59
+20260417_fwW8medPktY,3191.57,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,7.47,0.12,-69,4,1,,,0.41,0.42,3,0.58
+20260417_fwW8medPktY,3212.95,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,8.2,0.28,80,1,0,unclear,unclear,0.46,0.44,5,0.54
+20260417_fwW8medPktY,3231.98,"April 2026, right side, white T-shirt","April 2026, left side",2,7.3,0.15,-6,5,0,unclear,unclear,0.66,0.46,1,0.81
+20260417_fwW8medPktY,3270.82,"April 2026, right side, white T-shirt","April 2026, left side",2,12.33,0.15,-13,2,0,goalkeeper,already closed,0.29,0.46,1,0.78
+20260417_fwW8medPktY,3330.57,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,1.57,0.18,-91,2,0,2-rod,closed before the hit,0.42,0.52,5,0.67
+20260417_fwW8medPktY,3350.03,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,18.6,0.22,-73,4,0,2-rod,already closed,0.42,0.46,1,0.53
+20260417_fwW8medPktY,3407.15,"April 2026, left side, black and white print","April 2026, right side, from 0:31",5,8.37,0.17,-77,5,1,,,0.36,0.43,3,0.5
+20260417_fwW8medPktY,3429.77,"April 2026, right side, white T-shirt","April 2026, left side",2,11.0,0.12,-2,1,1,,,0.81,0.48,1,0.81
+20260417_fwW8medPktY,3678.55,"April 2026, other player C","April 2026, left side",2,3.1,0.2,4,1,1,,,0.86,0.42,1,0.86
+20260417_fwW8medPktY,3709.28,"April 2026, other player C","April 2026, left side",2,7.67,0.17,-5,4,1,,,0.38,0.52,5,0.73
+20260417_fwW8medPktY,3732.0,"April 2026, other player C","April 2026, left side",2,9.27,0.43,-3,1,1,,,0.93,0.48,1,0.93
+20260417_fwW8medPktY,3754.78,"April 2026, other player C","April 2026, left side",2,10.17,0.07,8,1,1,,,0.75,0.46,1,0.75
+20260417_fwW8medPktY,3772.65,"April 2026, other player C","April 2026, left side",2,4.9,0.13,-9,1,0,unclear,unclear,0.88,0.45,1,0.88
+20260417_fwW8medPktY,3785.48,"April 2026, other player C","April 2026, left side",2,10.2,0.62,-3,5,1,,,0.87,0.54,5,0.87
+20260417_fwW8medPktY,3916.32,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,5.53,0.27,-31,5,0,2-rod,already closed,0.77,0.47,5,0.77
+20260417_fwW8medPktY,3920.45,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,3.63,0.17,-38,5,0,2-rod,closed before the hit,0.85,0.49,5,0.85
+20260417_fwW8medPktY,3924.62,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,3.27,0.03,-51,2,0,2-rod,closed before the hit,0.61,0.54,1,0.83
+20260417_fwW8medPktY,3960.72,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,2.17,0.17,-25,4,0,unclear,unclear,0.49,0.5,1,0.86
+20260417_fwW8medPktY,3966.48,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,4.2,0.38,28,2,1,,,0.17,0.49,1,0.88
+20260417_fwW8medPktY,4009.73,"April 2026, other player C","April 2026, left side",2,2.13,0.8,2,5,1,,,0.56,0.48,1,0.88
+20260417_fwW8medPktY,4018.58,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,5.0,0.55,-16,1,0,goalkeeper,closed before the hit,0.73,0.48,5,0.86
+20260417_fwW8medPktY,4023.15,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,2.93,0.23,-47,3,0,goalkeeper,the goalie got there,0.19,0.5,5,0.83
+20260417_fwW8medPktY,4026.48,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,2.4,0.1,-53,2,1,,,0.3,0.54,5,0.77
+20260417_fwW8medPktY,4075.05,"April 2026, other player C","April 2026, left side",2,35.3,0.15,2,4,0,unclear,unclear,0.27,0.47,1,0.82
+20260417_fwW8medPktY,4152.93,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,2.67,0.38,10,5,1,,,0.62,0.51,1,0.94
+20260417_fwW8medPktY,4168.4,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,4.0,0.2,35,1,1,,,0.72,0.47,1,0.72
+20260417_fwW8medPktY,4188.82,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,4.97,0.12,-9,1,0,goalkeeper,already closed,0.76,0.46,1,0.76
+20260417_fwW8medPktY,4194.68,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,4.2,0.2,5,3,1,,,0.35,0.49,5,0.81
+20260417_fwW8medPktY,4234.9,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,4.63,0.12,16,2,0,goalkeeper,already closed,0.47,0.5,1,0.94
+20260417_fwW8medPktY,4240.65,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,4.6,0.32,-20,1,0,unclear,unclear,0.98,0.45,1,0.98
+20260417_fwW8medPktY,4255.63,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,1.9,0.1,10,4,0,2-rod,closed before the hit,0.21,0.49,1,0.93
+20260417_fwW8medPktY,4261.52,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,3.93,0.1,7,2,1,,,0.46,0.47,1,0.89
+20260417_fwW8medPktY,4292.88,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,3.43,0.35,4,3,0,goalkeeper,the goalie got there,0.39,0.51,1,0.96
+20260417_fwW8medPktY,4315.65,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,6.13,0.1,11,2,0,unclear,unclear,0.44,0.47,1,0.91
+20260417_fwW8medPktY,4320.35,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,3.43,0.32,10,2,0,goalkeeper,already closed,0.29,0.5,1,0.83
+20260417_fwW8medPktY,4324.93,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,2.8,0.23,0,4,0,2-rod,already closed,0.27,0.5,1,0.95
+20260417_fwW8medPktY,4330.53,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,2.17,0.33,16,3,0,2-rod,the goalie got there,0.39,0.48,1,0.93
+20260417_fwW8medPktY,4337.73,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,6.13,0.1,-24,5,0,unclear,unclear,0.78,0.52,1,0.86
+20260417_fwW8medPktY,4345.83,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,5.43,0.2,4,2,1,,,0.35,0.48,1,0.91
+20260417_fwW8medPktY,4368.12,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,3.1,0.27,22,2,0,goalkeeper,already closed,0.22,0.46,1,0.82
+20260417_fwW8medPktY,4373.9,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,2.77,0.12,2,5,1,,,0.86,0.49,5,0.86
+20260417_fwW8medPktY,4381.9,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,4.17,0.98,-5,5,0,unclear,unclear,0.45,0.45,1,0.95
+20260417_fwW8medPktY,4388.3,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,5.17,0.12,13,5,0,unclear,unclear,0.86,0.53,1,0.89
+20260417_fwW8medPktY,4396.88,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,7.23,0.5,-33,3,0,goalkeeper,the goalie got there,0.13,0.47,1,0.95
+20260417_fwW8medPktY,4457.0,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,5.33,0.17,12,1,0,goalkeeper,already closed,0.68,0.45,5,0.76
+20260417_fwW8medPktY,4473.32,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,4.37,0.17,3,5,0,goalkeeper,closed before the hit,0.87,0.44,1,0.98
+20260417_fwW8medPktY,4491.75,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,3.53,0.27,-7,5,0,2-rod,already closed,0.51,0.47,1,0.91
+20260417_fwW8medPktY,4498.52,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,2.5,0.42,10,2,0,goalkeeper,closed before the hit,0.5,0.53,1,0.95
+20260417_fwW8medPktY,4525.13,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,2.2,0.3,12,5,0,2-rod,the goalie got there,0.58,0.47,1,0.89
+20260417_fwW8medPktY,4530.12,"April 2026, left side, white glove","April 2026, right side, from 1:04",5,3.73,0.98,55,2,0,unclear,unclear,0.45,0.47,1,0.85
+20260417_fwW8medPktY,5118.4,"April 2026, other player D","April 2026, left side",2,5.8,0.13,-4,4,0,unclear,unclear,0.91,0.6,5,0.94
+20260417_fwW8medPktY,5138.78,"April 2026, other player D","April 2026, left side",2,4.73,1.0,-13,5,1,,,0.93,0.6,5,0.93
+20260417_fwW8medPktY,5160.87,"April 2026, other player D","April 2026, left side",2,5.7,0.0,-65,1,0,unclear,unclear,0.91,0.5,1,0.91
+20260417_fwW8medPktY,5171.67,"April 2026, other player D","April 2026, left side",2,4.23,1.02,-5,1,1,,,0.82,0.48,1,0.82
+20260417_fwW8medPktY,5233.08,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,10.47,0.07,-74,3,1,,,0.24,0.3,2,0.42
+20260417_fwW8medPktY,5254.2,"April 2026, other player D","April 2026, left side",2,9.8,0.0,-51,2,0,goalkeeper,already closed,0.25,0.46,5,0.69
+20260417_fwW8medPktY,5271.98,"April 2026, other player D","April 2026, left side",2,9.67,0.17,0,4,0,2-rod,the goalie got there,0.62,0.56,5,0.82
+20260417_fwW8medPktY,5285.37,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,12.63,0.07,-76,1,1,,,0.04,0.31,2,0.44
+20260417_fwW8medPktY,5335.5,"April 2026, other player D","April 2026, left side",2,3.4,0.33,-2,5,0,2-rod,closed before the hit,0.71,0.49,1,0.83
+20260417_fwW8medPktY,5340.02,"April 2026, other player D","April 2026, left side",2,4.15,0.0,37,5,1,,,0.77,0.48,1,0.77
+20260417_fwW8medPktY,5364.67,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,11.03,0.22,-75,4,1,,,0.4,0.29,4,0.4
+20260417_fwW8medPktY,5456.15,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,13.07,0.13,-70,4,0,unclear,unclear,0.38,0.28,5,0.44
+20260417_fwW8medPktY,5568.12,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,7.37,0.3,-71,4,1,,,0.4,0.29,4,0.4
+20260417_fwW8medPktY,5606.32,"April 2026, other player D","April 2026, left side",2,13.37,0.17,25,1,1,,,0.73,0.47,1,0.73
+20260417_fwW8medPktY,5632.7,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,6.0,0.15,-73,3,1,,,0.25,0.28,4,0.39
+20260417_fwW8medPktY,5670.07,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,17.5,0.17,-72,5,0,goalkeeper,the goalie got there,0.4,0.32,2,0.56
+20260417_fwW8medPktY,5693.53,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,7.9,0.17,-68,4,0,goalkeeper,the goalie got there,0.4,0.34,2,0.54
+20260417_fwW8medPktY,5709.42,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,11.4,0.17,-73,5,0,goalkeeper,the goalie got there,0.38,0.3,2,0.43
+20260417_fwW8medPktY,5737.08,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,12.77,0.17,-76,5,1,,,0.37,0.31,4,0.42
+20260417_fwW8medPktY,5767.82,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,9.33,0.17,-75,2,1,,,0.31,0.28,4,0.41
+20260417_fwW8medPktY,5804.4,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,9.03,0.15,-74,4,0,unclear,unclear,0.39,0.28,4,0.39
+20260417_fwW8medPktY,5823.35,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,8.6,0.23,-75,4,0,goalkeeper,the goalie got there,0.41,0.3,4,0.41
+20260417_fwW8medPktY,5830.52,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,6.4,0.2,-78,2,1,,,0.41,0.29,2,0.41
+20260417_fwW8medPktY,5976.92,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,19.47,0.15,-71,4,0,goalkeeper,the goalie got there,0.39,0.32,2,0.51
+20260417_fwW8medPktY,6029.05,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,10.07,0.13,-74,4,1,,,0.42,0.3,4,0.42
+20260417_fwW8medPktY,6058.52,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,7.9,0.13,-70,5,0,beside,beside the goal,0.36,0.3,4,0.42
+20260417_fwW8medPktY,6091.35,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,15.23,0.25,-74,5,0,goalkeeper,the goalie got there,0.39,0.28,4,0.41
+20260417_fwW8medPktY,6115.97,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,12.9,0.17,-72,4,1,,,0.39,0.28,4,0.39
+20260417_fwW8medPktY,6144.87,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,15.03,0.17,-69,5,0,goalkeeper,the goalie got there,0.27,0.36,2,0.62
+20260417_fwW8medPktY,6157.4,"April 2026, other player D","April 2026, left side",2,3.02,0.0,59,5,1,,,0.6,0.46,1,0.75
+20260417_fwW8medPktY,6182.7,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,9.5,0.33,-74,1,0,2-rod,already closed,0.04,0.29,4,0.42
+20260417_fwW8medPktY,6194.87,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,11.17,0.03,-72,3,0,2-rod,closed before the hit,0.24,0.3,4,0.4
+20260417_fwW8medPktY,6296.12,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,10.57,0.37,-74,1,0,2-rod,already closed,0.06,0.32,2,0.5
+20260417_fwW8medPktY,6318.32,"April 2026, other player D","April 2026, left side",2,3.15,0.0,-28,3,1,,,0.27,0.48,1,0.85
+20260417_fwW8medPktY,6356.7,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,5.3,0.23,-78,4,1,,,0.4,0.26,4,0.4
+20260417_fwW8medPktY,6386.95,"April 2026, other player D","April 2026, left side",2,0.83,0.27,-15,1,0,unclear,unclear,0.74,0.5,1,0.74
+20260417_fwW8medPktY,6475.02,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,13.03,0.2,-75,4,0,2-rod,the goalie got there,0.41,0.3,2,0.43
+20260417_fwW8medPktY,6549.05,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,8.07,0.07,-74,1,1,,,0.06,0.29,4,0.42
+20260417_fwW8medPktY,6586.37,"April 2026, other player D","April 2026, left side",2,7.62,0.0,-61,4,1,,,0.37,0.46,1,0.78
+20260417_fwW8medPktY,6611.07,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,13.33,0.22,-74,4,1,,,0.41,0.28,4,0.41
+20260417_fwW8medPktY,6685.07,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,7.8,0.17,-74,4,0,goalkeeper,the goalie got there,0.41,0.27,4,0.41
+20260417_fwW8medPktY,6855.5,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,9.67,0.12,-70,4,0,goalkeeper,the goalie got there,0.39,0.29,4,0.39
+20260417_fwW8medPktY,6888.35,"April 2026, left side, black and white print","April 2026, right side, from 1:24",5,12.57,0.28,-73,2,0,unclear,unclear,0.23,0.27,4,0.43
+20261204,113.17,"Dec 2026, other player E","Dec 2026, left side, checked shirt",2,1.3,0.0,41,4,0,unclear,unclear,0.72,0.68,5,0.83
+20261204,187.23,"Dec 2026, left side, jeans shirt","Dec 2026, right side, from 0:00",5,1.97,0.63,-82,3,0,2-rod,already closed,0.38,0.4,1,0.53
+20261204,348.83,"Dec 2026, left side, jeans shirt","Dec 2026, right side, from 0:00",5,6.2,0.97,-82,3,1,,,0.34,0.4,5,0.5
+20261204,360.6,"Dec 2026, other player E","Dec 2026, left side, checked shirt",2,0.13,1.2,-320,2,1,,,0.5,0.5,5,0.66
+20261204,369.93,"Dec 2026, other player E","Dec 2026, left side, checked shirt",2,3.67,0.67,-83,1,0,unclear,unclear,0.37,0.4,5,0.82
+20261204,372.5,"Dec 2026, other player E","Dec 2026, left side, checked shirt",2,1.2,0.7,49,3,0,2-rod,already closed,0.33,0.45,5,0.72
+20261204,414.7,"Dec 2026, left side, jeans shirt","Dec 2026, right side, from 0:00",5,3.73,0.13,-68,5,1,,,0.43,0.39,1,0.53
+20261204,423.6,"Dec 2026, other player E","Dec 2026, left side, checked shirt",2,1.6,-0.0,-31,1,1,,,0.85,0.45,1,0.85
+20261204,444.77,"Dec 2026, left side, jeans shirt","Dec 2026, right side, from 0:00",5,2.83,0.97,-87,1,1,,,0.54,0.42,1,0.54
+20261204,473.0,"Dec 2026, left side, jeans shirt","Dec 2026, right side, from 0:00",5,6.2,0.1,-64,3,0,2-rod,already closed,0.4,0.4,5,0.47
+20261204,488.47,"Dec 2026, left side, jeans shirt","Dec 2026, right side, from 0:00",5,3.8,0.67,-74,4,0,goalkeeper,the goalie got there,0.39,0.38,5,0.42
+20261204,575.87,"Dec 2026, left side, jeans shirt","Dec 2026, right side, from 0:00",5,5.53,0.13,-71,5,0,goalkeeper,the goalie got there,0.49,0.42,1,0.55
+20261204,600.97,"Dec 2026, left side, jeans shirt","Dec 2026, right side, from 0:00",5,7.3,0.17,-68,5,0,goalkeeper,already closed,0.47,0.38,1,0.51
+20261204,615.33,"Dec 2026, other player E","Dec 2026, left side, checked shirt",2,0.2,1.13,208,2,1,,,0.75,0.59,1,0.88
+20261204,683.5,"Dec 2026, other player E","Dec 2026, left side, checked shirt",2,3.9,0.93,-75,2,0,goalkeeper,closed before the hit,0.2,0.46,5,0.84
+20261204,695.8,"Dec 2026, other player E","Dec 2026, left side, checked shirt",2,2.33,0.13,-74,5,1,,,0.78,0.45,5,0.78
+20261204,989.97,"Dec 2026, other player F","Dec 2026, right side, from 0:15",5,13.17,0.23,-68,5,0,goalkeeper,the goalie got there,0.41,0.28,5,0.41
+20261204,1004.2,"Dec 2026, other player G","Dec 2026, left side, from 0:15",2,5.03,0.07,6,2,0,goalkeeper,already closed,0.08,0.49,1,0.89
+20261204,1046.0,"Dec 2026, other player G","Dec 2026, left side, from 0:15",2,8.07,0.13,-2,4,0,2-rod,already closed,0.19,0.48,1,0.99
+20261204,1158.0,"Dec 2026, other player F","Dec 2026, right side, from 0:15",5,1.3,1.07,-219,1,0,unclear,unclear,0.49,0.55,5,0.78
+20261204,1206.4,"Dec 2026, other player F","Dec 2026, right side, from 0:15",5,5.9,0.23,19,1,0,beside,beside the goal,0.93,0.46,1,0.93
+20261204,1243.63,"Dec 2026, other player G","Dec 2026, left side, from 0:15",2,6.67,0.53,319,4,0,2-rod,the goalie got there,0.04,0.41,1,0.99
+20261204,1273.97,"Dec 2026, other player G","Dec 2026, left side, from 0:15",2,6.3,0.0,3,3,1,,,0.21,0.47,5,0.85
+20261204,1307.93,"Dec 2026, other player F","Dec 2026, right side, from 0:15",5,9.6,0.27,-65,5,0,beside,beside the goal,0.43,0.33,1,0.56
+20261204,1341.57,"Dec 2026, other player F","Dec 2026, right side, from 0:15",5,5.6,0.2,34,1,0,2-rod,the goalie got there,0.91,0.44,1,0.91
+20261204,1359.63,"Dec 2026, other player G","Dec 2026, left side, from 0:15",2,5.87,0.17,6,1,0,goalkeeper,the goalie got there,0.97,0.5,1,0.97
+20261204,1401.97,"Dec 2026, other player F","Dec 2026, right side, from 0:15",5,8.43,0.2,69,2,0,2-rod,the goalie got there,0.46,0.44,1,0.53
+20261204,1432.83,"Dec 2026, other player G","Dec 2026, left side, from 0:15",2,8.47,0.1,1,3,1,,,0.2,0.52,5,0.85
+20261204,1500.27,"Dec 2026, other player G","Dec 2026, left side, from 0:15",2,5.57,0.1,-4,2,1,,,0.2,0.42,1,0.93
+20261204,1542.93,"Dec 2026, other player G","Dec 2026, left side, from 0:15",2,8.37,0.1,9,2,1,,,0.09,0.5,1,0.93
+20261204,1591.5,"Dec 2026, other player G","Dec 2026, left side, from 0:15",2,5.67,0.17,-7,3,0,goalkeeper,the goalie got there,0.34,0.5,1,0.97
+20261204,3050.4,"Dec 2026, other player H","Dec 2026, left side, from 0:49",2,8.0,0.13,64,2,0,goalkeeper,already closed,0.69,0.48,1,0.71
+20261204,3150.6,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,7.27,0.23,-1,5,0,unclear,unclear,0.92,0.51,5,0.92
+20261204,3185.2,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,6.7,0.03,-41,2,0,goalkeeper,already closed,0.1,0.53,5,0.97
+20261204,3195.57,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,9.07,0.4,31,1,1,,,0.78,0.53,5,0.88
+20261204,3242.87,"Dec 2026, other player H","Dec 2026, left side, from 0:49",2,3.63,0.93,235,1,0,beside,beside the goal,0.95,0.65,1,0.95
+20261204,3268.37,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,1.27,0.27,49,3,0,goalkeeper,closed before the hit,0.31,0.53,5,0.9
+20261204,3281.2,"Dec 2026, other player H","Dec 2026, left side, from 0:49",2,9.73,0.83,-69,4,0,2-rod,the goalie got there,0.64,0.46,5,0.73
+20261204,3291.2,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,3.37,0.0,-110,1,0,unclear,unclear,0.63,0.47,5,0.87
+20261204,3313.07,"Dec 2026, other player H","Dec 2026, left side, from 0:49",2,0.7,0.37,178,5,0,2-rod,the goalie got there,0.26,0.61,1,0.81
+20261204,3324.2,"Dec 2026, other player H","Dec 2026, left side, from 0:49",2,10.53,0.17,-96,1,0,beside,beside the goal,0.38,0.39,5,0.68
+20261204,3350.3,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,9.67,0.17,-3,1,0,beside,beside the goal,0.75,0.51,5,0.88
+20261204,3358.97,"Dec 2026, other player H","Dec 2026, left side, from 0:49",2,3.13,0.17,79,2,0,goalkeeper,the goalie got there,0.63,0.5,1,0.69
+20261204,3390.93,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,3.03,0.27,1,5,0,2-rod,the goalie got there,0.95,0.51,5,0.95
+20261204,3393.83,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,0.67,0.63,43,1,0,unclear,unclear,0.68,0.48,5,0.77
+20261204,3397.83,"Dec 2026, other player H","Dec 2026, left side, from 0:49",2,3.1,0.2,76,1,0,beside,beside the goal,0.68,0.45,1,0.68
+20261204,3470.37,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,1.83,0.4,-190,1,0,unclear,unclear,0.51,0.51,5,0.52
+20261204,3478.1,"Dec 2026, other player H","Dec 2026, left side, from 0:49",2,6.47,0.0,-28,1,0,beside,beside the goal,0.33,0.41,5,0.68
+20261204,3520.03,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,2.47,0.2,36,1,0,goalkeeper,closed before the hit,0.85,0.56,5,0.94
+20261204,3548.67,"Dec 2026, other player H","Dec 2026, left side, from 0:49",2,2.13,0.03,17,4,0,goalkeeper,the goalie got there,0.29,0.51,5,0.72
+20261204,3560.1,"Dec 2026, other player I","Dec 2026, right side, from 0:49",5,2.33,1.13,-76,4,0,unclear,unclear,0.36,0.5,5,0.88
+20261204,3978.4,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,7.53,-0.0,77,5,0,2-rod,already closed,0.29,0.41,3,0.81
+20261204,3984.63,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,1.27,0.03,78,5,0,2-rod,already closed,0.11,0.42,1,0.95
+20261204,4025.83,"Dec 2026, white T-shirt",,5,6.07,0.13,-69,5,1,,,,,,
+20261204,4080.63,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,3.93,0.17,78,3,0,goalkeeper,already closed,0.34,0.44,4,0.69
+20261204,4135.47,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,10.27,0.03,78,5,1,,,0.55,0.45,4,0.58
+20261204,4170.47,"Dec 2026, white T-shirt",Dec 2026 E3 right,5,6.77,0.03,-70,3,0,2-rod,closed before the hit,,,,
+20261204,4213.07,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,6.33,0.13,73,2,0,2-rod,closed before the hit,0.21,0.43,4,0.69
+20261204,4246.37,"Dec 2026, white T-shirt",Dec 2026 E3 right,5,15.17,0.2,-70,4,1,,,,,,
+20261204,4269.9,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,4.9,0.13,76,2,1,,,0.19,0.42,3,0.58
+20261204,4295.77,"Dec 2026, white T-shirt",Dec 2026 E3 right,5,12.0,0.13,-69,5,1,,,,,,
+20261204,4326.87,"Dec 2026, white T-shirt",Dec 2026 E3 right,5,10.03,0.03,-74,1,0,goalkeeper,closed before the hit,,,,
+20261204,4437.77,"Dec 2026, white T-shirt",Dec 2026 E3 right,5,13.73,0.13,-71,5,0,2-rod,closed before the hit,,,,
+20261204,4456.8,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,6.87,0.17,76,3,0,goalkeeper,the goalie got there,0.21,0.46,1,0.77
+20261204,4469.83,"Dec 2026, white T-shirt",Dec 2026 E3 right,5,9.97,0.17,-71,2,1,,,,,,
+20261204,4495.67,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,2.93,0.03,79,5,0,goalkeeper,closed before the hit,0.17,0.45,3,0.65
+20261204,4507.33,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,0.13,0.97,203,2,0,goalkeeper,the goalie got there,0.46,0.47,4,0.65
+20261204,4537.97,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,1.13,0.13,71,1,1,,,0.61,0.41,1,0.61
+20261204,4554.97,"Dec 2026, white T-shirt",Dec 2026 E3 right,5,6.97,0.13,-73,5,1,,,,,,
+20261204,4590.4,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,7.93,0.1,77,5,0,goalkeeper,already closed,0.34,0.48,1,0.82
+20261204,4592.13,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,0.1,1.1,-321,2,1,,,0.27,0.47,1,0.6
+20261204,4652.73,"Dec 2026, black T-shirt and white glove","Dec 2026, left side, from 1:06",2,2.73,0.13,74,2,0,unclear,unclear,0.21,0.43,4,0.68
+20261204,4753.5,"Dec 2026, white T-shirt",Dec 2026 E3 right,5,11.03,0.13,-67,4,0,goalkeeper,the goalie got there,,,,
+20261204,6620.17,"Dec 2026, left side, jeans shirt","Dec 2026, right side, black wristband",5,2.93,0.13,-75,4,1,,,0.53,0.49,5,0.81
+20261204,6646.43,"Dec 2026, white T-shirt","Dec 2026, left side, checked shirt",2,10.03,0.13,-67,4,0,2-rod,already closed,0.51,0.45,5,0.88
+20261204,6669.07,"Dec 2026, white T-shirt","Dec 2026, left side, checked shirt",2,11.3,0.23,60,2,0,goalkeeper,already closed,0.3,0.47,5,0.89
+20261204,6739.13,"Dec 2026, left side, jeans shirt","Dec 2026, right side, black wristband",5,7.5,0.2,-68,5,0,goalkeeper,the goalie got there,0.84,0.47,5,0.84
+20261204,6878.0,"Dec 2026, left side, jeans shirt","Dec 2026, right side, black wristband",5,5.63,0.53,-95,4,0,goalkeeper,the goalie got there,0.24,0.45,5,0.77
+20261204,6915.17,"Dec 2026, white T-shirt","Dec 2026, left side, checked shirt",2,15.43,0.1,-71,5,1,,,0.77,0.46,5,0.77
+20261204,6961.07,"Dec 2026, white T-shirt","Dec 2026, left side, checked shirt",2,5.9,0.1,-48,4,1,,,0.33,0.44,5,0.69
+20261204,7009.17,"Dec 2026, white T-shirt","Dec 2026, left side, checked shirt",2,13.33,0.1,-71,3,0,2-rod,closed before the hit,0.41,0.45,5,0.83
+20261204,7052.8,"Dec 2026, left side, jeans shirt","Dec 2026, right side, black wristband",5,8.57,0.17,-58,4,1,,,0.58,0.48,5,0.95
+20261204,7078.23,"Dec 2026, white T-shirt","Dec 2026, left side, checked shirt",2,12.2,0.13,-70,5,0,goalkeeper,closed before the hit,0.79,0.46,5,0.79
+20261204,7106.1,"Dec 2026, left side, jeans shirt","Dec 2026, right side, black wristband",5,4.2,0.07,-71,1,1,,,0.77,0.53,1,0.77
+20261204,7129.97,"Dec 2026, left side, jeans shirt","Dec 2026, right side, black wristband",5,6.93,0.07,-63,5,1,,,0.79,0.45,5,0.79
+20261204,7267.0,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,2.63,0.1,70,4,0,2-rod,closed before the hit,0.18,0.4,5,0.69
+20261204,7277.93,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,9.73,0.13,-58,5,1,,,0.61,0.51,1,0.72
+20261204,7346.07,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,5.6,0.2,75,2,1,,,0.46,0.47,5,0.65
+20261204,7387.93,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,5.77,0.5,-82,1,0,2-rod,the goalie got there,0.6,0.55,5,0.87
+20261204,7427.87,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,5.37,0.73,42,5,0,2-rod,the goalie got there,0.31,0.5,1,0.87
+20261204,7460.8,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,5.13,0.03,-68,2,0,goalkeeper,already closed,0.27,0.51,5,0.92
+20261204,7548.37,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,5.13,0.27,65,2,0,2-rod,closed before the hit,0.24,0.44,5,0.74
+20261204,7550.97,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,1.93,0.2,62,2,0,goalkeeper,closed before the hit,0.29,0.47,1,0.71
+20261204,7581.73,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,5.73,0.13,-22,3,1,,,0.22,0.44,1,0.75
+20261204,7614.9,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,1.23,0.9,-78,1,1,,,0.71,0.48,5,0.72
+20261204,7645.63,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,1.37,0.03,92,5,1,,,0.39,0.49,1,0.76
+20261204,7690.1,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,9.67,0.2,73,4,0,goalkeeper,closed before the hit,0.28,0.41,5,0.81
+20261204,7741.07,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,5.9,0.17,58,3,1,,,0.25,0.5,1,0.77
+20261204,7776.37,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,1.7,0.2,86,1,0,unclear,unclear,0.45,0.47,5,0.72
+20261204,7783.47,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,1.8,0.33,95,1,0,unclear,unclear,0.69,0.62,5,0.88
+20261204,7923.13,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,5.5,0.43,-56,5,0,unclear,unclear,0.8,0.48,5,0.8
+20261204,7965.8,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,2.7,0.17,75,2,0,goalkeeper,closed before the hit,0.4,0.48,1,0.72
+20261204,7988.2,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,8.1,0.27,76,3,1,,,0.2,0.46,1,0.86
+20261204,8018.63,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,4.07,0.13,-69,1,0,2-rod,already closed,0.57,0.47,5,0.72
+20261204,8042.13,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,5.93,0.07,-67,1,0,goalkeeper,already closed,0.48,0.56,5,0.91
+20261204,8073.67,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,4.17,0.17,-85,5,0,unclear,unclear,0.87,0.51,5,0.87
+20261204,8129.93,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,10.93,0.17,-71,4,1,,,0.49,0.52,5,0.89
+20261204,8230.83,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,11.0,0.33,83,1,0,unclear,unclear,0.66,0.46,1,0.66
+20261204,8250.43,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,1.8,0.17,36,4,1,,,0.32,0.48,1,0.72
+20261204,8277.8,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,8.0,0.13,-15,3,1,,,0.29,0.44,1,0.72
+20261204,8384.27,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,6.13,0.07,83,3,1,,,0.45,0.5,1,0.75
+20261204,8410.47,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,2.03,0.07,65,2,0,goalkeeper,already closed,0.38,0.49,1,0.72
+20261204,8460.27,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,6.23,0.07,83,3,1,,,0.31,0.53,4,0.75
+20261204,8480.6,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,6.0,0.33,-65,5,1,,,0.74,0.44,5,0.74
+20261204,8539.53,"Dec 2026, left side, jeans shirt","Dec 2026, right side, white T-shirt",5,8.07,0.53,-69,5,1,,,0.84,0.5,5,0.84
+20261204,8563.4,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,6.57,0.73,71,3,0,unclear,unclear,0.33,0.47,1,0.64
+20261204,8628.3,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,8.57,0.3,64,3,0,2-rod,the goalie got there,0.4,0.45,5,0.73
+20261204,8706.2,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,3.0,1.07,75,4,0,goalkeeper,the goalie got there,0.45,0.46,1,0.69
+20261204,8855.47,"Dec 2026, right side, sun print","Dec 2026, left side, checked shirt",2,6.73,0.13,-12,5,1,,,0.74,0.45,5,0.74
+20261204,8966.7,"Dec 2026, white T-shirt","Dec 2026, left side, dark red shirt",2,1.7,0.27,38,5,1,,,0.54,0.51,1,0.64
+20261204,9082.73,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,13.13,0.17,73,2,1,,,0.3,0.39,3,0.49
+20261204,9161.0,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,8.53,0.17,13,1,0,unclear,unclear,0.62,0.41,1,0.62
+20261204,9232.5,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,6.57,0.03,79,5,0,goalkeeper,already closed,0.42,0.38,3,0.48
+20261204,9239.6,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,5.83,0.9,80,2,0,2-rod,closed before the hit,0.28,0.37,3,0.6
+20261204,9303.23,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,3.87,0.2,82,2,0,2-rod,the goalie got there,0.48,0.44,5,0.55
+20261204,9335.8,"Dec 2026, white T-shirt","Dec 2026, left side, dark red shirt",2,11.77,0.13,-65,4,1,,,0.49,0.44,4,0.49
+20261204,9380.47,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,30.7,0.2,81,1,1,,,0.53,0.45,5,0.58
+20261204,9408.77,"Dec 2026, white T-shirt","Dec 2026, left side, dark red shirt",2,16.2,0.13,-63,4,0,goalkeeper,closed before the hit,0.47,0.49,1,0.6
+20261204,9425.3,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,7.2,0.2,77,2,0,2-rod,already closed,0.23,0.45,5,0.7
+20261204,9433.87,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,8.27,0.07,82,5,0,2-rod,the goalie got there,0.42,0.43,1,0.67
+20261204,9441.67,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,7.03,0.2,76,3,1,,,0.29,0.43,4,0.52
+20261204,9507.27,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,1.77,0.23,52,4,0,unclear,unclear,0.7,0.52,4,0.7
+20261204,9517.3,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,2.43,0.1,79,4,1,,,0.73,0.53,5,0.86
+20261204,9561.17,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,5.2,0.1,82,5,1,,,0.74,0.48,5,0.74
+20261204,9616.1,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,2.43,0.2,63,3,0,2-rod,closed before the hit,0.37,0.48,1,0.67
+20261204,9638.4,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,7.87,0.17,77,4,1,,,0.55,0.51,5,0.7
+20261204,9685.77,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,13.9,0.1,-14,5,1,,,0.49,0.49,1,0.67
+20261204,9718.6,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,12.9,0.17,70,1,1,,,0.64,0.52,1,0.64
+20261204,9728.87,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,1.97,0.17,-9,3,0,goalkeeper,the goalie got there,0.35,0.48,1,0.69
+20261204,9758.7,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,7.1,0.3,64,2,0,2-rod,closed before the hit,0.49,0.52,5,0.62
+20261204,9764.13,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,4.7,0.03,84,5,0,goalkeeper,the goalie got there,0.52,0.49,1,0.6
+20261204,9814.53,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,5.77,0.3,70,4,0,2-rod,already closed,0.4,0.5,1,0.6
+20261204,9816.6,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,1.5,0.13,32,3,0,goalkeeper,already closed,0.33,0.49,1,0.63
+20261204,9875.17,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,10.07,0.2,61,3,1,,,0.34,0.48,5,0.68
+20261204,9904.73,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,6.07,0.2,75,2,0,2-rod,the goalie got there,0.63,0.5,1,0.77
+20261204,9911.17,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,5.63,0.27,75,2,0,goalkeeper,already closed,0.65,0.45,1,0.73
+20261204,9935.27,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,5.87,0.1,89,3,0,goalkeeper,already closed,0.34,0.41,1,0.64
+20261204,9938.53,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,1.93,0.17,73,5,1,,,0.75,0.48,5,0.75
+20261204,9970.7,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,7.87,0.23,86,3,1,,,0.3,0.47,1,0.66
+20261204,10067.53,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,5.3,0.23,67,2,0,goalkeeper,closed before the hit,0.48,0.43,1,0.57
+20261204,10081.9,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,9.03,0.17,72,3,0,unclear,unclear,0.19,0.43,1,0.64
+20261204,10154.2,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,4.5,0.07,81,5,1,,,0.54,0.46,1,0.55
+20261204,10183.8,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,2.9,0.2,68,2,0,goalkeeper,closed before the hit,0.56,0.48,1,0.72
+20261204,10209.27,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,4.83,0.17,72,1,1,,,0.64,0.45,1,0.64
+20261204,10232.27,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,9.73,0.67,81,2,1,,,0.34,0.51,5,0.65
+20261204,10246.73,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,1.93,0.93,-8,5,1,,,0.61,0.47,1,0.63
+20261204,10348.2,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,9.27,0.23,80,2,0,2-rod,closed before the hit,0.32,0.48,5,0.73
+20261204,10359.2,"Dec 2026, white T-shirt","Dec 2026, left side, dark red shirt",2,3.2,0.1,-61,3,1,,,0.48,0.53,2,0.59
+20261204,10389.1,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, black wristband",5,16.6,0.03,80,5,0,2-rod,the goalie got there,0.3,0.41,1,0.65
+20261204,10422.2,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,2.47,0.47,-260,3,0,goalkeeper,closed before the hit,0.34,0.49,5,0.63
+20261204,10507.23,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,5.7,0.13,71,2,0,2-rod,closed before the hit,0.54,0.44,1,0.67
+20261204,10509.23,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,1.33,0.3,48,2,1,,,0.49,0.47,1,0.7
+20261204,10554.1,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,6.07,0.1,-19,3,1,,,0.42,0.49,1,0.69
+20261204,10618.2,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,4.23,0.07,73,3,1,,,0.42,0.47,1,0.65
+20261204,10643.6,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,4.2,0.17,83,3,0,2-rod,closed before the hit,0.41,0.45,1,0.61
+20261204,10720.6,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,1.57,0.23,7,5,1,,,0.52,0.48,1,0.64
+20261204,10739.37,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,2.47,0.2,82,3,0,goalkeeper,closed before the hit,0.37,0.46,1,0.59
+20261204,10753.8,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,5.67,0.4,77,4,0,2-rod,the goalie got there,0.35,0.45,1,0.64
+20261204,10780.67,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,5.57,0.03,84,5,1,,,0.36,0.45,1,0.64
+20261204,10808.97,"Dec 2026, right side, sun print",,2,6.53,0.03,56,3,1,,,,,,
+20261204,10867.0,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,6.2,0.17,-18,3,0,2-rod,the goalie got there,0.35,0.46,1,0.61
+20261204,10880.8,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,5.8,0.2,73,1,1,,,0.66,0.48,1,0.66
+20261204,10909.9,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,6.63,0.17,81,2,0,goalkeeper,already closed,0.42,0.48,1,0.76
+20261204,10945.8,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,3.6,0.2,61,2,0,goalkeeper,closed before the hit,0.37,0.44,1,0.62
+20261204,10952.8,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,6.13,0.33,63,2,1,,,0.4,0.44,1,0.61
+20261204,10978.53,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,6.6,0.2,74,2,0,goalkeeper,already closed,0.54,0.47,1,0.63
+20261204,11018.2,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,6.1,0.13,-22,5,0,unclear,unclear,0.29,0.43,1,0.6
+20261204,11054.53,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,9.1,0.27,75,1,1,,,0.74,0.48,1,0.74
+20261204,11262.87,"Dec 2026, right side, sun print","Dec 2026, left side, dark red shirt",2,22.97,0.2,54,3,0,goalkeeper,the goalie got there,0.37,0.46,1,0.59
+20261204,11274.9,"Dec 2026, black T-shirt and white glove","Dec 2026, right side, white T-shirt",5,5.27,0.2,73,1,0,goalkeeper,the goalie got there,0.69,0.45,1,0.69
+20261204,11630.53,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,3.03,0.63,79,3,1,,,0.04,0.54,5,0.95
+20261204,11689.97,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,2.2,0.27,220,5,0,unclear,unclear,0.95,0.52,5,0.95
+20261204,11748.0,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,3.83,0.07,-225,1,0,unclear,unclear,0.7,0.57,5,0.76
+20261204,11799.17,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,4.23,0.83,320,3,0,goalkeeper,already closed,0.68,0.63,2,0.88
+20261204,11803.13,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,0.17,0.9,323,3,1,,,0.24,0.56,1,0.85
+20261204,12053.43,"Dec 2026, white T-shirt",,2,9.37,0.07,-69,5,0,goalkeeper,already closed,,,,
+20261204,12394.87,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,3.17,0.1,-42,5,1,,,0.52,0.5,1,0.79
+20261204,12415.7,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,8.03,0.23,-5,5,0,2-rod,closed before the hit,0.43,0.45,1,0.6
+20261204,12454.87,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,8.97,0.2,5,5,0,2-rod,closed before the hit,0.53,0.47,1,0.65
+20261204,12470.17,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,8.8,0.13,16,1,0,goalkeeper,closed before the hit,0.67,0.48,1,0.67
+20261204,12484.0,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,0.0,1.13,-161,5,0,beside,beside the goal,0.84,0.52,4,0.85
+20261204,12522.4,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,9.67,0.1,-70,4,0,goalkeeper,already closed,0.36,0.44,5,0.72
+20261204,12549.0,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,6.73,0.13,-62,5,1,,,0.64,0.47,5,0.64
+20261204,12587.07,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,7.17,0.13,-66,4,0,goalkeeper,already closed,0.26,0.45,5,0.68
+20261204,12608.6,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,7.3,0.17,-1,5,1,,,0.37,0.39,1,0.69
+20261204,12629.43,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,9.7,0.03,-73,1,1,,,0.24,0.39,5,0.75
+20261204,12698.73,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,10.4,0.17,-1,4,1,,,0.34,0.43,3,0.52
+20261204,12757.3,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,7.83,0.17,-77,1,0,2-rod,closed before the hit,0.55,0.48,1,0.55
+20261204,12784.9,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,6.67,0.13,-67,5,1,,,0.61,0.45,1,0.65
+20261204,12807.43,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,13.3,0.5,-2,5,0,2-rod,the goalie got there,0.51,0.47,1,0.6
+20261204,12845.47,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,12.8,0.13,5,5,1,,,0.64,0.44,5,0.64
+20261204,12873.0,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,12.63,0.13,11,2,0,goalkeeper,already closed,0.4,0.47,5,0.64
+20261204,12900.0,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,12.93,0.17,-70,5,1,,,0.68,0.47,5,0.68
+20261204,12927.57,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,10.53,0.13,-59,4,0,goalkeeper,the goalie got there,0.41,0.46,5,0.78
+20261204,12933.33,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,5.17,0.1,-63,5,1,,,0.47,0.44,1,0.71
+20261204,12956.23,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,8.8,0.13,8,2,1,,,0.52,0.46,1,0.68
+20261204,12988.93,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,11.53,0.33,10,1,0,2-rod,closed before the hit,0.67,0.45,1,0.67
+20261204,13015.47,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,18.37,0.13,-59,5,0,goalkeeper,closed before the hit,0.79,0.46,5,0.79
+20261204,13078.87,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,12.77,0.13,-73,5,1,,,0.69,0.43,5,0.69
+20261204,13139.9,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,9.47,0.13,-71,5,1,,,0.72,0.43,5,0.72
+20261204,13220.03,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,11.77,0.1,-70,2,1,,,0.29,0.46,4,0.61
+20261204,13275.3,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,4.57,0.17,-10,5,0,goalkeeper,already closed,0.56,0.46,5,0.56
+20261204,13309.13,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,11.2,0.13,-67,4,0,2-rod,closed before the hit,0.52,0.46,5,0.69
+20261204,13324.63,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,13.17,0.17,-68,5,0,2-rod,closed before the hit,0.66,0.42,5,0.66
+20261204,13338.47,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,4.4,0.1,7,5,1,,,0.54,0.44,5,0.54
+20261204,13416.17,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,9.4,0.1,14,2,1,,,0.48,0.49,1,0.64
+20261204,13445.43,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,11.27,0.13,-71,5,1,,,0.77,0.46,5,0.77
+20261204,13492.93,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,13.63,0.17,4,5,0,2-rod,closed before the hit,0.37,0.44,1,0.61
+20261204,13516.5,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,16.03,0.1,-74,4,0,goalkeeper,closed before the hit,0.3,0.43,5,0.68
+20261204,13540.47,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,10.6,0.13,-70,4,0,2-rod,already closed,0.38,0.47,5,0.68
+20261204,13620.37,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,20.0,0.13,-61,3,0,goalkeeper,already closed,0.67,0.39,3,0.67
+20261204,13665.0,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,16.37,0.17,20,3,1,,,0.29,0.46,1,0.63
+20261204,13725.47,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,16.03,0.13,-59,4,0,goalkeeper,already closed,0.53,0.48,5,0.65
+20261204,13733.3,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,7.23,0.1,-63,4,0,goalkeeper,closed before the hit,0.36,0.46,5,0.84
+20261204,13821.27,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,9.1,0.13,-65,4,0,goalkeeper,already closed,0.41,0.38,5,0.52
+20261204,13828.23,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,6.33,0.0,-56,2,0,2-rod,already closed,0.27,0.46,5,0.79
+20261204,13838.63,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,9.37,0.2,62,1,1,,,0.47,0.43,5,0.64
+20261204,13882.03,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,11.1,0.2,3,2,1,,,0.41,0.49,5,0.72
+20261204,13929.67,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,15.0,0.1,-62,5,1,,,0.65,0.46,1,0.7
+20261204,13959.3,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,10.33,0.17,4,4,0,goalkeeper,closed before the hit,0.58,0.5,4,0.58
+20261204,13996.1,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,9.93,0.17,-7,5,0,goalkeeper,already closed,0.43,0.45,1,0.66
+20261204,14073.13,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,8.43,0.13,-65,5,1,,,0.72,0.48,5,0.72
+20261204,14147.43,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,15.33,0.17,-62,3,1,,,0.37,0.47,5,0.73
+20261204,14194.23,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,6.2,0.2,10,1,1,,,0.67,0.48,1,0.67
+20261204,14292.3,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, white T-shirt",5,9.67,0.17,11,2,0,goalkeeper,already closed,0.35,0.51,5,0.82
+20261204,14319.57,"Dec 2026, right side, sun print","Dec 2026, left side, green print",2,8.2,0.17,73,3,0,2-rod,the goalie got there,0.27,0.53,1,0.71
+20261204,14390.83,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, white T-shirt",5,8.7,0.1,12,5,1,,,0.72,0.53,5,0.72
+20261204,14427.3,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,11.17,0.2,17,2,0,2-rod,already closed,0.63,0.48,1,0.87
+20261204,14435.43,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,6.83,0.13,-62,4,1,,,0.26,0.47,5,0.72
+20261204,14461.3,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,10.03,0.1,1,4,1,,,0.27,0.41,1,0.48
+20261204,14557.93,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,18.2,0.13,-63,3,1,,,0.48,0.42,5,0.76
+20261204,14582.03,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,12.83,0.13,10,4,0,2-rod,already closed,0.58,0.5,1,0.58
+20261204,14617.67,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,9.87,0.13,5,2,1,,,0.4,0.47,1,0.72
+20261204,14641.2,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,7.33,0.1,-70,5,1,,,0.74,0.47,5,0.74
+20261204,14726.0,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,12.93,0.1,-1,2,1,,,0.57,0.47,1,0.78
+20261204,14759.97,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,17.5,0.2,-57,3,1,,,0.49,0.47,5,0.82
+20261204,14824.83,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,15.87,0.13,-62,5,1,,,0.85,0.5,5,0.85
+20261204,14848.93,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,10.47,0.17,5,2,1,,,0.51,0.48,1,0.65
+20261204,14878.8,"Dec 2026, left side, olive T-shirt","Dec 2026, right side, black wristband",5,11.93,0.1,23,4,1,,,0.4,0.46,1,0.76
+20261204,14905.97,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,14.17,0.13,-72,4,0,2-rod,already closed,0.26,0.47,5,0.72
+20261204,14915.53,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,8.77,0.1,-58,2,1,,,0.18,0.45,5,0.69
+20261204,14995.13,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,12.7,0.07,-64,3,0,2-rod,the goalie got there,0.27,0.44,1,0.67
+20261204,15025.93,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,13.57,0.13,-66,4,0,2-rod,already closed,0.15,0.46,5,0.83
+20261204,15041.53,"Dec 2026, white T-shirt","Dec 2026, left side, green print",2,14.93,0.13,-58,3,1,,,0.55,0.5,5,0.64
