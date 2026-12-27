@@ -1,0 +1,89 @@
+{
+ "name": "Bonzini B90",
+ "note": "All lengths in metres. Origin = centre of the playfield surface. X = across the table (right in the image), Y = along the table (away from the camera), Z = up. Rod spacing 0.165 was estimated from the 34.5 mm ball and the 1.50 m cabinet; measure it on your table and scale the other lengths if it differs.",
+ "rod_spacing": 0.165,
+ "wall_width": 0.7225,
+ "field_width": 0.6965,
+ "rod_height": 0.0952,
+ "rail_height": 0.1006,
+ "field_length": 1.225,
+ "goal_width": 0.2,
+ "ball_diameter": 0.0345,
+ "foot_length": 0.092,
+ "head_length": 0.038,
+ "rods": [
+  {
+   "id": 0,
+   "name": "goalkeeper",
+   "side": "L",
+   "figures": 1,
+   "pitch": 0,
+   "travel": 0.076,
+   "handle": 0.086
+  },
+  {
+   "id": 1,
+   "name": "2-rod",
+   "side": "L",
+   "figures": 2,
+   "pitch": 0.281,
+   "travel": 0.172,
+   "handle": 0.165
+  },
+  {
+   "id": 2,
+   "name": "3-rod",
+   "side": "R",
+   "figures": 3,
+   "pitch": 0.199,
+   "travel": 0.116,
+   "handle": 0.105
+  },
+  {
+   "id": 3,
+   "name": "5-rod",
+   "side": "L",
+   "figures": 5,
+   "pitch": 0.1245,
+   "travel": 0.066,
+   "handle": 0.067
+  },
+  {
+   "id": 4,
+   "name": "5-rod",
+   "side": "R",
+   "figures": 5,
+   "pitch": 0.1245,
+   "travel": 0.066,
+   "handle": 0.067
+  },
+  {
+   "id": 5,
+   "name": "3-rod",
+   "side": "L",
+   "figures": 3,
+   "pitch": 0.199,
+   "travel": 0.116,
+   "handle": 0.105
+  },
+  {
+   "id": 6,
+   "name": "2-rod",
+   "side": "R",
+   "figures": 2,
+   "pitch": 0.281,
+   "travel": 0.172,
+   "handle": 0.165
+  },
+  {
+   "id": 7,
+   "name": "goalkeeper",
+   "side": "R",
+   "figures": 1,
+   "pitch": 0,
+   "travel": 0.076,
+   "handle": 0.086
+  }
+ ],
+ "handle_note": "handle: the grip starts at wall_width/2 + 0.04 + handle + slide on the handle side. travel: how far the rod can slide from the middle."
+}

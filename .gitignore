@@ -1,0 +1,11 @@
+# output of the program
+foos-vision/results/
+# big originals stay outside the repo
+videos/
+*.mp4
+*.mkv
+*.webm
+# python
+__pycache__/
+*.pyc
+.venv/

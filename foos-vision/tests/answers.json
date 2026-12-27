@@ -1,0 +1,862 @@
+[
+{
+"video": "play/e2.mp4",
+"t": 375.13,
+"rod": 2,
+"hit": "chip",
+"style": "jump over",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/c2.mp4",
+"t": 285.5,
+"rod": 3,
+"hit": "brush",
+"style": null,
+"grip": null,
+"lane": "lane",
+"round": 1
+},
+{
+"video": "play/d4.mp4",
+"t": 23.5,
+"rod": 4,
+"hit": "straight",
+"style": "tic-tac",
+"grip": null,
+"lane": "lane",
+"round": 1
+},
+{
+"video": "play/d3.mp4",
+"t": 85.98,
+"rod": 3,
+"hit": "straight",
+"style": "tic-tac",
+"grip": null,
+"lane": "lane",
+"round": 1
+},
+{
+"video": "play/e2.mp4",
+"t": 16.13,
+"rod": 2,
+"hit": "chip",
+"style": "pull",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/a2.mp4",
+"t": 262.43,
+"rod": 5,
+"hit": "squared",
+"style": "pull",
+"grip": "snake",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/e3.mp4",
+"t": 112.1,
+"rod": 2,
+"hit": "spray",
+"style": "pull",
+"grip": "open",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/a2.mp4",
+"t": 432.73,
+"rod": 6,
+"hit": "brush",
+"style": null,
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/a2.mp4",
+"t": 473.7,
+"rod": 2,
+"hit": "squared",
+"style": "push",
+"grip": "snake",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/a3.mp4",
+"t": 424.3,
+"rod": 1,
+"hit": "spray",
+"style": "tic-tac",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/d4.mp4",
+"t": 582.02,
+"rod": 2,
+"hit": "spray",
+"style": "pull",
+"grip": "snake",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/c2.mp4",
+"t": 37.2,
+"rod": 2,
+"hit": "squared",
+"style": "pull",
+"grip": "open",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/e2.mp4",
+"t": 303.17,
+"rod": 5,
+"hit": null,
+"style": null,
+"grip": null,
+"lane": null,
+"round": 1
+},
+{
+"video": "play/e2.mp4",
+"t": 411.13,
+"rod": 5,
+"hit": "chip",
+"style": null,
+"grip": null,
+"lane": null,
+"round": 1
+},
+{
+"video": "play/c2.mp4",
+"t": 393.5,
+"rod": 4,
+"hit": "straight",
+"style": "tic-tac",
+"grip": null,
+"lane": "lane",
+"round": 1
+},
+{
+"video": "play/e4.mp4",
+"t": 368.73,
+"rod": 3,
+"hit": "brush",
+"style": "none",
+"grip": null,
+"lane": "lane",
+"round": 1
+},
+{
+"video": "play/d4.mp4",
+"t": 490.57,
+"rod": 4,
+"hit": "brush",
+"style": "none",
+"grip": null,
+"lane": "lane",
+"round": 1
+},
+{
+"video": "play/c2.mp4",
+"t": 289.03,
+"rod": 3,
+"hit": "brush",
+"style": "tic-tac",
+"grip": null,
+"lane": null,
+"round": 1
+},
+{
+"video": "play/c2.mp4",
+"t": 174.53,
+"rod": 3,
+"hit": "brush",
+"style": null,
+"grip": null,
+"lane": "lane",
+"round": 1
+},
+{
+"video": "play/e3.mp4",
+"t": 386.8,
+"rod": 4,
+"hit": "brush",
+"style": "tic-tac",
+"grip": null,
+"lane": "wall",
+"round": 1
+},
+{
+"video": "play/a3.mp4",
+"t": 550.87,
+"rod": 4,
+"hit": "straight",
+"style": "tic-tac",
+"grip": null,
+"lane": "lane",
+"round": 1
+},
+{
+"video": "play/a2.mp4",
+"t": 381.3,
+"rod": 6,
+"hit": "brush",
+"style": "tic-tac",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/a2.mp4",
+"t": 2.53,
+"rod": 3,
+"hit": "brush",
+"style": "tic-tac",
+"grip": null,
+"lane": "wall",
+"round": 1
+},
+{
+"video": "play/d3.mp4",
+"t": 27.18,
+"rod": 5,
+"hit": "spray",
+"style": "push",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/e4.mp4",
+"t": 21.97,
+"rod": 2,
+"hit": "chip",
+"style": "jump over",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/a2.mp4",
+"t": 558.97,
+"rod": 6,
+"hit": "brush",
+"style": "none",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/e2.mp4",
+"t": 103.17,
+"rod": 2,
+"hit": "side",
+"style": "bank",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/a2.mp4",
+"t": 511.6,
+"rod": 6,
+"hit": null,
+"style": "stick wall",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/d4.mp4",
+"t": 543.68,
+"rod": 4,
+"hit": "brush",
+"style": null,
+"grip": null,
+"lane": "wall",
+"round": 1
+},
+{
+"video": "play/e4.mp4",
+"t": 439.9,
+"rod": 2,
+"hit": "chip",
+"style": "jump over",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/c2.mp4",
+"t": 269.6,
+"rod": 5,
+"hit": "side",
+"style": "bank",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/e2.mp4",
+"t": 338.1,
+"rod": 2,
+"hit": "straight",
+"style": "jump over",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/e4.mp4",
+"t": 60.33,
+"rod": 3,
+"hit": "brush",
+"style": "none",
+"grip": null,
+"lane": "lane",
+"round": 1
+},
+{
+"video": "play/e2.mp4",
+"t": 157.6,
+"rod": 2,
+"hit": "chip",
+"style": "pull",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/e3.mp4",
+"t": 517.1,
+"rod": 5,
+"hit": "chip",
+"style": "push",
+"grip": "open",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/d3.mp4",
+"t": 443.85,
+"rod": 5,
+"hit": "straight",
+"style": "jump over",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/d3.mp4",
+"t": 494.33,
+"rod": 6,
+"hit": "spray",
+"style": "pull",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/d4.mp4",
+"t": 370.38,
+"rod": 2,
+"hit": "spray",
+"style": "push",
+"grip": "snake",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/a2.mp4",
+"t": 276.4,
+"rod": 3,
+"hit": "chip",
+"style": "tic-tac",
+"grip": null,
+"lane": null,
+"round": 1
+},
+{
+"video": "play/d3.mp4",
+"t": 454.33,
+"rod": 3,
+"hit": "chip",
+"style": "none",
+"grip": null,
+"lane": null,
+"round": 1
+},
+{
+"video": "play/e4.mp4",
+"t": 551.3,
+"rod": 1,
+"hit": "chip",
+"style": null,
+"grip": "open",
+"lane": null,
+"round": 1
+},
+{
+"video": "20150927 final",
+"t": 1228.2,
+"rod": 2,
+"hit": "squared",
+"style": "pull-push",
+"grip": "snake",
+"lane": null,
+"round": 1
+},
+{
+"video": "20150927 final",
+"t": 1531.67,
+"rod": 2,
+"hit": "squared",
+"style": "pull",
+"grip": "snake",
+"lane": null,
+"round": 1
+},
+{
+"video": "20150927 final",
+"t": 1678.6,
+"rod": 5,
+"hit": "squared",
+"style": "push-pull",
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/a2.mp4",
+"t": 396.53,
+"rod": 2,
+"hit": "spray",
+"style": "push-pull",
+"grip": "snake",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/a3.mp4",
+"t": 256.47,
+"rod": 5,
+"hit": "chip",
+"style": null,
+"grip": "closed",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/e4.mp4",
+"t": 494.2,
+"rod": 1,
+"hit": "chip",
+"style": "bank",
+"grip": "open",
+"lane": null,
+"round": 1
+},
+{
+"video": "play/d3.mp4",
+"t": 382.05,
+"rod": 1,
+"hit": "brush",
+"style": "jump over",
+"grip": "open",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "straight",
+"style": null,
+"grip": "closed"
+}
+},
+{
+"video": "play/d4.mp4",
+"t": 337.02,
+"rod": 2,
+"hit": "squared",
+"style": "pull",
+"grip": "snake",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "squared",
+"style": "pull",
+"grip": null
+}
+},
+{
+"video": "play/e3.mp4",
+"t": 482.73,
+"rod": 2,
+"hit": "not a hit",
+"style": "push",
+"grip": "open",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "chip",
+"style": null,
+"grip": "closed"
+}
+},
+{
+"video": "play/d3.mp4",
+"t": 117.3,
+"rod": 2,
+"hit": "squared",
+"style": "push",
+"grip": "snake",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "squared",
+"style": "push",
+"grip": "snake"
+}
+},
+{
+"video": "play/e3.mp4",
+"t": 155.2,
+"rod": 5,
+"hit": "squared",
+"style": "push",
+"grip": "open",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "squared",
+"style": "push",
+"grip": "open"
+}
+},
+{
+"video": "play/e4.mp4",
+"t": 17.17,
+"rod": 1,
+"hit": "spray",
+"style": "pull",
+"grip": "open",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "spray",
+"style": "pull",
+"grip": "closed"
+}
+},
+{
+"video": "play/c2.mp4",
+"t": 267.43,
+"rod": 3,
+"hit": null,
+"style": null,
+"grip": null,
+"lane": null,
+"round": 2,
+"program": {
+"hit": "straight",
+"style": "tic-tac",
+"grip": null
+}
+},
+{
+"video": "play/e4.mp4",
+"t": 255.43,
+"rod": 6,
+"hit": "squared",
+"style": "push",
+"grip": "closed",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "squared",
+"style": "push",
+"grip": "closed"
+}
+},
+{
+"video": "play/d3.mp4",
+"t": 254.6,
+"rod": 3,
+"hit": "spray",
+"style": null,
+"grip": null,
+"lane": null,
+"round": 2,
+"program": {
+"hit": "straight",
+"style": "tic-tac",
+"grip": null
+}
+},
+{
+"video": "play/a3.mp4",
+"t": 40.67,
+"rod": 5,
+"hit": "chip",
+"style": "push",
+"grip": "snake",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "chip",
+"style": "push",
+"grip": "snake"
+}
+},
+{
+"video": "play/e4.mp4",
+"t": 300.7,
+"rod": 1,
+"hit": null,
+"style": "push",
+"grip": "open",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "squared",
+"style": "push",
+"grip": "unclear"
+}
+},
+{
+"video": "play/e3.mp4",
+"t": 402.5,
+"rod": 2,
+"hit": null,
+"style": "pull",
+"grip": "open",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "squared",
+"style": "pull",
+"grip": "snake"
+}
+},
+{
+"video": "play/e4.mp4",
+"t": 415.8,
+"rod": 2,
+"hit": "squared",
+"style": "pull",
+"grip": "closed",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "squared",
+"style": "pull",
+"grip": "closed"
+}
+},
+{
+"video": "play/e4.mp4",
+"t": 19.23,
+"rod": 4,
+"hit": "brush",
+"style": null,
+"grip": null,
+"lane": null,
+"round": 2,
+"program": {
+"hit": "brush",
+"style": "tic-tac",
+"grip": null
+}
+},
+{
+"video": "play/e3.mp4",
+"t": 295.87,
+"rod": 5,
+"hit": null,
+"style": null,
+"grip": "closed",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "chip",
+"style": "pull kick",
+"grip": "closed"
+}
+},
+{
+"video": "play/c2.mp4",
+"t": 140.9,
+"rod": 4,
+"hit": "brush",
+"style": "none",
+"grip": null,
+"lane": null,
+"round": 2,
+"program": {
+"hit": "brush",
+"style": "tic-tac",
+"grip": null
+}
+},
+{
+"video": "play/e2.mp4",
+"t": 553.5,
+"rod": 2,
+"hit": "squared",
+"style": "push",
+"grip": "closed",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "squared",
+"style": "push",
+"grip": "closed"
+}
+},
+{
+"video": "play/e3.mp4",
+"t": 490.33,
+"rod": 6,
+"hit": "chip",
+"style": "bank",
+"grip": "closed",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "chip",
+"style": "bank",
+"grip": null
+}
+},
+{
+"video": "play/e3.mp4",
+"t": 354.93,
+"rod": 5,
+"hit": "not a hit",
+"style": "pull",
+"grip": "open",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "spray",
+"style": "pull",
+"grip": "open"
+}
+},
+{
+"video": "play/d4.mp4",
+"t": 314.35,
+"rod": 2,
+"hit": null,
+"style": "push",
+"grip": "snake",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "squared",
+"style": "push",
+"grip": "snake"
+}
+},
+{
+"video": "play/e4.mp4",
+"t": 87.17,
+"rod": 2,
+"hit": "chip",
+"style": "pull",
+"grip": "closed",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "chip",
+"style": "pull",
+"grip": "closed"
+}
+},
+{
+"video": "play/d3.mp4",
+"t": 168.08,
+"rod": 4,
+"hit": "brush",
+"style": null,
+"grip": null,
+"lane": null,
+"round": 2,
+"program": {
+"hit": "brush",
+"style": null,
+"grip": null
+}
+},
+{
+"video": "play/a2.mp4",
+"t": 157.83,
+"rod": 3,
+"hit": "straight",
+"style": null,
+"grip": null,
+"lane": null,
+"round": 2,
+"program": {
+"hit": "straight",
+"style": "stick wall",
+"grip": null
+}
+},
+{
+"video": "play/c2.mp4",
+"t": 281.83,
+"rod": 3,
+"hit": "brush",
+"style": null,
+"grip": null,
+"lane": null,
+"round": 2,
+"program": {
+"hit": "straight",
+"style": "tic-tac",
+"grip": null
+}
+},
+{
+"video": "play/e3.mp4",
+"t": 460.7,
+"rod": 6,
+"hit": "brush",
+"style": null,
+"grip": "closed",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "squared",
+"style": "pull",
+"grip": "closed"
+}
+},
+{
+"video": "play/a2.mp4",
+"t": 56.73,
+"rod": 6,
+"hit": "brush",
+"style": null,
+"grip": "closed",
+"lane": null,
+"round": 2,
+"program": {
+"hit": "brush",
+"style": "push",
+"grip": "closed"
+}
+}
+]
