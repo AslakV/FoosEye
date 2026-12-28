@@ -1,0 +1,7 @@
+{
+ "what": "Where did the ball go next? Rows: balls of the defence (2-rod and goalkeeper), the 5-rod, the 3-rod. Both teams together.",
+ "from": "five videos, 2015 to 2026, about 6.9 hours of match, counted in December 2026",
+ "columns": ["own defence", "own 5-rod", "own 3-rod", "other defence", "other 5-rod", "other 3-rod", "goal", "goal against"],
+ "doubles": {"games": 50, "counts": [[0, 78, 93, 144, 87, 135, 41, 1], [27, 0, 305, 154, 203, 63, 18, 1], [24, 43, 0, 231, 59, 26, 237, 0]]},
+ "singles": {"games": 7, "counts": [[0, 21, 10, 9, 9, 27, 9, 1], [9, 0, 55, 23, 34, 10, 5, 0], [7, 11, 0, 38, 11, 9, 37, 0]]}
+}

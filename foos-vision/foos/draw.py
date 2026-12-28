@@ -2,7 +2,7 @@
 import cv2
 import numpy as np
 from .report import hit_name
-from .goalie import ENOUGH, NAMES
+from .goalie import NAMES
 
 COL = {"red": (60, 60, 255), "blue": (255, 140, 40)}
 
@@ -247,8 +247,6 @@ def screen(frame, tr, st):
         if q["soon"] is not None:
             i = int(np.argmax(q["soon"]))
             put("shoot %s: %.0f%%" % (NAMES[i], 100 * q["soon"][i]), 24, 142, .5, (120, 230, 120) if q["soon"][i] >= .75 else (170, 170, 170))
-        else:
-            put("learning goalie %d/%d" % (q["known"], ENOUGH), 24, 142, .5, (150, 150, 150))
     rec = getattr(tr, "_recent", [])
     rec = (rec + [e for e in st.get("events", []) if e["kind"] in ("GOAL", "shot", "pass", "point", "loose ball caught", "break", "possession over 12 s", "match started", "match over")])[-14:]
     tr._recent = rec

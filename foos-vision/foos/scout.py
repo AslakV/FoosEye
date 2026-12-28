@@ -1,7 +1,7 @@
 """What the goalie analysis says, in words, as a picture, and live over the goal."""
 import cv2
 import numpy as np
-from .goalie import DEFENDERS, ENOUGH, NAMES, SPOTS, Goalie, Recorder, in_points, room
+from .goalie import DEFENDERS, DIAGONAL, ENOUGH, NAMES, SPOTS, Goalie, Recorder, in_points, outlook, room
 from .shooter import Shooter, results
 
 GREEN, SAND = (85, 138, 47), (78, 154, 211)                  # FoosEye colours, as blue-green-red
@@ -234,14 +234,14 @@ class Scout:
         t, g, m = np.array([v[0] for v in q]), np.array([v[1] for v in q]), np.array([v[2:4] for v in q])
         j = int(np.abs(t - (t[-1] - .1)).argmin())           # speeds over the last tenth of a second, as in picture()
         dt = max(t[-1] - t[j], 1e-3)
-        b = next((v[4] for v in q[::-1] if np.isfinite(v[4])), None)
+        b = next((v[4] for v in self.rec.rows[:-40:-1] if np.isfinite(v[4]) and t[-1] - v[0] < 1), None)      # behind a hand or a figure: where it was last seen
         sl = m.mean(1)
-        soon, G = None, self.now[rod]
-        if b is not None and len(G.p) >= ENOUGH and t[-1] - self.rec.rows[self.rec.first - 1][0] > .3:      # not while the ball just rolls by
+        soon, side, G = None, None, self.now[rod]
+        if b is not None and t[-1] - self.rec.rows[self.rec.first - 1][0] > .3:      # not while the ball just rolls by
             x = [g[-1] / .03, sl[-1] / .05, np.clip((g[-1] - g[j]) / dt, -1.2, 1.2) / .35, np.clip((sl[-1] - sl[j]) / dt, -1.5, 1.5) / .5, b / .05]
-            soon = G.forecast(x)
-            soon = None if soon is None else soon[0]
-        s["scout"] = dict(rod=rod, now=room(g[-1], m[-1], SPOTS), soon=soon, known=len(G.p), name=G.name)
+            soon, side = outlook(G, x)[0], outlook(G, x, DIAGONAL)[0]
+        s["scout"] = dict(rod=rod, now=room(g[-1], m[-1], SPOTS), soon=soon, known=len(G.p), name=G.name,
+                          diagonal=dict(now=room(g[-1], m[-1], DIAGONAL), soon=side))
         return p
 
     def all(self):

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FoosEye</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/load.css">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(/fonts/Poppins-Bold.ttf)}html,body{margin:0;height:100%;background:#000;overflow:hidden;font:15px/1.5 'Segoe UI Variable Text','Segoe UI',Inter,system-ui,sans-serif}canvas{width:100vw;height:100vh;object-fit:contain;display:block}
+#say{position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#a3adb8;background:#0d1117;padding:24px}[hidden]{display:none!important}
+#full{position:fixed;right:14px;top:14px;font:inherit;font-weight:500;color:#e6edf3;background:rgba(13,17,23,.82);border:1px solid #2b333d;border-radius:8px;min-height:38px;padding:0 13px;cursor:pointer;opacity:0;transition:opacity .15s}body.move #full,#full:focus-visible{opacity:1}#full:focus-visible{outline:3px solid #d39a4e}</style></head>
+<body><canvas id="pic" width="1280" height="720"></canvas><div id="say">Waiting for the picture</div><button id="full">Full screen</button>
+<script type="module">
+// One picture in a window of its own. It tells the main window that it is there, and which rod is pointed at.
+import {feed, painter} from './feed.js'
+import {isLoading, loadingBox, marks, pointer, sel} from './picture.js'
+const v = new URLSearchParams(location.search).get('v') === 'analytics' ? 'analytics' : 'live', $ = s => document.querySelector(s)
+const c = $('#pic'), say = $('#say'), link = new BroadcastChannel('fooseye')
+let S = {}, last = -1e9
+document.title = v === 'live' ? 'FoosEye live' : 'FoosEye analytics'
+const draw = v === 'analytics' ? marks(() => S.lines) : null
+feed(v === 'live' ? 'program' : 'analytics', painter(c, (x, o, im) => {x.drawImage(im, 0, 0); draw && draw(x, o, im.width, im.height); last = performance.now(); say.hidden = true}))
+if (draw) {
+  pointer(c, () => S.lines, () => link.postMessage({hover: sel.hover, pinned: sel.pinned}))
+  link.onmessage = ({data: d}) => {if ('hover' in d) {sel.hover = d.hover; sel.pinned = d.pinned}}
+}
+const here = open => link.postMessage({pop: v, open})
+async function look() {
+  here(true)
+  try {S = await (await fetch('/api/status')).json()} catch (e) {S = {note: 'FoosEye is not running any more. You can close this window.', state: 'error'}}
+  const load = isLoading(S, performance.now() - last < 2000)
+  if (load || ['idle', 'error'].includes(S.state)) {
+    const h = load ? loadingBox(S) : S.state === 'idle' ? 'No video yet. Choose one in the main window.' : String(S.note || 'That did not work. See the main window.').replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]))
+    say.hidden = false; if (say.h !== h) say.innerHTML = say.h = h
+  }
+}
+look(); setInterval(look, 800); addEventListener('pagehide', () => here(false))
+const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+$('#full').onclick = full; document.ondblclick = e => {if (e.target.id !== 'full') full()}
+document.onfullscreenchange = () => $('#full').textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'
+let still
+document.onpointermove = () => {document.body.classList.add('move'); clearTimeout(still); still = setTimeout(() => document.body.classList.remove('move'), 1800)}
+</script></body></html>

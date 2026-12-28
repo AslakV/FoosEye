@@ -1,0 +1,5 @@
+/* Loading, in the middle of the picture. Used by the window and by the pop-out */
+.load{width:min(460px,80vw);display:grid;gap:12px;justify-items:center;text-align:center;color:#e6edf3}.load h2{font:700 24px/1.25 Poppins,'Segoe UI',sans-serif;margin:0}.load .pc{font:700 44px/1 Poppins,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+.load p{margin:0;color:#a3adb8}.load p:empty{display:none}.load .name{color:#e6edf3;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.load small{color:#a3adb8;font-size:14px}
+.load .bar{width:100%;height:12px;border-radius:6px;background:#262d36;overflow:hidden}.load .bar i{display:block;height:100%;border-radius:6px;background:#d39a4e;transition:width .6s linear}.load .bar.wait i{width:34%;animation:load 1.5s ease-in-out infinite alternate}
+@keyframes load{from{margin-left:0}to{margin-left:66%}}@media(prefers-reduced-motion:reduce){.load .bar.wait i{animation:none;width:100%;opacity:.45}}

@@ -46,6 +46,7 @@ class Session:
         self._sides, self._told, self._ph = None, [], -99.0
         self.scout = None                                    # the goalies: what do they do again and again?
         self._away = None                                    # since when nobody has had a hand on a rod
+        self._glimpsed = None                                # the vanished ball that was judged already
 
     # ------------------------------------------------------------ start-up
     def setup(self, frames, upright=False):
@@ -90,10 +91,10 @@ class Session:
         except CalibrationError:
             self.turn, self.wide = turn, wide
 
-    def moved(self, frame, limit=5.0):
+    def moved(self, frame, limit=5.0, find=calibrate):
         """Has the camera or table been moved since setup? None if it cannot be told right now."""
         try:
-            cam, err = calibrate(frame, self.prof, self.wide)
+            cam, err = find(frame, self.prof, self.wide)
         except CalibrationError:
             return None
         P = np.array([[-.36, .5775, .095], [.36, .5775, .095], [-.36, -.41, .095], [.36, -.41, .095]])
@@ -132,6 +133,7 @@ class Session:
         self.understand(s, t, read, moved)
         self.n += 1
         s["path"] = self.intended_path(s["ball"])
+        s["goal_now"] = self.glimpse(t, s)
         self.scout.step(s)
         if any(e["kind"] in ("match started", "table left") for e in s["events"]):
             self.scout.new()
@@ -273,15 +275,43 @@ class Session:
                 k["end"].update(t=round(m["t1"], 2), games=m["won"])
         return out
 
+    def glimpse(self, t, s):
+        """A goal is certain only when the ball is served again, or marked on the counter. For the screen that is too late:
+        this tells it one second after the ball vanished, if the ball was followed into the goal. -> an event like GOAL,
+        with early=True, or None. It counts nowhere; the real event comes later."""
+        g = self.game
+        k = g.brk
+        if k is None or k is self._glimpsed or k.get("taken") or s["ball"]["seen"] or t - k["t"] < .95 or t - self.begin < 3:
+            return None
+        J = [j for j in self.jobs if abs(j["t"] - k["t"]) < 1.3 and j["out"]]
+        if any(not j["done"] for j in J) and t - k["t"] < 2.5:
+            return None
+        self._glimpsed = k
+        d = int(k["side"]) or 1
+        P = [j for j in J if j["path"] and j["d"] == d and j["path"]["entry"] and j["path"]["entry"]["on"] and j["path"]["entry"].get("dist", 1) < .2]
+        if not P or t - k["t"] > 4 or k["t"] - g.served < 1.5:
+            return None
+        if not k["into"] and any(j["path"] and j["path"]["entry"] and not j["path"]["entry"]["on"] for j in J):
+            return None                                      # the two looks do not agree
+        side = "L" if d < 0 else "R"
+        pl = k.get("play")
+        rod = pl["rod"] if pl and g.side[pl["rod"]] == side else next((j["rod"] for j in P if g.side[j["rod"]] == side), None)
+        e = dict(t=round(float(k["t"]), 2), kind="GOAL", team=self.tr.team[side], side=side, rod=rod, own_goal=False, early=True)
+        self._describe(e, [j for j in (self._job("goal", k["t"], .03), self._job("hit", k["t"], 1.3)) if j])
+        return e
+
     # ------------------------------------------------------------ close looks
     def extra(self, frame, t):
         """A live picture that came while another one was being worked on. It is not tracked, but it is kept for
         the close looks: with a fast camera every picture of a shot counts."""
         if self.last is None:
-            return
+            return None
         frame = shrink(frame, self.turn)
-        if not self.repeated(frame):
-            self.ring.append(dict(t=t, im=self.slow.cut(self.follow.steady(frame)), rods=None, ball=dict(seen=False), hand=None))
+        if self.repeated(frame):
+            return None
+        frame = self.follow.steady(frame)
+        self.ring.append(dict(t=t, im=self.slow.cut(frame), rods=None, ball=dict(seen=False), hand=None))
+        return frame                                         # upright and steady, for whoever wants to show it
 
     @staticmethod
     def _between(clip):
@@ -465,7 +495,8 @@ class Session:
                         e["style"] = j["path"]["style"]
                 if j["grip"][0]:
                     e["grip"] = j["grip"][0]
-                self._hold(e, j)
+                if not e.get("early"):
+                    self._hold(e, j)
         f = next((j["faint"] for j in jobs if j.get("faint") and j["d"] == d), None)
         if best and f and not e.get("hit") and f["rod"] == e["rod"] and abs(f["x"] - best[1]["entry"]["x"]) < .04:
             # only the end of the way was clear, but the faint trail from the foot leads to the same place
@@ -512,6 +543,8 @@ class Session:
         if (d * g.yg - last[1]) * d > .004:
             pts.append([round(x, 3), round(d * g.yg, 3)])
         e["path"] = pts
+        if e.get("early"):                                   # only for the screen
+            return
         for s in self.log[-40:] + self.batch:                # the shot itself: same section, same speed
             if s["kind"] == "shot" and s["rod"] == e["rod"] and abs(s["t"] - e["t"]) < 1.3:
                 s["section"] = s.get("section") or e["section"]

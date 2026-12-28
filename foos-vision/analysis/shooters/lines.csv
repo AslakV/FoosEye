@@ -1,0 +1,563 @@
+video,seconds,shooter,rod,goal,seen,hit,style,angle,hit_at_mm,goes_to_mm
+20150927_iuGq5bhD6tQ,344.53,"2015 final, left side",5,0,clear,squared,push,2.8,45,61
+20150927_iuGq5bhD6tQ,352.27,"2015 final, left side",5,1,faint,straight,,0.5,-46,-43
+20150927_iuGq5bhD6tQ,423.63,"2015 final, right side",2,1,clear,straight,,-4.9,-1,-28
+20150927_iuGq5bhD6tQ,437.97,"2015 final, left side",5,0,,,,,,
+20150927_iuGq5bhD6tQ,480.67,"2015 final, left side",5,1,,,,,,
+20150927_iuGq5bhD6tQ,548.13,"2015 final, left side",5,0,clear,squared,push,1.0,90,96
+20150927_iuGq5bhD6tQ,564.33,"2015 final, right side",2,1,clear,chip,push,-20.9,49,-71
+20150927_iuGq5bhD6tQ,601.87,"2015 final, right side",2,0,clear,chip,pull,24.0,-75,65
+20150927_iuGq5bhD6tQ,623.2,"2015 final, right side",2,1,clear,straight,,0.0,21,21
+20150927_iuGq5bhD6tQ,662.73,"2015 final, right side",2,0,clear,spray,pull,-25.1,-36,-183
+20150927_iuGq5bhD6tQ,711.53,"2015 final, left side",5,1,,,,,,
+20150927_iuGq5bhD6tQ,731.23,"2015 final, right side",2,0,,,,,,
+20150927_iuGq5bhD6tQ,783.5,"2015 final, right side",2,0,clear,straight,,-11.0,23,-39
+20150927_iuGq5bhD6tQ,792.07,"2015 final, right side",2,0,,,,,,
+20150927_iuGq5bhD6tQ,849.43,"2015 final, right side",2,1,clear,squared,pull,-5.5,-50,-81
+20150927_iuGq5bhD6tQ,866.57,"2015 final, left side",5,0,,,,,,
+20150927_iuGq5bhD6tQ,907.27,"2015 final, right side",2,0,clear,squared,push,2.4,48,61
+20150927_iuGq5bhD6tQ,962.4,"2015 final, left side",5,0,clear,spray,pull,-22.8,-54,-187
+20150927_iuGq5bhD6tQ,1032.4,"2015 final, right side",2,1,clear,squared,pull,3.8,-41,-20
+20150927_iuGq5bhD6tQ,1096.33,"2015 final, right side",2,0,,,,,,
+20150927_iuGq5bhD6tQ,1113.5,"2015 final, right side",2,0,,,,,,
+20150927_iuGq5bhD6tQ,1162.5,"2015 final, right side",2,0,clear,squared,push,2.5,65,79
+20150927_iuGq5bhD6tQ,1173.67,"2015 final, right side",2,0,clear,squared,push,-9.6,91,38
+20150927_iuGq5bhD6tQ,1200.1,"2015 final, left side",5,0,clear,squared,push,4.4,28,52
+20150927_iuGq5bhD6tQ,1228.13,"2015 final, right side",2,0,clear,squared,pull,-4.7,38,12
+20150927_iuGq5bhD6tQ,1252.17,"2015 final, left side",5,0,clear,squared,push,1.5,54,62
+20150927_iuGq5bhD6tQ,1326.47,"2015 final, left side",5,0,clear,chip,push,-12.4,1,-68
+20150927_iuGq5bhD6tQ,1341.13,"2015 final, right side",2,0,clear,straight,,8.1,46,91
+20150927_iuGq5bhD6tQ,1377.27,"2015 final, right side",2,1,clear,squared,push,-2.4,75,62
+20150927_iuGq5bhD6tQ,1482.17,"2015 final, right side",2,0,clear,chip,push,-10.3,54,-3
+20150927_iuGq5bhD6tQ,1511.8,"2015 final, left side",5,1,clear,squared,push,-0.7,42,38
+20150927_iuGq5bhD6tQ,1531.63,"2015 final, right side",2,1,clear,chip,pull-push,-12.8,46,-26
+20150927_iuGq5bhD6tQ,1588.2,"2015 final, right side",2,0,,,,,,
+20150927_iuGq5bhD6tQ,1678.57,"2015 final, left side",5,0,clear,spray,push-pull,-25.0,-32,-179
+20150927_iuGq5bhD6tQ,1740.6,"2015 final, right side",2,1,clear,chip,pull,15.8,-68,22
+20150927_iuGq5bhD6tQ,1807.47,"2015 final, right side",2,1,clear,straight,,0.9,10,16
+20150927_iuGq5bhD6tQ,1825.47,"2015 final, left side",5,0,,,,,,
+20150927_iuGq5bhD6tQ,1881.1,"2015 final, right side",2,0,clear,squared,pull,0.2,-34,-33
+20150927_iuGq5bhD6tQ,1985.1,"2015 final, right side",2,1,clear,squared,push,-1.7,54,44
+20150927_iuGq5bhD6tQ,2017.27,"2015 final, right side",2,1,clear,squared,,0.0,1,1
+20150927_iuGq5bhD6tQ,2070.97,"2015 final, right side",2,1,clear,straight,,-0.2,-46,-47
+20150927_iuGq5bhD6tQ,2177.77,"2015 final, left side",5,0,clear,straight,,0.0,-50,-50
+20150927_iuGq5bhD6tQ,2212.73,"2015 final, right side",2,1,clear,squared,pull,-1.4,-60,-68
+20150927_iuGq5bhD6tQ,2249.87,"2015 final, right side",2,0,clear,,,-0.2,-37,-38
+20150927_iuGq5bhD6tQ,2259.2,"2015 final, right side",2,0,,,,,,
+20150927_iuGq5bhD6tQ,2339.03,"2015 final, right side",2,0,clear,squared,push,2.7,54,69
+20150927_iuGq5bhD6tQ,2398.33,"2015 final, left side",5,1,clear,straight,,8.0,35,79
+20150927_iuGq5bhD6tQ,2442.33,"2015 final, left side",5,0,clear,chip,push,-22.1,12,-116
+20150927_iuGq5bhD6tQ,2447.97,"2015 final, left side",5,1,clear,squared,push,3.4,29,47
+20150927_iuGq5bhD6tQ,2504.57,"2015 final, right side",2,1,clear,squared,,-1.2,-26,-33
+20150927_iuGq5bhD6tQ,2596.7,"2015 final, left side",5,1,,,,,,
+20150927_iuGq5bhD6tQ,2615.47,"2015 final, right side",2,1,clear,squared,pull,0.0,-74,-74
+20150927_iuGq5bhD6tQ,2644.83,"2015 final, left side",5,1,clear,squared,push,-4.1,-15,-37
+20150927_iuGq5bhD6tQ,2691.83,"2015 final, right side",2,1,clear,squared,push,3.1,44,61
+20150927_iuGq5bhD6tQ,2711.83,"2015 final, left side",5,0,clear,spray,push,6.7,0,37
+20150927_iuGq5bhD6tQ,2731.27,"2015 final, left side",5,1,clear,spray,,6.4,30,66
+20150927_iuGq5bhD6tQ,2769.33,"2015 final, left side",5,1,clear,straight,,12.7,-3,68
+20190916_H7gTrAXaDFk,84.67,"2019, right side",2,0,clear,squared,pull,-3.6,-59,-79
+20190916_H7gTrAXaDFk,122.43,"2019, right side",2,1,clear,squared,push,11.3,1,64
+20190916_H7gTrAXaDFk,174.67,"2019, right side",2,1,faint,squared,,-6.4,-21,-57
+20190916_H7gTrAXaDFk,303.13,"2019, right side",2,0,,,,,,
+20190916_H7gTrAXaDFk,400.83,"2019, right side",2,0,,,,,,
+20190916_H7gTrAXaDFk,662.57,"2019, right side",2,0,,,,,,
+20190916_H7gTrAXaDFk,674.1,"2019, right side",2,0,,,,,,
+20190916_H7gTrAXaDFk,689.9,"2019, right side",2,1,clear,squared,,3.8,64,85
+20190916_H7gTrAXaDFk,769.97,"2019, right side",2,0,clear,chip,pull,-34.2,-19,-233
+20190916_H7gTrAXaDFk,814.23,"2019, right side",2,0,clear,squared,push,0.0,-7,-7
+20190916_H7gTrAXaDFk,873.63,"2019, right side",2,0,clear,spray,pull,-9.2,-71,-121
+20190916_H7gTrAXaDFk,883.17,"2019, right side",2,0,clear,spray,pull,-5.7,-44,-75
+20190916_H7gTrAXaDFk,945.97,"2019, right side",2,0,clear,squared,pull,-12.6,-30,-101
+20190916_H7gTrAXaDFk,976.77,"2019, right side",2,0,,,,,,
+20190916_H7gTrAXaDFk,1039.93,"2019, right side",2,1,clear,squared,push,-3.0,27,10
+20190916_H7gTrAXaDFk,1065.83,"2019, right side",2,1,faint,straight,,13.6,-18,58
+20190916_H7gTrAXaDFk,1164.77,"2019, right side",2,1,clear,squared,pull-push,2.4,62,75
+20190916_H7gTrAXaDFk,1207.43,"2019, right side",2,1,clear,spray,pull,-11.1,-39,-101
+20190916_H7gTrAXaDFk,1289.03,"2019, right side",2,0,,,,,,
+20190916_H7gTrAXaDFk,1331.63,"2019, right side",2,1,faint,squared,,5.8,-32,0
+20190916_H7gTrAXaDFk,1367.07,"2019, right side",2,0,,,,,,
+20190916_H7gTrAXaDFk,1388.5,"2019, right side",2,0,,,,,,
+20190916_H7gTrAXaDFk,1505.83,"2019, right side",2,1,faint,squared,,-6.5,58,22
+20250327_KcjWzmT_Np4,73.4,"2025, right side, white glove",2,1,,,,,,
+20250327_KcjWzmT_Np4,166.5,"2025, right side, white glove",2,0,clear,straight,,-12.3,28,-40
+20250327_KcjWzmT_Np4,245.57,"2025, right side, white glove",2,1,faint,squared,,11.0,2,63
+20250327_KcjWzmT_Np4,291.2,"2025, other player A",5,1,,,,,,
+20250327_KcjWzmT_Np4,311.57,"2025, right side, white glove",2,0,clear,spray,,26.4,13,169
+20250327_KcjWzmT_Np4,349.77,"2025, other player A",5,1,,,,,,
+20250327_KcjWzmT_Np4,409.97,"2025, right side, white glove",2,0,,,,,,
+20250327_KcjWzmT_Np4,422.47,"2025, other player A",5,1,,,,,,
+20250327_KcjWzmT_Np4,496.27,"2025, other player A",5,1,clear,squared,push kick,2.2,-35,-22
+20250327_KcjWzmT_Np4,541.43,"2025, other player A",5,1,,,,,,
+20250327_KcjWzmT_Np4,566.13,"2025, right side, white glove",2,0,clear,squared,pull,-3.1,-32,-49
+20250327_KcjWzmT_Np4,598.57,"2025, other player A",5,1,,,,,,
+20250327_KcjWzmT_Np4,845.23,"2025, right side, white glove",2,1,faint,squared,,7.2,55,95
+20250327_KcjWzmT_Np4,976.8,"2025, other player A",5,1,faint,squared,,6.6,9,46
+20250327_KcjWzmT_Np4,1235.07,"2025, left side, from 0:22",5,0,,,,,,
+20250327_KcjWzmT_Np4,1245.17,"2025, left side, from 0:22",5,1,clear,chip,pull kick,40.9,-178,95
+20250327_KcjWzmT_Np4,1382.27,"2025, left side, from 0:22",5,1,clear,straight,jump over,-2.9,88,71
+20250327_KcjWzmT_Np4,1405.2,"2025, right side, white glove",2,0,clear,straight,,3.9,0,22
+20250327_KcjWzmT_Np4,1436.03,"2025, right side, white glove",2,1,clear,squared,pull,1.2,-61,-54
+20250327_KcjWzmT_Np4,1481.23,"2025, right side, white glove",2,0,clear,chip,,-15.8,-43,-132
+20250327_KcjWzmT_Np4,1538.8,"2025, left side, from 0:22",5,0,,,,,,
+20250327_KcjWzmT_Np4,1631.7,"2025, left side, from 0:22",5,0,clear,squared,pull,-3.3,-15,-33
+20250327_KcjWzmT_Np4,1675.5,"2025, left side, from 0:22",5,1,clear,squared,pull,0.1,-64,-64
+20250327_KcjWzmT_Np4,1695.17,"2025, right side, white glove",2,0,clear,squared,,-11.1,-19,-81
+20250327_KcjWzmT_Np4,1718.67,"2025, right side, white glove",2,1,clear,straight,,-3.9,9,-12
+20250327_KcjWzmT_Np4,1800.5,"2025, right side, white glove",2,1,,,,,,
+20250327_KcjWzmT_Np4,1878.9,"2025, right side, white glove",2,1,clear,squared,,4.2,-48,-25
+20250327_KcjWzmT_Np4,1998.27,"2025, left side, from 0:22",5,0,clear,squared,pull,-3.6,-35,-55
+20250327_KcjWzmT_Np4,2028.03,"2025, left side, from 0:22",5,0,clear,squared,pull-push,0.7,80,84
+20250327_KcjWzmT_Np4,2047.9,"2025, right side, white glove",2,1,clear,squared,push,-3.1,21,5
+20250327_KcjWzmT_Np4,2089.33,"2025, right side, white glove",2,0,clear,straight,,-5.9,38,6
+20250327_KcjWzmT_Np4,2237.67,"2025, left side, from 0:22",5,0,clear,squared,pull,0.0,-4,-4
+20250327_KcjWzmT_Np4,2297.97,"2025, left side, from 0:22",5,1,clear,squared,pull,5.3,-36,-7
+20250327_KcjWzmT_Np4,2311.47,"2025, right side, white glove",2,1,clear,squared,,-0.6,-46,-49
+20250327_KcjWzmT_Np4,2325.9,"2025, left side, from 0:22",5,0,clear,chip,jump over,11.0,80,141
+20250327_KcjWzmT_Np4,2332.2,"2025, left side, from 0:22",5,0,clear,chip,jump over,27.6,73,238
+20250327_KcjWzmT_Np4,2343.33,"2025, right side, white glove",2,0,clear,,,-53.5,95,-330
+20250327_KcjWzmT_Np4,2349.87,"2025, right side, white glove",2,1,clear,chip,,-10.3,23,-35
+20250327_KcjWzmT_Np4,2538.67,"2025, left side, from 0:22",5,0,clear,chip,pull,30.4,-20,165
+20250327_KcjWzmT_Np4,2569.4,"2025, left side, from 0:22",5,0,clear,spray,pull-push,7.7,73,116
+20250327_KcjWzmT_Np4,2584.17,"2025, left side, from 0:22",5,0,clear,spray,pull,-10.4,-6,-64
+20250327_KcjWzmT_Np4,2647.73,"2025, right side, white glove",2,0,clear,squared,,-8.3,86,40
+20250327_KcjWzmT_Np4,2657.57,"2025, right side, white glove",2,1,clear,squared,,3.1,-41,-24
+20250327_KcjWzmT_Np4,2732.57,"2025, right side, white glove",2,1,,,,,,
+20250327_KcjWzmT_Np4,2756.13,"2025, right side, white glove",2,0,clear,squared,,-4.6,34,8
+20250327_KcjWzmT_Np4,2771.27,"2025, right side, white glove",2,0,clear,chip,,36.1,-45,184
+20250327_KcjWzmT_Np4,2800.17,"2025, left side, from 0:22",5,0,clear,chip,pull,51.9,15,417
+20250327_KcjWzmT_Np4,2837.17,"2025, right side, white glove",2,1,clear,straight,,3.1,-15,2
+20250327_KcjWzmT_Np4,2877.03,"2025, left side, from 0:22",5,0,clear,chip,push-pull,30.0,-25,156
+20250327_KcjWzmT_Np4,3230.4,"2025, other player B",5,0,,,,,,
+20250327_KcjWzmT_Np4,3282.67,"2025, right side, white glove",2,0,clear,chip,push,-43.9,42,-261
+20250327_KcjWzmT_Np4,3409.83,"2025, other player B",5,1,faint,squared,,-3.9,22,1
+20250327_KcjWzmT_Np4,3513.13,"2025, other player B",5,1,faint,chip,,10.7,16,75
+20250327_KcjWzmT_Np4,3565.03,"2025, other player B",5,1,faint,chip,,12.5,11,80
+20250327_KcjWzmT_Np4,3692.27,"2025, right side, white glove",2,1,clear,chip,,-33.1,-7,-213
+20250327_KcjWzmT_Np4,3766.07,"2025, other player B",5,1,faint,straight,,-14.0,-2,-80
+20250327_KcjWzmT_Np4,3854.7,"2025, right side, white glove",2,1,clear,squared,,1.2,22,29
+20250327_KcjWzmT_Np4,3891.4,"2025, right side, white glove",2,1,clear,straight,,-4.3,9,-15
+20250327_KcjWzmT_Np4,3902.27,"2025, other player B",5,1,,,,,,
+20250327_KcjWzmT_Np4,3937.2,"2025, right side, white glove",2,1,faint,squared,,-6.3,-50,-85
+20250327_KcjWzmT_Np4,4019.43,"2025, other player B",5,1,,,,,,
+20250327_KcjWzmT_Np4,4046.13,"2025, right side, white glove",2,1,clear,squared,,5.4,53,83
+20250327_KcjWzmT_Np4,4136.5,"2025, right side, white glove",2,1,clear,straight,,-1.9,16,5
+20250327_KcjWzmT_Np4,4153.77,"2025, right side, white glove",2,1,clear,squared,pull,3.3,-78,-60
+20250327_KcjWzmT_Np4,4280.3,"2025, other player B",5,1,,,,,,
+20260417_fwW8medPktY,7.5,"April 2026, left side, dark hoodie",5,1,faint,chip,,-20.7,65,-54
+20260417_fwW8medPktY,33.02,"April 2026, left side, dark hoodie",5,0,,,,,,
+20260417_fwW8medPktY,49.58,"April 2026, right side, white glove",2,1,clear,squared,,-1.7,-62,-71
+20260417_fwW8medPktY,69.38,"April 2026, left side, dark hoodie",5,1,faint,straight,,3.8,-104,-83
+20260417_fwW8medPktY,104.73,"April 2026, left side, dark hoodie",5,0,,,,,,
+20260417_fwW8medPktY,193.0,"April 2026, left side, dark hoodie",5,0,clear,chip,push,-17.6,2,-98
+20260417_fwW8medPktY,199.42,"April 2026, left side, dark hoodie",5,0,clear,squared,push,-1.4,58,50
+20260417_fwW8medPktY,207.58,"April 2026, left side, dark hoodie",5,0,clear,chip,,37.3,-79,161
+20260417_fwW8medPktY,212.58,"April 2026, left side, dark hoodie",5,0,,,,,,
+20260417_fwW8medPktY,216.73,"April 2026, left side, dark hoodie",5,1,clear,chip,,19.4,-79,32
+20260417_fwW8medPktY,248.52,"April 2026, right side, white glove",2,1,clear,squared,pull,-4.7,-51,-77
+20260417_fwW8medPktY,271.13,"April 2026, left side, dark hoodie",5,1,,,,,,
+20260417_fwW8medPktY,287.88,"April 2026, right side, white glove",2,0,clear,squared,pull,0.0,-41,-41
+20260417_fwW8medPktY,334.22,"April 2026, left side, dark hoodie",5,1,clear,straight,,-7.9,-56,-100
+20260417_fwW8medPktY,391.68,"April 2026, left side, dark hoodie",5,0,clear,chip,push,11.6,83,148
+20260417_fwW8medPktY,410.55,"April 2026, right side, white glove",2,0,clear,squared,push,-1.9,70,60
+20260417_fwW8medPktY,423.65,"April 2026, left side, dark hoodie",5,1,faint,squared,,-8.1,56,11
+20260417_fwW8medPktY,451.13,"April 2026, left side, dark hoodie",5,1,clear,straight,,7.5,-75,-33
+20260417_fwW8medPktY,503.4,"April 2026, right side, white glove",2,0,clear,squared,push kick,3.4,-61,-42
+20260417_fwW8medPktY,551.4,"April 2026, left side, dark hoodie",5,1,faint,squared,,4.0,52,74
+20260417_fwW8medPktY,565.9,"April 2026, right side, white glove",2,0,clear,squared,pull,-1.1,-61,-67
+20260417_fwW8medPktY,571.42,"April 2026, right side, white glove",2,0,clear,spray,pull,-6.1,-53,-87
+20260417_fwW8medPktY,643.1,"April 2026, left side, dark hoodie",5,0,clear,straight,,-1.5,-80,-88
+20260417_fwW8medPktY,689.02,"April 2026, left side, dark hoodie",5,0,,,,,,
+20260417_fwW8medPktY,700.8,"April 2026, right side, white glove",2,0,clear,straight,,2.5,-3,11
+20260417_fwW8medPktY,763.93,"April 2026, right side, white glove",2,0,clear,squared,push,5.0,64,92
+20260417_fwW8medPktY,818.53,"April 2026, left side, dark hoodie",5,1,faint,squared,,3.8,50,71
+20260417_fwW8medPktY,835.5,"April 2026, right side, white glove",2,0,clear,squared,pull,-3.6,-63,-83
+20260417_fwW8medPktY,864.63,"April 2026, left side, dark hoodie",5,1,faint,squared,,-1.4,64,56
+20260417_fwW8medPktY,888.58,"April 2026, right side, white glove",2,0,clear,squared,push,1.8,83,93
+20260417_fwW8medPktY,893.05,"April 2026, right side, white glove",2,0,clear,squared,pull,0.1,-68,-67
+20260417_fwW8medPktY,909.05,"April 2026, left side, dark hoodie",5,1,faint,squared,,3.3,63,81
+20260417_fwW8medPktY,927.33,"April 2026, right side, white glove",2,1,clear,squared,push,1.0,25,31
+20260417_fwW8medPktY,994.22,"April 2026, right side, white glove",2,1,clear,squared,pull,-2.0,-64,-75
+20260417_fwW8medPktY,1518.97,"April 2026, right side, white T-shirt",2,0,,,,,,
+20260417_fwW8medPktY,1599.63,"April 2026, right side, white T-shirt",2,0,,,,,,
+20260417_fwW8medPktY,1635.03,"April 2026, right side, white T-shirt",2,0,,,,,,
+20260417_fwW8medPktY,1722.08,"April 2026, right side, white T-shirt",2,0,,,,,,
+20260417_fwW8medPktY,1741.13,"April 2026, right side, white T-shirt",2,0,,,,,,
+20260417_fwW8medPktY,1748.22,"April 2026, right side, white T-shirt",2,0,,,,,,
+20260417_fwW8medPktY,1899.77,"April 2026, right side, white T-shirt",2,0,clear,spray,push,8.9,98,147
+20260417_fwW8medPktY,1923.32,"April 2026, left side, black and white print",5,1,clear,spray,push,5.0,-4,24
+20260417_fwW8medPktY,1943.13,"April 2026, right side, white T-shirt",2,1,clear,squared,pull,-2.6,-73,-87
+20260417_fwW8medPktY,1964.92,"April 2026, right side, white T-shirt",2,1,clear,squared,pull,-0.3,-79,-81
+20260417_fwW8medPktY,1991.07,"April 2026, left side, black and white print",5,1,faint,chip,,-17.0,27,-69
+20260417_fwW8medPktY,2013.43,"April 2026, right side, white T-shirt",2,1,clear,squared,push,1.6,72,81
+20260417_fwW8medPktY,2035.88,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,2051.15,"April 2026, left side, black and white print",5,1,faint,squared,,5.8,58,90
+20260417_fwW8medPktY,2190.33,"April 2026, left side, black and white print",5,1,clear,straight,,10.0,-77,-22
+20260417_fwW8medPktY,2230.0,"April 2026, left side, black and white print",5,0,clear,squared,push,1.2,9,15
+20260417_fwW8medPktY,2304.08,"April 2026, left side, black and white print",5,1,,,,,,
+20260417_fwW8medPktY,2339.83,"April 2026, left side, black and white print",5,0,clear,straight,,-0.8,-80,-85
+20260417_fwW8medPktY,2382.87,"April 2026, left side, black and white print",5,0,clear,straight,,0.0,-84,-84
+20260417_fwW8medPktY,2412.78,"April 2026, left side, black and white print",5,1,clear,spray,push,8.3,-6,40
+20260417_fwW8medPktY,2457.62,"April 2026, right side, white T-shirt",2,0,clear,spray,,6.2,52,86
+20260417_fwW8medPktY,2491.45,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,2577.75,"April 2026, right side, white T-shirt",2,1,,,,,,
+20260417_fwW8medPktY,2600.25,"April 2026, right side, white T-shirt",2,1,,,,,,
+20260417_fwW8medPktY,2642.75,"April 2026, left side, black and white print",5,1,,,,,,
+20260417_fwW8medPktY,2813.07,"April 2026, right side, white T-shirt",2,1,faint,straight,,-2.5,8,-6
+20260417_fwW8medPktY,2891.73,"April 2026, right side, white T-shirt",2,0,,,,,,
+20260417_fwW8medPktY,2931.95,"April 2026, right side, white T-shirt",2,1,clear,squared,,1.5,60,68
+20260417_fwW8medPktY,2957.85,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,2977.72,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,3018.97,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,3045.87,"April 2026, left side, black and white print",5,1,,,,,,
+20260417_fwW8medPktY,3067.18,"April 2026, right side, white T-shirt",2,0,,,,,,
+20260417_fwW8medPktY,3088.35,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,3100.53,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,3167.62,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,3191.57,"April 2026, left side, black and white print",5,1,,,,,,
+20260417_fwW8medPktY,3212.95,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,3231.98,"April 2026, right side, white T-shirt",2,0,,,,,,
+20260417_fwW8medPktY,3270.82,"April 2026, right side, white T-shirt",2,0,,,,,,
+20260417_fwW8medPktY,3330.57,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,3350.03,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,3407.15,"April 2026, left side, black and white print",5,1,faint,squared,,2.8,51,67
+20260417_fwW8medPktY,3429.77,"April 2026, right side, white T-shirt",2,1,clear,squared,pull,-1.9,-61,-72
+20260417_fwW8medPktY,3678.55,"April 2026, other player C",2,1,clear,squared,pull,-0.4,-82,-84
+20260417_fwW8medPktY,3709.28,"April 2026, other player C",2,1,clear,squared,push,-5.4,68,38
+20260417_fwW8medPktY,3732.0,"April 2026, other player C",2,1,clear,squared,pull,-3.5,-59,-78
+20260417_fwW8medPktY,3754.78,"April 2026, other player C",2,1,clear,squared,pull,-9.1,-40,-90
+20260417_fwW8medPktY,3772.65,"April 2026, other player C",2,0,clear,squared,pull,0.5,-88,-86
+20260417_fwW8medPktY,3785.48,"April 2026, other player C",2,1,clear,squared,push,3.2,54,72
+20260417_fwW8medPktY,3916.32,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,3920.45,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,3924.62,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,3960.72,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,3966.48,"April 2026, left side, white glove",5,1,faint,squared,pull,-3.1,-66,-83
+20260417_fwW8medPktY,4009.73,"April 2026, other player C",2,1,,,,,,
+20260417_fwW8medPktY,4018.58,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4023.15,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4026.48,"April 2026, left side, white glove",5,1,faint,squared,,8.9,-38,12
+20260417_fwW8medPktY,4075.05,"April 2026, other player C",2,0,,,,,,
+20260417_fwW8medPktY,4152.93,"April 2026, left side, white glove",5,1,,,,,,
+20260417_fwW8medPktY,4168.4,"April 2026, left side, white glove",5,1,,,,,,
+20260417_fwW8medPktY,4188.82,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4194.68,"April 2026, left side, white glove",5,1,,,,,,
+20260417_fwW8medPktY,4234.9,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4240.65,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4255.63,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4261.52,"April 2026, left side, white glove",5,1,,,,,,
+20260417_fwW8medPktY,4292.88,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4315.65,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4320.35,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4324.93,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4330.53,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4337.73,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4345.83,"April 2026, left side, white glove",5,1,,,,,,
+20260417_fwW8medPktY,4368.12,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4373.9,"April 2026, left side, white glove",5,1,,,,,,
+20260417_fwW8medPktY,4381.9,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4388.3,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4396.88,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4457.0,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4473.32,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4491.75,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4498.52,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4525.13,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,4530.12,"April 2026, left side, white glove",5,0,,,,,,
+20260417_fwW8medPktY,5118.4,"April 2026, other player D",2,0,clear,chip,push,31.6,74,268
+20260417_fwW8medPktY,5138.78,"April 2026, other player D",2,1,clear,squared,,1.0,63,68
+20260417_fwW8medPktY,5160.87,"April 2026, other player D",2,0,,,,,,
+20260417_fwW8medPktY,5171.67,"April 2026, other player D",2,1,clear,squared,,-2.5,-69,-83
+20260417_fwW8medPktY,5233.08,"April 2026, left side, black and white print",5,1,clear,chip,,18.9,-88,20
+20260417_fwW8medPktY,5254.2,"April 2026, other player D",2,0,,,,,,
+20260417_fwW8medPktY,5271.98,"April 2026, other player D",2,0,clear,squared,,8.0,56,101
+20260417_fwW8medPktY,5285.37,"April 2026, left side, black and white print",5,1,clear,straight,,-2.6,-63,-77
+20260417_fwW8medPktY,5335.5,"April 2026, other player D",2,0,,,,,,
+20260417_fwW8medPktY,5340.02,"April 2026, other player D",2,1,faint,chip,,16.3,-35,56
+20260417_fwW8medPktY,5364.67,"April 2026, left side, black and white print",5,1,,,,,,
+20260417_fwW8medPktY,5456.15,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,5568.12,"April 2026, left side, black and white print",5,1,faint,straight,,0.3,-56,-55
+20260417_fwW8medPktY,5606.32,"April 2026, other player D",2,1,clear,squared,pull,-2.0,-73,-84
+20260417_fwW8medPktY,5632.7,"April 2026, left side, black and white print",5,1,,,,,,
+20260417_fwW8medPktY,5670.07,"April 2026, left side, black and white print",5,0,clear,squared,push,4.3,62,85
+20260417_fwW8medPktY,5693.53,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,5709.42,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,5737.08,"April 2026, left side, black and white print",5,1,faint,squared,,1.0,52,57
+20260417_fwW8medPktY,5767.82,"April 2026, left side, black and white print",5,1,faint,chip,,-20.9,67,-54
+20260417_fwW8medPktY,5804.4,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,5823.35,"April 2026, left side, black and white print",5,0,clear,side,bank,-58.9,26,-496
+20260417_fwW8medPktY,5830.52,"April 2026, left side, black and white print",5,1,faint,chip,,-22.0,79,-48
+20260417_fwW8medPktY,5976.92,"April 2026, left side, black and white print",5,0,clear,chip,push,-9.7,60,6
+20260417_fwW8medPktY,6029.05,"April 2026, left side, black and white print",5,1,faint,squared,,1.6,44,52
+20260417_fwW8medPktY,6058.52,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,6091.35,"April 2026, left side, black and white print",5,0,clear,spray,push,10.7,29,88
+20260417_fwW8medPktY,6115.97,"April 2026, left side, black and white print",5,1,faint,squared,,2.7,29,44
+20260417_fwW8medPktY,6144.87,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,6157.4,"April 2026, other player D",2,1,clear,squared,,0.6,78,81
+20260417_fwW8medPktY,6182.7,"April 2026, left side, black and white print",5,0,clear,straight,,-5.8,-87,-119
+20260417_fwW8medPktY,6194.87,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,6296.12,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,6318.32,"April 2026, other player D",2,1,,,,,,
+20260417_fwW8medPktY,6356.7,"April 2026, left side, black and white print",5,1,,,,,,
+20260417_fwW8medPktY,6386.95,"April 2026, other player D",2,0,,,,,,
+20260417_fwW8medPktY,6475.02,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,6549.05,"April 2026, left side, black and white print",5,1,,,,,,
+20260417_fwW8medPktY,6586.37,"April 2026, other player D",2,1,,,,,,
+20260417_fwW8medPktY,6611.07,"April 2026, left side, black and white print",5,1,,,,,,
+20260417_fwW8medPktY,6685.07,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,6855.5,"April 2026, left side, black and white print",5,0,,,,,,
+20260417_fwW8medPktY,6888.35,"April 2026, left side, black and white print",5,0,,,,,,
+20261204,113.17,"Dec 2026, other player E",2,0,,,,,,
+20261204,187.23,"Dec 2026, left side, jeans shirt",5,0,,,,,,
+20261204,348.83,"Dec 2026, left side, jeans shirt",5,1,clear,chip,push,-12.6,61,-9
+20261204,360.6,"Dec 2026, other player E",2,1,,,,,,
+20261204,369.93,"Dec 2026, other player E",2,0,,,,,,
+20261204,372.5,"Dec 2026, other player E",2,0,clear,,,-38.4,-7,-257
+20261204,414.7,"Dec 2026, left side, jeans shirt",5,1,,,,,,
+20261204,423.6,"Dec 2026, other player E",2,1,,,,,,
+20261204,444.77,"Dec 2026, left side, jeans shirt",5,1,faint,chip,,18.7,-94,13
+20261204,473.0,"Dec 2026, left side, jeans shirt",5,0,clear,,,49.9,-117,257
+20261204,488.47,"Dec 2026, left side, jeans shirt",5,0,clear,squared,push,-3.9,69,47
+20261204,575.87,"Dec 2026, left side, jeans shirt",5,0,clear,squared,push,2.3,75,87
+20261204,600.97,"Dec 2026, left side, jeans shirt",5,0,clear,spray,push,8.6,26,73
+20261204,615.33,"Dec 2026, other player E",2,1,,,,,,
+20261204,683.5,"Dec 2026, other player E",2,0,clear,squared,push-pull,-2.7,-37,-52
+20261204,695.8,"Dec 2026, other player E",2,1,clear,squared,push,8.3,18,64
+20261204,989.97,"Dec 2026, other player F",5,0,clear,squared,push,0.5,73,76
+20261204,1004.2,"Dec 2026, other player G",2,0,,,,,,
+20261204,1046.0,"Dec 2026, other player G",2,0,,,,,,
+20261204,1158.0,"Dec 2026, other player F",5,0,clear,straight,,4.8,-114,-87
+20261204,1206.4,"Dec 2026, other player F",5,0,clear,chip,pull,-16.4,-67,-160
+20261204,1243.63,"Dec 2026, other player G",2,0,clear,chip,pull,30.0,44,225
+20261204,1273.97,"Dec 2026, other player G",2,1,,,,,,
+20261204,1307.93,"Dec 2026, other player F",5,0,clear,spray,push,15.6,51,139
+20261204,1341.57,"Dec 2026, other player F",5,0,clear,squared,pull,-3.8,-56,-77
+20261204,1359.63,"Dec 2026, other player G",2,0,clear,side,,-62.6,-40,-647
+20261204,1401.97,"Dec 2026, other player F",5,0,clear,chip,pull,-12.1,-47,-115
+20261204,1432.83,"Dec 2026, other player G",2,1,clear,spray,,5.4,66,96
+20261204,1500.27,"Dec 2026, other player G",2,1,,,,,,
+20261204,1542.93,"Dec 2026, other player G",2,1,clear,squared,,-1.8,-39,-49
+20261204,1591.5,"Dec 2026, other player G",2,0,clear,chip,,-14.3,57,-23
+20261204,3050.4,"Dec 2026, other player H",2,0,clear,squared,pull,-12.0,-29,-96
+20261204,3150.6,"Dec 2026, other player I",5,0,clear,squared,push,-0.8,71,66
+20261204,3185.2,"Dec 2026, other player I",5,0,clear,straight,,10.7,-35,25
+20261204,3195.57,"Dec 2026, other player I",5,1,clear,squared,pull,-2.1,-50,-62
+20261204,3242.87,"Dec 2026, other player H",2,0,clear,squared,pull kick,-4.4,-52,-76
+20261204,3268.37,"Dec 2026, other player I",5,0,clear,squared,pull,10.1,-29,27
+20261204,3281.2,"Dec 2026, other player H",2,0,clear,squared,push,-5.4,62,32
+20261204,3291.2,"Dec 2026, other player I",5,0,clear,squared,pull kick,14.5,-111,-30
+20261204,3313.07,"Dec 2026, other player H",2,0,,,,,,
+20261204,3324.2,"Dec 2026, other player H",2,0,clear,,,-15.5,-60,-148
+20261204,3350.3,"Dec 2026, other player I",5,0,clear,spray,pull,-22.5,-56,-186
+20261204,3358.97,"Dec 2026, other player H",2,0,clear,spray,pull,-9.4,-37,-89
+20261204,3390.93,"Dec 2026, other player I",5,0,clear,squared,,0.0,90,90
+20261204,3393.83,"Dec 2026, other player I",5,0,,,,,,
+20261204,3397.83,"Dec 2026, other player H",2,0,clear,squared,pull,1.5,-27,-19
+20261204,3470.37,"Dec 2026, other player I",5,0,clear,chip,push,37.0,-55,182
+20261204,3478.1,"Dec 2026, other player H",2,0,clear,chip,,-17.6,-22,-122
+20261204,3520.03,"Dec 2026, other player I",5,0,clear,chip,pull,-26.9,-60,-220
+20261204,3548.67,"Dec 2026, other player H",2,0,clear,chip,,27.2,43,205
+20261204,3560.1,"Dec 2026, other player I",5,0,clear,squared,push,-7.4,59,18
+20261204,3978.4,"Dec 2026, black T-shirt and white glove",2,0,,,,,,
+20261204,3984.63,"Dec 2026, black T-shirt and white glove",2,0,clear,straight,jump over,-7.1,108,69
+20261204,4025.83,"Dec 2026, white T-shirt",5,1,faint,squared,,-1.7,71,62
+20261204,4080.63,"Dec 2026, black T-shirt and white glove",2,0,clear,chip,pull,15.7,-61,28
+20261204,4135.47,"Dec 2026, black T-shirt and white glove",2,1,clear,chip,jump over,-18.0,80,-22
+20261204,4170.47,"Dec 2026, white T-shirt",5,0,clear,chip,,20.9,-98,22
+20261204,4213.07,"Dec 2026, black T-shirt and white glove",2,0,clear,squared,,-3.0,-76,-93
+20261204,4246.37,"Dec 2026, white T-shirt",5,1,faint,chip,,18.0,-63,40
+20261204,4269.9,"Dec 2026, black T-shirt and white glove",2,1,clear,squared,,0.6,-36,-32
+20261204,4295.77,"Dec 2026, white T-shirt",5,1,clear,spray,push,5.7,51,83
+20261204,4326.87,"Dec 2026, white T-shirt",5,0,,,,,,
+20261204,4437.77,"Dec 2026, white T-shirt",5,0,clear,squared,push,-5.9,64,32
+20261204,4456.8,"Dec 2026, black T-shirt and white glove",2,0,clear,spray,,-9.4,-53,-105
+20261204,4469.83,"Dec 2026, white T-shirt",5,1,faint,squared,,2.4,-38,-24
+20261204,4495.67,"Dec 2026, black T-shirt and white glove",2,0,clear,straight,jump over,3.5,70,89
+20261204,4507.33,"Dec 2026, black T-shirt and white glove",2,0,clear,chip,pull,-48.9,-10,-370
+20261204,4537.97,"Dec 2026, black T-shirt and white glove",2,1,clear,squared,pull,-3.8,-48,-69
+20261204,4554.97,"Dec 2026, white T-shirt",5,1,clear,squared,push,4.6,49,74
+20261204,4590.4,"Dec 2026, black T-shirt and white glove",2,0,clear,straight,jump over,1.7,79,88
+20261204,4592.13,"Dec 2026, black T-shirt and white glove",2,1,,,,,,
+20261204,4652.73,"Dec 2026, black T-shirt and white glove",2,0,,,,,,
+20261204,4753.5,"Dec 2026, white T-shirt",5,0,clear,spray,push,12.1,-12,55
+20261204,6620.17,"Dec 2026, left side, jeans shirt",5,1,faint,chip,,15.1,-44,41
+20261204,6646.43,"Dec 2026, white T-shirt",2,0,,,,,,
+20261204,6669.07,"Dec 2026, white T-shirt",2,0,clear,spray,push kick,-19.0,-23,-131
+20261204,6739.13,"Dec 2026, left side, jeans shirt",5,0,,,,,,
+20261204,6878.0,"Dec 2026, left side, jeans shirt",5,0,,,,,,
+20261204,6915.17,"Dec 2026, white T-shirt",2,1,clear,squared,,3.1,49,66
+20261204,6961.07,"Dec 2026, white T-shirt",2,1,clear,squared,push,4.9,24,50
+20261204,7009.17,"Dec 2026, white T-shirt",2,0,clear,squared,,-3.7,12,-8
+20261204,7052.8,"Dec 2026, left side, jeans shirt",5,1,,,,,,
+20261204,7078.23,"Dec 2026, white T-shirt",2,0,clear,chip,,33.8,-86,125
+20261204,7106.1,"Dec 2026, left side, jeans shirt",5,1,clear,straight,,0.2,-69,-68
+20261204,7129.97,"Dec 2026, left side, jeans shirt",5,1,faint,squared,,6.6,49,85
+20261204,7267.0,"Dec 2026, right side, sun print",2,0,clear,chip,pull,18.6,6,112
+20261204,7277.93,"Dec 2026, left side, jeans shirt",5,1,clear,spray,push,16.2,-22,69
+20261204,7346.07,"Dec 2026, right side, sun print",2,1,clear,spray,pull,-5.5,-10,-40
+20261204,7387.93,"Dec 2026, left side, jeans shirt",5,0,clear,straight,,10.3,-72,-15
+20261204,7427.87,"Dec 2026, right side, sun print",2,0,clear,chip,jump over,-36.9,94,-142
+20261204,7460.8,"Dec 2026, left side, jeans shirt",5,0,,,,,,
+20261204,7548.37,"Dec 2026, right side, sun print",2,0,clear,squared,pull,-1.9,-44,-54
+20261204,7550.97,"Dec 2026, right side, sun print",2,0,clear,squared,pull,3.9,-42,-21
+20261204,7581.73,"Dec 2026, right side, sun print",2,1,clear,squared,pull-push,-9.6,73,20
+20261204,7614.9,"Dec 2026, right side, sun print",2,1,clear,chip,push,-22.4,56,-74
+20261204,7645.63,"Dec 2026, right side, sun print",2,1,clear,straight,jump over,-5.0,94,67
+20261204,7690.1,"Dec 2026, right side, sun print",2,0,clear,chip,pull,43.0,27,321
+20261204,7741.07,"Dec 2026, right side, sun print",2,1,clear,,,17.4,-90,9
+20261204,7776.37,"Dec 2026, right side, sun print",2,0,,,,,,
+20261204,7783.47,"Dec 2026, left side, jeans shirt",5,0,,,,,,
+20261204,7923.13,"Dec 2026, left side, jeans shirt",5,0,,,,,,
+20261204,7965.8,"Dec 2026, right side, sun print",2,0,clear,spray,pull,-11.9,-13,-80
+20261204,7988.2,"Dec 2026, right side, sun print",2,1,clear,squared,pull,6.0,-43,-10
+20261204,8018.63,"Dec 2026, left side, jeans shirt",5,0,clear,chip,,30.5,-96,89
+20261204,8042.13,"Dec 2026, left side, jeans shirt",5,0,clear,straight,,2.1,-78,-67
+20261204,8073.67,"Dec 2026, left side, jeans shirt",5,0,clear,squared,push,0.0,90,90
+20261204,8129.93,"Dec 2026, left side, jeans shirt",5,1,faint,chip,,25.5,-95,55
+20261204,8230.83,"Dec 2026, right side, sun print",2,0,clear,spray,pull,-6.0,-78,-111
+20261204,8250.43,"Dec 2026, right side, sun print",2,1,clear,squared,push,-7.9,81,37
+20261204,8277.8,"Dec 2026, right side, sun print",2,1,clear,squared,pull-push,-8.1,57,12
+20261204,8384.27,"Dec 2026, right side, sun print",2,1,clear,chip,jump over,-19.4,112,1
+20261204,8410.47,"Dec 2026, right side, sun print",2,0,clear,squared,pull,-3.8,-25,-45
+20261204,8460.27,"Dec 2026, right side, sun print",2,1,clear,chip,,-14.7,89,7
+20261204,8480.6,"Dec 2026, left side, jeans shirt",5,1,faint,squared,,2.3,68,81
+20261204,8539.53,"Dec 2026, left side, jeans shirt",5,1,,,,,,
+20261204,8563.4,"Dec 2026, right side, sun print",2,0,clear,squared,,8.1,-6,39
+20261204,8628.3,"Dec 2026, right side, sun print",2,0,clear,chip,,9.5,-37,16
+20261204,8706.2,"Dec 2026, right side, sun print",2,0,clear,chip,,17.7,13,113
+20261204,8855.47,"Dec 2026, right side, sun print",2,1,clear,squared,pull-push,-2.0,71,60
+20261204,8966.7,"Dec 2026, white T-shirt",2,1,clear,chip,pull,22.8,-65,67
+20261204,9082.73,"Dec 2026, black T-shirt and white glove",5,1,clear,squared,pull,-4.8,-16,-43
+20261204,9161.0,"Dec 2026, black T-shirt and white glove",5,0,,,,,,
+20261204,9232.5,"Dec 2026, black T-shirt and white glove",5,0,clear,straight,jump over,-5.8,80,48
+20261204,9239.6,"Dec 2026, black T-shirt and white glove",5,0,,,,,,
+20261204,9303.23,"Dec 2026, black T-shirt and white glove",5,0,clear,squared,pull,-0.9,-39,-44
+20261204,9335.8,"Dec 2026, white T-shirt",2,1,clear,squared,,2.0,46,57
+20261204,9380.47,"Dec 2026, black T-shirt and white glove",5,1,clear,squared,pull,-3.9,-62,-83
+20261204,9408.77,"Dec 2026, white T-shirt",2,0,clear,chip,,-14.3,65,-16
+20261204,9425.3,"Dec 2026, black T-shirt and white glove",5,0,,,,,,
+20261204,9433.87,"Dec 2026, black T-shirt and white glove",5,0,clear,chip,,35.1,54,275
+20261204,9441.67,"Dec 2026, black T-shirt and white glove",5,1,faint,squared,,3.4,-18,1
+20261204,9507.27,"Dec 2026, right side, sun print",2,0,,,,,,
+20261204,9517.3,"Dec 2026, right side, sun print",2,1,clear,chip,jump over,-10.8,92,31
+20261204,9561.17,"Dec 2026, black T-shirt and white glove",5,1,clear,chip,jump over,-10.1,108,52
+20261204,9616.1,"Dec 2026, right side, sun print",2,0,clear,squared,pull,0.0,-70,-70
+20261204,9638.4,"Dec 2026, right side, sun print",2,1,clear,chip,pull,13.3,-36,38
+20261204,9685.77,"Dec 2026, right side, sun print",2,1,clear,squared,pull-push,3.1,68,85
+20261204,9718.6,"Dec 2026, black T-shirt and white glove",5,1,faint,squared,,0.3,-42,-40
+20261204,9728.87,"Dec 2026, right side, sun print",2,0,clear,chip,push,-28.8,56,-117
+20261204,9758.7,"Dec 2026, right side, sun print",2,0,clear,squared,,-19.4,-20,-131
+20261204,9764.13,"Dec 2026, black T-shirt and white glove",5,0,clear,chip,,23.6,0,138
+20261204,9814.53,"Dec 2026, right side, sun print",2,0,clear,chip,pull,22.2,-26,102
+20261204,9816.6,"Dec 2026, right side, sun print",2,0,clear,chip,push,-49.2,68,-297
+20261204,9875.17,"Dec 2026, black T-shirt and white glove",5,1,,,,,,
+20261204,9904.73,"Dec 2026, right side, sun print",2,0,clear,chip,pull,24.5,-44,100
+20261204,9911.17,"Dec 2026, right side, sun print",2,0,clear,squared,pull,-2.0,-44,-54
+20261204,9935.27,"Dec 2026, right side, sun print",2,0,clear,chip,jump over,-25.6,92,-59
+20261204,9938.53,"Dec 2026, right side, sun print",2,1,clear,squared,push-pull,7.8,-51,-8
+20261204,9970.7,"Dec 2026, right side, sun print",2,1,clear,squared,push-pull,1.8,-21,-11
+20261204,10067.53,"Dec 2026, right side, sun print",2,0,clear,chip,pull,9.7,-36,18
+20261204,10081.9,"Dec 2026, black T-shirt and white glove",5,0,clear,squared,pull,-2.1,-1,-13
+20261204,10154.2,"Dec 2026, black T-shirt and white glove",5,1,clear,straight,jump over,-0.1,81,80
+20261204,10183.8,"Dec 2026, right side, sun print",2,0,clear,squared,pull,-2.5,-38,-52
+20261204,10209.27,"Dec 2026, right side, sun print",2,1,clear,spray,pull,-5.6,-51,-82
+20261204,10232.27,"Dec 2026, black T-shirt and white glove",5,1,,,,,,
+20261204,10246.73,"Dec 2026, right side, sun print",2,1,clear,squared,push,-2.9,90,74
+20261204,10348.2,"Dec 2026, black T-shirt and white glove",5,0,,,,,,
+20261204,10359.2,"Dec 2026, white T-shirt",2,1,clear,squared,pull-push,0.8,15,20
+20261204,10389.1,"Dec 2026, black T-shirt and white glove",5,0,,,,,,
+20261204,10422.2,"Dec 2026, right side, sun print",2,0,clear,spray,push kick,10.9,-37,23
+20261204,10507.23,"Dec 2026, right side, sun print",2,0,clear,squared,pull,5.0,-25,2
+20261204,10509.23,"Dec 2026, right side, sun print",2,1,clear,chip,pull kick,11.6,-94,-30
+20261204,10554.1,"Dec 2026, right side, sun print",2,1,clear,chip,pull-push,-38.1,58,-189
+20261204,10618.2,"Dec 2026, right side, sun print",2,1,clear,chip,jump over,-13.3,78,3
+20261204,10643.6,"Dec 2026, right side, sun print",2,0,clear,squared,pull,-0.7,-19,-23
+20261204,10720.6,"Dec 2026, right side, sun print",2,1,clear,squared,push,-2.6,83,68
+20261204,10739.37,"Dec 2026, right side, sun print",2,0,clear,squared,pull,3.4,-28,-9
+20261204,10753.8,"Dec 2026, right side, sun print",2,0,clear,chip,pull,29.1,-29,146
+20261204,10780.67,"Dec 2026, right side, sun print",2,1,clear,squared,,-4.9,90,63
+20261204,10808.97,"Dec 2026, right side, sun print",2,1,clear,squared,,-9.8,60,6
+20261204,10867.0,"Dec 2026, right side, sun print",2,0,clear,chip,push,-23.3,74,-62
+20261204,10880.8,"Dec 2026, black T-shirt and white glove",5,1,clear,squared,pull,-2.9,-55,-71
+20261204,10909.9,"Dec 2026, black T-shirt and white glove",5,0,,,,,,
+20261204,10945.8,"Dec 2026, right side, sun print",2,0,clear,squared,pull,3.2,-31,-13
+20261204,10952.8,"Dec 2026, right side, sun print",2,1,clear,squared,pull,3.8,-52,-31
+20261204,10978.53,"Dec 2026, right side, sun print",2,0,clear,squared,push-pull,2.7,-47,-32
+20261204,11018.2,"Dec 2026, right side, sun print",2,0,clear,squared,push,4.6,80,105
+20261204,11054.53,"Dec 2026, black T-shirt and white glove",5,1,clear,spray,pull,-7.6,-40,-82
+20261204,11262.87,"Dec 2026, right side, sun print",2,0,clear,chip,pull,48.1,-63,288
+20261204,11274.9,"Dec 2026, black T-shirt and white glove",5,0,,,,,,
+20261204,11630.53,"Dec 2026, left side, olive T-shirt",5,1,,,,,,
+20261204,11689.97,"Dec 2026, left side, olive T-shirt",5,0,clear,chip,pull,36.1,113,343
+20261204,11748.0,"Dec 2026, left side, olive T-shirt",5,0,clear,chip,pull,54.6,-184,259
+20261204,11799.17,"Dec 2026, left side, olive T-shirt",5,0,clear,spray,pull kick,-7.2,-5,-45
+20261204,11803.13,"Dec 2026, left side, olive T-shirt",5,1,clear,squared,push-pull,10.8,104,164
+20261204,12053.43,"Dec 2026, white T-shirt",2,0,clear,squared,push,0.1,65,65
+20261204,12394.87,"Dec 2026, white T-shirt",2,1,clear,,,7.6,46,87
+20261204,12415.7,"Dec 2026, left side, olive T-shirt",5,0,clear,side,bank,57.9,0,502
+20261204,12454.87,"Dec 2026, left side, olive T-shirt",5,0,clear,spray,push,29.4,78,255
+20261204,12470.17,"Dec 2026, left side, olive T-shirt",5,0,clear,squared,pull,-3.1,-57,-75
+20261204,12484.0,"Dec 2026, left side, olive T-shirt",5,0,clear,squared,,1.6,140,149
+20261204,12522.4,"Dec 2026, white T-shirt",2,0,clear,squared,,2.7,38,52
+20261204,12549.0,"Dec 2026, white T-shirt",2,1,clear,squared,,3.4,66,84
+20261204,12587.07,"Dec 2026, white T-shirt",2,0,clear,squared,,1.7,38,47
+20261204,12608.6,"Dec 2026, left side, olive T-shirt",5,1,faint,squared,,1.0,70,76
+20261204,12629.43,"Dec 2026, white T-shirt",2,1,clear,squared,,1.1,-80,-74
+20261204,12698.73,"Dec 2026, left side, olive T-shirt",5,1,faint,squared,,-7.1,79,40
+20261204,12757.3,"Dec 2026, left side, olive T-shirt",5,0,,,,,,
+20261204,12784.9,"Dec 2026, white T-shirt",2,1,clear,squared,,2.5,55,68
+20261204,12807.43,"Dec 2026, left side, olive T-shirt",5,0,clear,side,bank,49.7,29,401
+20261204,12845.47,"Dec 2026, left side, olive T-shirt",5,1,clear,squared,push,-2.0,78,67
+20261204,12873.0,"Dec 2026, left side, olive T-shirt",5,0,clear,squared,pull,-1.2,-50,-56
+20261204,12900.0,"Dec 2026, white T-shirt",2,1,clear,squared,push,1.8,62,72
+20261204,12927.57,"Dec 2026, white T-shirt",2,0,clear,chip,push,-45.1,55,-262
+20261204,12933.33,"Dec 2026, white T-shirt",2,1,clear,spray,push,5.5,56,87
+20261204,12956.23,"Dec 2026, left side, olive T-shirt",5,1,,,,,,
+20261204,12988.93,"Dec 2026, left side, olive T-shirt",5,0,,,,,,
+20261204,13015.47,"Dec 2026, white T-shirt",2,0,clear,spray,push,6.0,39,72
+20261204,13078.87,"Dec 2026, white T-shirt",2,1,clear,squared,,1.8,53,63
+20261204,13139.9,"Dec 2026, white T-shirt",2,1,clear,squared,,4.0,45,67
+20261204,13220.03,"Dec 2026, white T-shirt",2,1,clear,chip,,-13.4,33,-42
+20261204,13275.3,"Dec 2026, left side, olive T-shirt",5,0,clear,squared,push,-0.6,75,72
+20261204,13309.13,"Dec 2026, white T-shirt",2,0,clear,squared,,0.0,40,40
+20261204,13324.63,"Dec 2026, white T-shirt",2,0,clear,spray,,9.6,54,107
+20261204,13338.47,"Dec 2026, left side, olive T-shirt",5,1,clear,squared,push,-1.1,87,80
+20261204,13416.17,"Dec 2026, left side, olive T-shirt",5,1,clear,straight,,-0.8,-25,-29
+20261204,13445.43,"Dec 2026, white T-shirt",2,1,clear,squared,push,2.5,57,71
+20261204,13492.93,"Dec 2026, left side, olive T-shirt",5,0,,,,,,
+20261204,13516.5,"Dec 2026, white T-shirt",2,0,clear,squared,push,-0.0,42,42
+20261204,13540.47,"Dec 2026, white T-shirt",2,0,clear,spray,,21.2,48,171
+20261204,13620.37,"Dec 2026, white T-shirt",2,0,clear,squared,,-2.4,14,0
+20261204,13665.0,"Dec 2026, left side, olive T-shirt",5,1,,,,,,
+20261204,13725.47,"Dec 2026, white T-shirt",2,0,clear,chip,,-15.8,73,-17
+20261204,13733.3,"Dec 2026, white T-shirt",2,0,,,,,,
+20261204,13821.27,"Dec 2026, white T-shirt",2,0,clear,squared,,-3.7,47,27
+20261204,13828.23,"Dec 2026, white T-shirt",2,0,clear,chip,,14.9,-75,9
+20261204,13838.63,"Dec 2026, white T-shirt",2,1,clear,spray,pull,-7.0,-52,-91
+20261204,13882.03,"Dec 2026, left side, olive T-shirt",5,1,,,,,,
+20261204,13929.67,"Dec 2026, white T-shirt",2,1,clear,spray,,5.5,53,84
+20261204,13959.3,"Dec 2026, left side, olive T-shirt",5,0,,,,,,
+20261204,13996.1,"Dec 2026, left side, olive T-shirt",5,0,,,,,,
+20261204,14073.13,"Dec 2026, white T-shirt",2,1,clear,squared,push,2.9,63,79
+20261204,14147.43,"Dec 2026, white T-shirt",2,1,clear,squared,push,-8.9,52,2
+20261204,14194.23,"Dec 2026, left side, olive T-shirt",5,1,clear,squared,pull,0.0,-53,-53
+20261204,14292.3,"Dec 2026, left side, olive T-shirt",5,0,,,,,,
+20261204,14319.57,"Dec 2026, right side, sun print",2,0,clear,squared,,3.4,-9,9
+20261204,14390.83,"Dec 2026, left side, olive T-shirt",5,1,faint,squared,,0.4,84,86
+20261204,14427.3,"Dec 2026, left side, olive T-shirt",5,0,clear,,,-4.3,-53,-77
+20261204,14435.43,"Dec 2026, white T-shirt",2,1,clear,squared,push,-1.2,48,41
+20261204,14461.3,"Dec 2026, left side, olive T-shirt",5,1,faint,chip,,13.1,-41,32
+20261204,14557.93,"Dec 2026, white T-shirt",2,1,clear,chip,push,-12.6,53,-17
+20261204,14582.03,"Dec 2026, left side, olive T-shirt",5,0,clear,straight,,4.4,-16,8
+20261204,14617.67,"Dec 2026, left side, olive T-shirt",5,1,faint,squared,,-6.1,-54,-88
+20261204,14641.2,"Dec 2026, white T-shirt",2,1,clear,spray,push,5.1,43,71
+20261204,14726.0,"Dec 2026, left side, olive T-shirt",5,1,,,,,,
+20261204,14759.97,"Dec 2026, white T-shirt",2,1,clear,squared,push,-0.9,-7,-12
+20261204,14824.83,"Dec 2026, white T-shirt",2,1,clear,squared,push,4.6,61,87
+20261204,14848.93,"Dec 2026, left side, olive T-shirt",5,1,faint,squared,,6.0,-76,-43
+20261204,14878.8,"Dec 2026, left side, olive T-shirt",5,1,,,,,,
+20261204,14905.97,"Dec 2026, white T-shirt",2,0,clear,squared,push,11.0,23,84
+20261204,14915.53,"Dec 2026, white T-shirt",2,1,clear,chip,push,-14.4,47,-34
+20261204,14995.13,"Dec 2026, white T-shirt",2,0,clear,squared,push,3.5,54,73
+20261204,15025.93,"Dec 2026, white T-shirt",2,0,clear,squared,,-0.4,36,33
+20261204,15041.53,"Dec 2026, white T-shirt",2,1,clear,squared,,0.0,7,7

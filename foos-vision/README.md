@@ -1,22 +1,153 @@
-# Foosball tracker
+# FoosEye
 
 Watches a Bonzini table through any camera, live stream or video file and works out what is happening.
 No AI and no trained models: only geometry, colours and rules. It runs offline.
 
+One program, two ways to use it: a window, and the command line.
+
 ## Start
 
-    pip install opencv-python numpy scipy
+**Windows**: double-click `FoosEye.bat`. It needs Python from [python.org](https://www.python.org/downloads) (tick "Add python.exe to PATH").
+The first start installs the rest in the folder `.venv` and takes a few minutes. Later starts take a few seconds.
+You can also drop a video file on it.
+
+**By hand, or on Mac and Linux**
+
+    pip install -r requirements.txt
+    pip install -r requirements-extra.txt           links (YouTube, Facebook ...) and the virtual camera
+    python fooseye.py                               the window
+    python fooseye.py check                         is everything there?
+
+The window is a page from your own computer (`http://127.0.0.1:8400`), shown in Edge or Chrome without the browser around it.
+Nothing is sent to the internet. Close the window and the program ends after a few seconds. A match that is running is saved first.
+If the computer or the program is stopped the hard way, the video so far is found at the next start and kept as `rescued_....mp4`.
+
+## What goes in
+
+| Input | How |
+|---|---|
+| Webcam or capture card | choose it from the list, or `0`, `1` ... on the command line |
+| Video file | mp4, mkv, mov, avi, webm, wmv, ts and what else ffmpeg can read |
+| YouTube, Facebook, Twitch | paste the link. A live stream is watched live. A finished video is first saved to the folder `downloads`. `&t=90s` in the link is where it starts |
+| Network camera or phone app | `rtsp://...`, or an address that ends with `.m3u8` |
+
+Use links only for your own videos, or if the owner allows it.
+
+## What goes out
+
+The picture that goes out is 1 second behind (Settings, "Delay"), so that shots and goals are known in time for the graphics.
+
+| Output | How |
+|---|---|
+| OBS, best way | add a **browser source** with `http://127.0.0.1:8400/live`, 1920 x 1080 |
+| OBS or VLC, second way | a media source with `http://127.0.0.1:8400/live.mjpg` |
+| Teams, Zoom, OBS | the **virtual camera** (OBS must be installed, it brings the camera with it) |
+| Video file | **Record**, the picture with graphics as mp4 |
+| Another computer in the network | start with `--lan`. Others can see the outgoing picture, nothing else |
+
+There is no sound in any of them. Take the sound from the camera or a microphone in OBS.
+
+## The window
+
+**Live** is the picture that goes out, with a switch for every graphic. A switch works at once, also while you are on air:
+scoreboard, possession clock, line behind the ball, ball speed, type of shot, way of the shot, goal banner, replay after a goal,
+where the ball is going, rod with the ball, open goal, small table from above, figures and logo. Buttons show a replay of the last shot
+or the last 8 seconds, and cards with the statistics or a map of the goals. Names and points can be typed or corrected.
+The replay after a goal starts by itself. If the ball is played again before it is over, it goes straight to the shot and then back to the game.
+
+**Analytics** is only for you and is never sent out. It has the same switches as Live, but remembers its own. It shows the rod that has
+the ball right now with its numbers, and the open part of the goal when that is a 3-rod. **Point at any rod** to see its numbers, click to keep it there.
+Beside it: both teams, all rods, what every rod earned ([What the rods earned](#what-the-rods-earned)),
+where the goals went in, and what is known about the goalies and shooters. Count this game, this match or everything.
+
+**Loading** is shown in the picture box: which step (get the video, find the table, start), how far it is, and for a link how much is loaded and how long it still takes.
+
+**Goals and statistics**: the details of a goal stay on the picture until its replay is over. They stand at the bottom, or at the top if the ball went into the goal at
+the bottom. On the statistics and the goal map each team is on the side where its players stand in the picture.
+
+**Preview and pop-out**, under the picture in both views. *Preview off* hides the picture. What goes out goes on, and so do the numbers. The
+program then draws nothing for the window, so it can measure more pictures. *Pop out* puts the picture in a window of its own, for example
+on a second screen. Both views can be out at the same time. Double-click there for the full screen. Pointing at a rod works there too, and the numbers show in the
+main window under Analytics. Close it, and the picture is back. FoosEye ends when the last of its windows is closed.
+
+**When the computer is too slow**: with a camera, some pictures are only recorded and not measured. A video file does the same, and if that is not enough it plays
+a little slower instead of stopping again and again; the top line then says "plays at 80%". What helps: mains instead of battery, the power mode "Best performance"
+in Windows, no other heavy programs, and *Preview off*. The file `speed.log` beside the program says every 10 seconds how many pictures were shown and measured, and what took long.
+
+**Practice** has two buttons.
+
+- *Record the next match*: it waits for the kick-off, records until the match is over and opens the review.
+- *Start shooting*: only shots at the goal, no match. It counts goals, places, speed and type of every shot until you stop.
+
+**Games** has every saved game. In the review you can jump to every goal, shot, missed chance, lost pass, hard catch and too long
+possession as a clip in slow motion, for one team or both, go picture by picture, switch the graphics on and off, and add your own notes.
+"What stood out" says for each team what went well and what to work on. It only says something when it happened often enough.
+Keys: space = play, arrows = 2 seconds, `,` and `.` = one picture.
+
+**Settings**: quality of the saved video, folder, size and delay of the outgoing picture, replay speed, camera.
+
+## Saved games
+
+Every match is saved by itself when it is over, as one file `games/2026-12-27_142422_match.foos`. If you stop in the middle, the part so far is saved.
+When a match begins is often clear only at the first goal, so everything is recorded all the time and the match is cut out afterwards.
+
+A `.foos` file is an ordinary zip file. Rename it to `.zip` to look inside:
+
+| File | What is in it |
+|---|---|
+| `video.mp4` | the pictures, upright, without graphics |
+| `track.npz` | for every measured picture: place and speed of the ball, sideways place and angle of all 8 rods, hands, possession, score, open goal (`open`, `soon`, and `_chip` for the two chips back into the centre). `video_t` has the time of every picture of the video |
+| `events.json` | shots, passes, goals, catches and breaks, with grip, hit, style, speed and the way of the ball in metres |
+| `stats.json`, `report.txt` | numbers for every rod, both teams and every game, and every ball: who had it, how long, where it went |
+| `table.json` | where the camera is and the measures of the table, to go from metres to picture points and back |
+| `possessions.npz` | every time a 3-rod had the ball, for the goalie and shooter analysis |
+| `notes.json`, `about.json` | clips and your notes; names, day, result |
+
+All times are seconds from the first picture of the video. (Only `possessions.npz` counts from the start of the recording; `possessions_begin_at` in
+`about.json` is the difference.) The video is in there on purpose: numbers alone can only teach a later model what
+FoosEye already sees. With the pictures you can also train it to see better.
+
+An hour of 720p is about 0.5 GB with "Normal". Choose "Best" if you want to train with the pictures later (about twice as big).
+
+**Taking a game apart** (button in the review, or on the command line):
+
+    python fooseye.py games export games/*.foos --to training --pictures 200
+
+gives `track.csv` and `events.csv` for a spreadsheet, the video, clips of the goals, and pictures with labels: the place of the ball and every
+figure, as YOLO files and as `labels.jsonl` with foot, head and angle. The labels come from FoosEye itself, so look through them before you train
+with them. In Python:
+
+    from foos.app.archive import Replay
+    g = Replay("games/2026-12-27_142422_match.foos")
+    g.events, g.stats, g.notes            # what happened
+    g.track["ball"], g.track["angle"]     # every measured picture
+    picture = g.frame(300)                # picture 300 of the video
+    m = g.moment(12.5)                    # everything at 12.5 seconds
+
+## Command line
+
+    python fooseye.py stream 0 --record evening.mp4 --red "Anna and Bo" --blue "Carl and Dan"     without a window, for OBS
+    python fooseye.py stream LINK --show score,clock,goal,replay --virtual-camera
+    python fooseye.py analyse match.mp4                      work through a video as fast as possible
+    python fooseye.py games                                  the saved games
+    python fooseye.py games show FILE                        the report. --json for all numbers
+    python fooseye.py games export FILE --video --clips      take it apart
+    python fooseye.py games render FILE out.mp4              the whole game as a video with graphics
+    python fooseye.py fetch LINK                             only save the video behind a link
+    python fooseye.py value                                  what is the ball worth on each rod? With saved games behind it: in your own games
+    python fooseye.py cameras                                which cameras are there?
+    python fooseye.py track 0                                the small tracking window, same as run.py
+
+`stream` and `analyse` can be stopped with Ctrl+C at any time: a running match is saved first. Everything that `run.py` could do still works the same way:
 
     python run.py                                   live from the first camera
-    python run.py 1                                 live from the second camera
-    python run.py rtsp://192.168.1.20/live          live from a network camera, a phone app or a stream
-    python run.py match.mp4                         a video file
     python run.py match.mp4 --start 600 --seconds 120 --save out.mp4
-    python run.py --list                            which cameras are there?
 
-Keys in the window: `q` quit, `p` pause, `c` find the table again, `r` show the rod statistics so far, `g` another goalie has taken over, `s` another shooter has taken over.
+Keys in that window: `q` quit, `p` pause, `c` find the table again, `r` show the rod statistics so far, `g` another goalie has taken over, `s` another shooter has taken over.
 
-Every run writes these files to the folder `results`:
+## Reports
+
+`analyse` and `run.py` write these files to the folder `results`:
 
 | File | What is in it |
 |---|---|
@@ -145,8 +276,10 @@ A plain fist among open hands stays closed.
 `foos/goalie.py` looks at every time a 3-rod holds the ball and asks: which part of the goal is open, and what does this goalie do
 again and again? Nothing is trained. It remembers where the defenders stood earlier and counts what happened next.
 
-**Live**: over the goal are five boxes. A white frame = open right now. The bar = how often it was open, the last 40 times that it
-looked like this, by the time a ball could get there (green from 75 %). The bars come after 12 possessions against the same goalie.
+**Live** (switch "Open goal", in Live and in Analytics): five bars at the goal, one for each straight shot, and in front of them two
+leaning ones for the chip from the outside back into the centre: from between 4 and 5, and from between 1 and 2. The fuller a bar, the more often it was open by the time a ball could get there, when it looked like this (green from 75 %).
+It works from the first second: at first it shows what goalies usually do from such a position, and with every possession this goalie himself counts more (half after 12).
+The bars are the mean of 0.2 s before and after, so they rise and sink instead of jumping. "Closed" or "open" at this very moment is not shown: that changed 20 to 30 times a second.
 A new sheet starts by itself with a new match or when everybody has left the table. If two players swap places in between, press `g`
 while the 3-rod has the ball.
 
@@ -205,7 +338,37 @@ What was measured (five videos, 868 possessions, 106 minutes, 21 goalies with en
 | Movement towards the ball after the start of the run-up (490 shots) | nothing before 0.17 s, 6 mm after 0.2 s, 17 mm after 0.3 s |
 | When do the 10 goalies who race start? | 0.12 to 0.22 s after the ball, together 0.15 s (0.14 to 0.17). About 0.03 s must be added, because the first 4 mm of the run are not seen. For most goalies the range is too wide to tell them apart: a clear racer needs about 8 shots, others more than 25 |
 
-Limits: only straight shots count as possible, no banks and no sharp angles. The boxes over the goal say what is usual, a goalie who
+**What goalies usually do** (`foos/usual.npz`, `outlook` in `foos/goalie.py`): 16,000 moments out of the 868 possessions, with what was open next. Tried on every possession, with only
+what was known before it, and other goalies only from other videos. Mean squared error (always saying the average: 0.24, smaller is better):
+
+| Possessions of this goalie known | other goalies only | this goalie only | both (half and half after 12) |
+|---|---|---|---|
+| 0-2 | 0.230 | too little | 0.227 |
+| 3-5 | 0.221 | 0.229 | 0.213 |
+| 6-11 | 0.225 | 0.226 | 0.213 |
+| 12-24 | 0.227 | 0.221 | 0.213 |
+| 25-49 | 0.222 | 0.210 | 0.206 |
+| 50 and more | 0.212 | 0.204 | 0.200 |
+
+In the first 12 possessions, where the other goalies alone said 75 % or more, it was open 76 % of the time. In the five measured videos themselves the bars look a little better than they are, because these
+goalies are in the file. To make it again with more videos: `python -c "from foos.goalie import gather; gather('analysis/possessions.npz')"`.
+
+**Diagonal shots** (`DIAGONAL` in `foos/goalie.py`). The close look was run on all 562 shots of the 3-rods and gave a clear line for 389. 330 of these go on goal, or miss it
+by less than 1.5 cm, and 53 of them are chips. Both 3-rods and both sides were laid on top of each other by mirroring. 49 of the 53 go from the outside towards the centre. 43 are hit at least 3.5 cm
+beside the centre, and they go in here:
+
+| Chips from the outside | Shots | Goals | Hit beside the centre | Angle |
+|---|---|---|---|---|
+| back into the centre (spot 3) | 14 | 7 | 6.9 cm | 14 degrees |
+| past the centre, half on the other side | 17 | 14 | 6.3 cm | 16 degrees |
+| to the post on the other side | 9 | 4 | 7.4 cm | 24 degrees |
+| half on the same side | 3 | 3 | 9.4 cm | 11 degrees |
+
+The program shows the first one, once from each side: hit 6.7 cm beside the centre, 12 degrees, in at the middle (Aslak's choice). On average it is open 43 % of the time. Where the program said 75 % or more
+it was open 75 % of the time (straight: 83 %), but it says so in only 2 % of all moments (straight: 14 %), each time with only what was known before.
+**Take the leaning bars as a weaker hint**: only 20 of 33 real diagonal goals went through a way that was measured as open (straight: 113 of 140), not clearly more than at other moments (54 %). All lines are in `analysis/shooters/lines.csv`.
+
+Limits: scores and reports count only the five straight shots, no banks and no other angles. The bars at the goal say what is usual, a goalie who
 notices will change it. In the 2019 video (low camera) the near goalkeeper is out of sight, and even the stop on his rod: no report there.
 In these numbers it was decided from sleeves and gloves in the pictures who was defending; the program only knows matches and `g`.
 
@@ -249,8 +412,29 @@ What was measured (562 shots by 24 players, 247 goals; about 70 balls that only 
 Limits: the spot of a stopped shot is known to about 1.5 cm, so neighbours can be mixed up. The reason of a single shot is often wrong
 (a figure stood within 3 cm of the ball in 73 % of the stopped shots, 54 % would be luck). Only the totals are useful.
 
-Everything from the five videos is kept in `analysis/`: the two documents with graphs, a report, picture and `.json` for 21 goalies and 15 shooters, `goalies/scores.csv`,
+Everything from the five videos is kept in `analysis/`: the three documents with graphs, `balls.csv` (every ball: who had it, how long, where it went), a report, picture and `.json` for 21 goalies and 15 shooters, `goalies/scores.csv`,
 `shooters/shooters.csv`, `shooters/shots.csv` and `possessions.npz` (868 possessions).
+
+## What the rods earned
+
+A goal is +1, a goal for the other team -1. How good is it to have the ball on each rod? `foos/value.py` counts where the ball goes from there
+(goal, team mate, other team), and solves it backwards from the goals. The worth of a rod is the chance that its team makes the next goal minus the
+chance that the other team does. Doubles, 50 games:
+
+![What the ball is worth on each rod](analysis/pictures/v_table.png)
+
+![Where the ball goes next](analysis/pictures/v_flow.png)
+
+With that every rod gets points for a match, in goals: how much better or worse than an average rod with the same balls, **with the ball** and at
+**stopping** the other team. All points together are 0, and the points of a team follow the goals. So they show where a match was won or lost.
+"Luck" is what chance alone usually does; a `*` in the report means that it was probably more than luck.
+
+![What every rod earned in one match](analysis/pictures/v_match.png)
+
+Doubles and singles have their own numbers. The program sees which one it is: in doubles a team often holds all four rods at once. Only 7 singles
+games were counted so far, so 100 balls of doubles are mixed in for each rod.
+
+All tables, what is worth training, and every match: **[analysis/rod-value.md](analysis/rod-value.md)**
 
 ## How it works
 
@@ -283,6 +467,12 @@ Everything from the five videos is kept in `analysis/`: the two documents with g
     checked against them. A reset ends the game, a white bead means a game won, and white beads
     going back to the start mean a new match. If the players do not move the beads, the program
     notices after two goals and counts the goals it sees instead.
+12. **Worth of the ball** (`foos/value.py`). Follows every ball from rod to rod, and gives each rod its points.
+13. **Window, graphics and saved games** (`foos/app`). `engine.py` ties it together: it reads and tracks as fast as it can, keeps
+    the last pictures, and shows them 1 second later with the graphics (`overlay.py`). `tape.py` records everything in pieces of
+    4 seconds, `archive.py` cuts the games out, `review.py` finds the moments worth looking at, `server.py` and `web/` are the window.
+    A goal is only certain when the ball is back in play, 5 to 18 seconds later. For the replay and the banner that is too late, so
+    the close look at the shot also says early if it saw the ball go in. That early goal counts nowhere until the real one confirms it.
 
 ## How good is it? (measured December 2026)
 
@@ -301,12 +491,14 @@ Everything from the five videos is kept in `analysis/`: the two documents with g
 | **How the ball was hit, fair test** | 15 of 21 (71%) | 26 random clips not used for the rules, judged by a player who did not see the program's answer; he could not tell in the other 5. Two of the misses were "not a hit" at all |
 | **Style of the shot or pass, fair test** | 14 of 17 | same clips; he could not tell in 9 |
 | Hits and styles on the 47 clips that the rules were made from | 36 of 45 and 33 of 39 | clips that the program was least sure about; before the rules 19 and 23 |
+| **Goals for the replay and banner, about 1 second after the shot** | 14 of 16, no false ones | 15 minutes of the 2015 final, which the rule was made with. The other 2 get no replay by themselves, but count as usual |
 | Goals on video parts never used before | 37 of 37 | 90 minutes from 5 videos: every point on a readable counter was seen as a goal |
 | Goals on the parts used for tuning | 46 of 46 | 85 minutes from 5 videos |
 | Where the ball went in | clear trail 121, faint trace 26, unknown 11 | all 158 goals |
 | ... clear trail, checked by eye | 16 of 16 | goals on parts never used before |
 | ... faint trace against a clear trail | typically 0.4 cm off, 13 of 13 within one section's width (4 cm) | goals where both were possible |
 | A whole final (2015, 46 minutes, practice before it) | match found from 5:34 (a person says 5:33), 5 games, 2 to 3, all 5 scores right; 41 of 42 goals seen, the other one taken from the counter | one video, also used while building this |
+| The same final as a saved game | one file of 301 MB for 41 minutes, all 5 results right, opens in under a second | run with `analyse` |
 | Goals after the last changes, compared with before | 15 of 15 again, and one more real one | December 2026 part, 10 minutes |
 | Pushed table | a real push of 7 mm was corrected | 2025 video |
 | Finding the table from other places (above, side, corner, crooked, 4K, phone) | 17 of 17 | drawn pictures, `tests/check_cameras.py` |
@@ -316,6 +508,8 @@ Everything from the five videos is kept in `analysis/`: the two documents with g
 | ... old rule / "ready" alone, the first one that comes | 8 of 13 / 9 of 13 | same. Wrong ones were 12 seconds to 2 minutes off, or not found |
 | ... other times than 1 second | 0.6 to 1.5 s give the same result, 2 s is worse | same |
 | Everybody gone for 45 s after a game | at 4 of 13 match ends, at none of about 30 breaks between games | 5 whole videos, one picture every 2 to 6 seconds |
+| Worth of the ball, compared with simply counting who made the next goal | 3-rod +0.354 and +0.341, 5-rod +0.101 and +0.085, defence +0.034 and +0.088, all within the luck | 50 doubles games |
+| Doubles or singles | 57 of 57 games | the same games that the rule was made with |
 
 ## Known limits
 
@@ -328,6 +522,11 @@ Everything from the five videos is kept in `analysis/`: the two documents with g
   two players have changed places it may be the grip of the other one. The rules are made from about ten players, from behind a goal.
 - **A figure that only touches the ball while losing it** can be taken for a weak chip or spray.
 - **Easy and hard catches** use simple limits that nobody has checked against a player's opinion yet.
+- **Speed of the computer**: every picture is recorded, but only as many are measured as the computer can follow. Two slow cores
+  manage about 20 a second. The window shows the number at the top. A video file is played at its real speed, so some pictures are only
+  recorded there too; Settings, "Measure every picture of a video file", or the command `analyse` measures all of them.
+- **Not tried yet** (December 2026): `FoosEye.bat` and the window on Windows itself, a real webcam in the window, a real YouTube or Facebook stream (only a stream made for the test), the virtual
+  camera with OBS, and the video encoders of graphics cards. If one of these does not work, `python fooseye.py check` is the first thing to look at.
 - The goal next to the camera is hidden. Goals there are concluded from the ball vanishing and the kick-off.
 - If only one counter is in the picture, the other team's score comes from the goals seen.
 - **Practice** is recognised from the kick-offs and the counters. Friends who play a real game without ever marking a goal are
@@ -354,6 +553,8 @@ the ball size and the cabinet length. If you measure your table and it differs, 
 
 The test pictures are in `FoosEye/samples`:
 
+    python tests/check_value.py                                   what the rods earned: the counted table, the calculation, the points
+    python tests/check_app.py                                     window, graphics, saved games, practice (needs no video)
     python tests/check_accuracy.py ../samples/testframes.tar      table, rod angles, feet
     python tests/check_grip.py ../samples/grips.tar               closed / open / snake
     python tests/check_cameras.py                                 the table seen from 17 places

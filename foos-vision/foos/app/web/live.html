@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FoosEye live</title><link rel="icon" href="/icon.svg">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{width:100vw;height:100vh;object-fit:contain;display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import {feed, painter} from './feed.js'
+const c = document.getElementById('c')
+feed('program', painter(c, (x, o, im) => x.drawImage(im, 0, 0)))
+</script></body></html>

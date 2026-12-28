@@ -2,6 +2,7 @@
 import cv2
 import numpy as np
 from .stats import HITS, STYLES, GRIPS, LANES, inside, rods, teams
+from . import value
 
 RED, BLUE = (80, 80, 255), (255, 160, 70)
 ORDER = ("goalkeeper", "2-rod", "5-rod", "3-rod")
@@ -55,6 +56,7 @@ def text_for(se, where, data):
         L.append("%-5s %-11s %11s %6s %14s %14s   stopped %d of %d shots on goal (%s)" % (
             tm, "ALL", clock(q["possession_s"]), pc(q["possession_share"]), "%d/%d" % (q["passes_ok"], q["passes"]), "%d/%d" % (q["goals"], q["shots"]),
             q["saves"], q["saves"] + sum(r["goals"] for r in R if r["team"] != tm), pc(q["save_success"])))
+    L += value.text(data["earned"])
     wide = [max(len(h), 5) + 2 for h in HITS + ("not seen",)]
     row = lambda v: "".join("%*s" % q for q in zip(wide, v))
     for title, key, n in (("HOW THE BALL WAS HIT: SHOTS", "shot_types", "shots"), ("HOW THE BALL WAS HIT: PASSES", "pass_types", "passes")):
@@ -88,15 +90,17 @@ def part(se, where):
     R = rods(se.log, se.game.holds, se.game, where)
     G = [{k: v for k, v in e.items() if k not in ("score", "side")} for e in sorted(se.log, key=lambda e: e["t"])
          if e["kind"] == "GOAL" and inside(e["t"], where) and e.get("counted") is not False]
-    return dict(rods=R, teams=teams(se.log, R, se.game, where), goals=G)
+    B = value.balls(se.game.holds, se.log, se.game, where)
+    return dict(rods=R, teams=teams(se.log, R, se.game, where), goals=G, earned=value.rate(B), balls=value.words(B))
 
 
 def match_report(se, m):
     """-> text, data for one match"""
     d = part(se, spans(m))
+    of = lambda g: value.rate(value.balls(se.game.holds, se.log, se.game, [(g["t0"] - .5, g["t1"] + 1.5)]))
     d.update(no=m["no"], start=round(m["t0"], 1), end=round(m["t1"], 1), from_start=m["from_start"], done=m["done"], games_won=m["won"],
              games=[dict(no=g["no"], start=round(g["t0"], 1), end=round(g["t1"], 1), done=g["done"], score=g["score"], winner=g["winner"],
-                         rods=rods(se.log, se.game.holds, se.game, [(g["t0"] - .5, g["t1"] + 1.5)])) for g in m["games"]])
+                         earned=of(g), rods=rods(se.log, se.game.holds, se.game, [(g["t0"] - .5, g["t1"] + 1.5)])) for g in m["games"]])
     L = ["MATCH %d   %s to %s   %s" % (m["no"], clock(m["t0"]), clock(m["t1"]), result(m))]
     if not m["from_start"]:
         L.append("(it was already running when the recording began)")

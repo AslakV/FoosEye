@@ -9,6 +9,7 @@ A "possession" is one time the 3-rod holds the ball.
   Recorder   collects the possessions, picture by picture, live or from a video
   Goalie     what is known about one goalie: habits, best reads, scores, and the forecast for right now
 """
+import os
 from collections import deque
 from itertools import combinations
 import numpy as np
@@ -27,7 +28,26 @@ ENOUGH = 12                                                  # possessions befor
 SHOTS = np.array([.20, .19, .17, .17, .27])                  # where shots go: 635 shots of the 3-rods in five videos
 # the 21 goalies of these videos: average, and how far goalies really differ. A score of 50 is average, 65 is one such step better
 SCALE = dict(cover=(.477, .032), random=(.210, .084), race=(16.2, 15.1), total=(.683, .110))
+RB = .01725                                                  # half a ball
+FRONT, TWO, ONE, LINE = .050, .165, .330, .365               # m in front of the 3-rod: ball when it is hit, 2-rod, goalkeeper, goal line
+OWN = 12                                                     # possessions after which this goalie counts as much as all others together, see outlook
 DEFENDERS = {5: (6, 7), 2: (1, 0)}                           # 3-rod with the ball -> 2-rod and goalkeeper against it
+
+
+class Ways:
+    """Shots to choose from: where the ball is hit, where it passes the 2-rod and the goalkeeper, and how far from the middle of a
+    foot it must stay. goal: where it goes in (m from the centre). angle: degrees, + = towards the far side."""
+    def __init__(self, goal, angle=0):
+        self.goal, self.angle = np.asarray(goal, float), np.broadcast_to(np.asarray(angle, float), np.shape(goal))
+        t = np.tan(np.radians(self.angle))
+        self.hit, self.two, self.one = (self.goal - t * (LINE - y) for y in (FRONT, TWO, ONE))
+        self.clear = FOOT + RB / np.cos(np.radians(self.angle))
+
+
+STRAIGHT = Ways(SPOTS)
+# The chip back into the centre: the ball is hit between spots 4 and 5 (from the far side), or between 1 and 2 (from the near side),
+# goes past the man of the 2-rod at an angle and in at spot 3. See "Diagonal shots" in the README
+DIAGONAL = Ways([0, 0], [-12, 12])
 
 
 def hidden_keeper(bright, xs, travel=.076):
@@ -157,10 +177,12 @@ def run_up(t, b, end):
 
 
 # ---------------------------------------------------------------------------------------------------- one moment
-def room(g, m, spot, rb=.01725):
-    """Free space (m) beside the nearest foot for a ball that goes straight in at each spot. Below 0: it is stopped."""
+def room(g, m, spot, rb=RB):
+    """Free space (m) beside the nearest foot for a ball that goes in at each spot: straight, or on one of the Ways. Below 0: it is stopped."""
     g, m = np.asarray(g), np.asarray(m)
-    return np.minimum(np.abs(g[..., None] - spot), np.abs(m[..., None] - np.asarray(spot)).min(-2)) - FOOT - rb
+    w = spot if isinstance(spot, Ways) else None
+    two, one, clear = (w.two, w.one, w.clear) if w else (np.asarray(spot), spot, FOOT + rb)
+    return np.minimum(np.abs(g[..., None] - one), np.abs(m[..., None] - two).min(-2)) - clear
 
 
 def changes(p):
@@ -190,19 +212,19 @@ def picture(p):
     return np.c_[p.g / .03, s / .05, np.clip(speed(p.g), -1.2, 1.2) / .35, np.clip(speed(s), -1.5, 1.5) / .5, p.b / .05]
 
 
-def arrives_open(p, answers=None, see=SEE):
+def arrives_open(p, answers=None, see=SEE, ways=STRAIGHT):
     """If the shooter decides now: is each spot open when the ball gets there? 1, 0 or nan (possession already over).
     A far spot takes longer than a near one, because the ball must first be moved there. In this time a goalie who races
     moves with the ball: with answers (see Goalie.answers) it is the share of his earlier answers that leave the spot open."""
     n = len(p.t)
-    way = SPOTS - p.b[:, None]
+    way = ways.hit - p.b[:, None]
     run = RUN[0] + RUN[1] * np.abs(way)
     hit = np.arange(n)[:, None] + (see + run) * HZ
     j2, j1 = (np.round(hit + f * HZ).astype(int) for f in FLY)
     over = j1 >= n
     j1, j2 = np.minimum(j1, n - 1), np.minimum(j2, n - 1)
     g, m = p.g[j1], p.m[j2]
-    free = lambda g, m: np.minimum(np.abs(g - SPOTS), np.abs(m - SPOTS[None, :, None]).min(-1)) > FOOT + .01725
+    free = lambda g, m: np.minimum(np.abs(g - ways.one), np.abs(m - ways.two[None, :, None]).min(-1)) > ways.clear
     y = free(g, m).astype(float)
     if answers is not None:
         d, s, tau = np.sign(way), m.mean(-1), np.arange(10) / HZ
@@ -253,10 +275,13 @@ def in_points(q):
 
 class Goalie:
     def __init__(self, name=""):
-        self.name, self.p, self._n, self._ans = name, [], 0, (-1, None)
+        self.name, self.p, self._books, self._ans = name, [], {}, (-1, None)
 
     def add(self, p):
         self.p.append(p)
+
+    def __getstate__(self):                                  # for another process: without what can be worked out again
+        return dict(name=self.name, p=list(self.p), _books={}, _ans=(-1, None))
 
     # ------------------------------------------------------------ the race
     def runs(self, P=None):
@@ -294,32 +319,33 @@ class Goalie:
         return out
 
     # ------------------------------------------------------------ memory
-    def _moments(self, p):
+    def _moments(self, p, ways=STRAIGHT):
         i = np.where((p.t > .3) & (p.t < p.end))[0]
-        y = arrives_open(p, self.answers())[i]
+        y = arrives_open(p, self.answers(), ways=ways)[i]
         ok = np.isfinite(y).all(1)
         return i[ok], y[ok]
 
-    def _learn(self, P):
+    def _learn(self, P, ways=STRAIGHT):
         X, Y = [], []
         for p in P:
-            i, y = self._moments(p)
+            i, y = self._moments(p, ways)
             if len(i) >= 10:
                 X.append(picture(p)[i])
                 Y.append(y)
         return (np.concatenate(X), np.concatenate(Y)) if X else None
 
-    def forecast(self, now, book=None, k=40):
+    def forecast(self, now, book=None, k=40, ways=STRAIGHT):
         """How often was each spot open, the last times it looked like this? now: one line of picture()"""
         if book is None:
-            if self._n != len(self.p):
-                self._book, self._n = self._learn(self.p), len(self.p)
-            book = self._book if self.p else None
+            n, book = self._books.get(id(ways), (0, None))
+            if n != len(self.p):
+                book = self._learn(self.p, ways)
+                self._books[id(ways)] = len(self.p), book
         if book is None or len(book[0]) < 3 * k:
             return None
         X, Y = book
         now = np.atleast_2d(now)
-        out = np.empty((len(now), 5))
+        out = np.empty((len(now), Y.shape[1]))
         base = Y.mean(0)
         for a in range(0, len(now), 64):
             d = ((now[a:a + 64, None] - X[None]) ** 2).sum(-1)
@@ -632,6 +658,43 @@ class Goalie:
         got = np.array(got)
         v = (got[:, 1:] * got[:, :1]).sum(0) / got[:, 0].sum()
         return dict(zip(("any_spot", "same_spot", "widest_hole", "habits", "habits_best_moments"), (round(float(x), 3) for x in v)))
+
+
+# ---------------------------------------------------------------------------------------------------- how open is it now?
+USUAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "usual.npz")
+_usual = {}
+
+
+def gather(source, path=USUAL, many=16000, seed=0):
+    """Makes usual.npz: what usually happened next, from all goalies together. source: possessions.npz of measured videos"""
+    X, Y = [], []
+    for p, _, _ in load(source):
+        i = np.where((p.t > .3) & (p.t < p.end))[0]
+        y = np.c_[tuple(arrives_open(p, ways=w)[i] for w in (STRAIGHT, DIAGONAL))]
+        ok = np.isfinite(y).all(1)
+        X.append(picture(p)[i][ok])
+        Y.append(y[ok] > 0)
+    X, Y = np.concatenate(X), np.concatenate(Y)
+    j = np.random.default_rng(seed).permutation(len(X))[:many]
+    np.savez_compressed(path, x=np.round(np.clip(X[j], -30, 30) * 1000).astype(np.int16), y=np.packbits(Y[j], axis=1))
+
+
+def usual(ways=STRAIGHT):
+    """-> moments of all goalies and what was open then"""
+    if not _usual:
+        z = np.load(USUAL)
+        x, y = z["x"].astype(np.float32) / 1000, np.unpackbits(z["y"], axis=1).astype(np.float32)
+        n = len(STRAIGHT.goal)
+        _usual.update({id(STRAIGHT): (x, y[:, :n]), id(DIAGONAL): (x, y[:, n:n + len(DIAGONAL.goal)])})
+    return _usual[id(ways)]
+
+
+def outlook(goalie, now, ways=STRAIGHT):
+    """How likely is each spot open for a shooter who decides now? From the first second on: at first it is what goalies usually do
+    from such a position, and with every possession this goalie himself counts more. Better than either of the two alone."""
+    all_, own = goalie.forecast(now, usual(ways), 70), goalie.forecast(now, ways=ways)
+    n = len(goalie.p) if own is not None else 0
+    return all_ if own is None else (n * own + OWN * all_) / (n + OWN)
 
 
 # ---------------------------------------------------------------------------------------------------- keeping them

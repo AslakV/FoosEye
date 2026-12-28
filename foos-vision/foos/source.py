@@ -3,7 +3,7 @@
 Nothing here depends on a certain camera. Size, frame rate and position are taken as they come:
 the picture is only turned and made smaller if needed, and the time of every picture is measured.
 """
-import os, threading, time
+import os, queue, threading, time
 from collections import deque
 import cv2
 import numpy as np
@@ -63,7 +63,10 @@ class Clock:
 class Live:
     """A webcam, capture card or network stream, read in its own thread so that nothing is lost while a picture is
     being worked on. Reconnects by itself."""
-    def __init__(self, name, size=None, fps=None, exposure=None, focus=None):
+    def __init__(self, name, size=None, fps=None, exposure=None, focus=None, find=None, paced=False):
+        """find: a function that gives the address of a stream anew, for addresses that expire (YouTube). paced: the stream
+        comes in big pieces (HLS), so the pictures are taken at the pace of their own clock."""
+        self.find, self.paced = find, paced or str(name).split("?")[0].endswith(".m3u8")
         self.name = int(name) if str(name).isdigit() else name
         self.size, self.want, self.exposure, self.focus = size, fps, exposure, focus
         self.net = isinstance(self.name, str) and "://" in self.name
@@ -75,6 +78,11 @@ class Live:
 
     def _open(self):
         if self.net:
+            if self.find and getattr(self, "cap", None) is not None:
+                try:
+                    self.name = self.find()
+                except Exception:
+                    return None
             os.environ.setdefault("OPENCV_FFMPEG_CAPTURE_OPTIONS", "rtsp_transport;tcp|fflags;nobuffer|flags;low_delay")
             cap = cv2.VideoCapture(self.name, cv2.CAP_FFMPEG)
             if not cap.isOpened():
@@ -109,11 +117,20 @@ class Live:
             cap.set(cv2.CAP_PROP_EXPOSURE, self.exposure)
 
     def _loop(self):
-        bad = 0
+        bad, base = 0, None
         while self.on:
             ok, f = self.cap.read()
             if ok and f is not None:
                 bad = 0
+                if self.paced:
+                    p, now = self.cap.get(cv2.CAP_PROP_POS_MSEC) / 1000, time.perf_counter() - self.t0
+                    if base is None or not -.5 < base + p - now < 4 or p <= 0:
+                        base = now - p                       # first picture, or the stream had stopped
+                    time.sleep(max(0, base + p - now))
+                    self.q.append((max(base + p, self.clock.last + 1e-3), f))
+                    self.clock.last, d = base + p, base + p - self.clock.last
+                    self.clock.step += .05 * (min(max(d, 1 / 250), .2) - self.clock.step)
+                    continue
                 self.q.append((self.clock(time.perf_counter() - self.t0), f))
                 continue
             bad += 1
@@ -157,8 +174,8 @@ class VideoFile:
         self.i = int(start * self.fps)
         self.cap.set(cv2.CAP_PROP_POS_FRAMES, self.i)
 
-    def look_around(self, n=36, span=240.0):
-        """Pictures spread over the coming minutes, for finding the table."""
+    def look_around(self, n=36, span=240.0, tell=lambda part: None):
+        """Pictures spread over the coming minutes, for finding the table. tell: how far it is, 0 to 1"""
         N = self.cap.get(cv2.CAP_PROP_FRAME_COUNT)
         a, b = self.i, min(N - 2, self.i + span * self.fps, self.end * self.fps)
         out = []
@@ -167,6 +184,7 @@ class VideoFile:
             ok, f = self.cap.read()
             if ok:
                 out.append(f)
+            tell((k + 1) / n)
         self.cap.set(cv2.CAP_PROP_POS_FRAMES, self.i)
         return out
 
@@ -175,6 +193,44 @@ class VideoFile:
         t = self.i / self.fps
         self.i += 1
         return (t, f) if ok and t < self.end else None
+
+
+class Ahead:
+    """Reads a file in its own thread, a few pictures ahead. Unpacking them then costs the tracker no time."""
+    def __init__(self, src, n=8):
+        self.src, self.q, self.on, self.end = src, queue.Queue(n), True, False
+        self.th = threading.Thread(target=self._loop, daemon=True)
+        self.th.start()
+
+    def _loop(self):
+        r = 0
+        while self.on and r is not None:
+            try:
+                r = self.src.read()
+                r = r and (r[0], shrink(r[1]))
+            except Exception:                                # a damaged end of a file is the end
+                r = None
+            while self.on:
+                try:
+                    self.q.put(r, timeout=.2)
+                    break
+                except queue.Full:
+                    pass
+
+    def read(self):
+        """-> (time, picture), or None at the end"""
+        if not self.end:
+            r = self.q.get()
+            self.end = r is None
+            return r
+
+    @property
+    def fps(self):
+        return self.src.fps
+
+    def close(self):
+        self.on = False
+        self.th.join(3)
 
 
 def cameras(n=8):

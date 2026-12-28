@@ -39,7 +39,8 @@ class Game:
         self.last_control = None
         self.reach_t = self.served = self.lean_t = -9
         self.threat = None                                   # last time the ball came close to a goal
-        self.holds = []                                      # every possession: rod, from, to (for the statistics)
+        self.holds = []                                      # every possession: rod, from, to, share of it that a team held four rods
+        self.four = False
         self.kicks = []
         self.placed = None                                   # ball lying still on a 5-rod after a hand put it there
         self.held = deque(maxlen=40)                         # moments when both players had a hand on their rods
@@ -89,6 +90,8 @@ class Game:
         n0 = len(self.events)
         if b.get("in_goal"):
             self.box.append(t)
+        on = [self.side[i] for i, r in enumerate(s["rods"]) if r.get("hand")]
+        self.four = max(on.count("L"), on.count("R")) == 4   # one team holds all its rods: that takes two players
         self.turns.append((t, np.array([r["turn"] for r in s["rods"]]), np.array([r["slide"] for r in s["rods"]]), np.array([r["angle"] for r in s["rods"]])))
         if s["reach_in"]:
             if t - self.reach_t > 2:
@@ -231,6 +234,7 @@ class Game:
         if c and z == c["rod"]:
             c["last"] = t
             c["n"] += 1
+            c["four"] += self.four
             c["still"] = c["still"] + (t - c["tp"]) if sp < .3 else 0.0
             c["tp"] = t
             if not c["control"] and (c["still"] > .12 or t - c["t0"] > .6):
@@ -246,7 +250,7 @@ class Game:
                 self.play.setdefault("came", {}).setdefault(z, (x, s["rods"][z]["slide"]))
             if z is not None and (self.pos is None or self.pos["rod"] != z):
                 self.pos = dict(rod=z, t0=t, tp=t, last=t, n=1, still=0.0, control=False, late=False,
-                                vin=sp, x0=x, turn0=s["rods"][z]["turn"])
+                                vin=sp, x0=x, turn0=s["rods"][z]["turn"], four=int(self.four))
         if self.play:
             self._follow(t, x, y, v, sp, s)
 
@@ -271,7 +275,7 @@ class Game:
     def _close(self, t):
         if self.pos:
             if self.pos["control"]:
-                self.holds.append(dict(rod=self.pos["rod"], t0=round(self.pos["t0"], 2), t1=round(max(self.pos["last"], self.pos["t0"]), 2)))
+                self.holds.append(dict(rod=self.pos["rod"], t0=round(self.pos["t0"], 2), t1=round(max(self.pos["last"], self.pos["t0"]), 2), four=round(self.pos["four"] / self.pos["n"], 2)))
             self.pos = None
 
     def _leave(self, t, x, y, v, s):

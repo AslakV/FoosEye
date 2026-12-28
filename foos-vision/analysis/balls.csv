@@ -1,0 +1,2357 @@
+part,game,players,team,rod,from_s,to_s,went_to
+a,1,singles,blue,5-rod,334.6,337.07,own 3-rod
+a,1,singles,blue,3-rod,337.27,352.27,goal
+a,1,singles,red,5-rod,361.97,362.7,other 5-rod
+a,1,singles,blue,5-rod,362.77,363.33,other 5-rod
+a,1,singles,red,5-rod,363.4,374.03,other 5-rod
+a,1,singles,blue,5-rod,374.1,375.27,other defence
+a,1,singles,red,defence,375.5,383.2,own 5-rod
+a,1,singles,red,5-rod,383.37,390.87,own 3-rod
+a,1,singles,red,3-rod,390.97,391.2,other defence
+a,1,singles,blue,defence,391.57,395.8,goal
+a,1,singles,red,5-rod,402.73,407.83,own 3-rod
+a,1,singles,red,3-rod,408.07,423.63,goal
+a,1,singles,blue,5-rod,430.77,431.7,own 3-rod
+a,1,singles,blue,3-rod,431.83,437.97,other defence
+a,1,singles,red,defence,440.13,448.53,other defence
+a,1,singles,blue,defence,449.5,450.0,goal
+a,1,singles,red,5-rod,460.2,463.6,other 5-rod
+a,1,singles,blue,5-rod,463.67,464.87,own 3-rod
+a,1,singles,blue,3-rod,465.53,480.33,goal
+a,1,singles,red,5-rod,487.37,493.93,other defence
+a,1,singles,blue,defence,494.8,494.8,goal
+a,2,singles,red,5-rod,528.4,532.5,other 3-rod
+a,2,singles,blue,3-rod,533.33,548.13,other 5-rod
+a,2,singles,red,5-rod,548.77,555.07,own 3-rod
+a,2,singles,red,3-rod,555.17,564.33,goal
+a,2,singles,blue,5-rod,571.43,571.63,stopped
+a,2,singles,red,5-rod,576.43,578.93,other defence
+a,2,singles,blue,defence,580.5,586.73,other 5-rod
+a,2,singles,red,5-rod,588.5,591.13,own 3-rod
+a,2,singles,red,3-rod,592.27,601.87,other defence
+a,2,singles,blue,defence,602.17,607.3,other defence
+a,2,singles,red,defence,607.53,614.87,own 5-rod
+a,2,singles,red,5-rod,615.03,618.07,own 3-rod
+a,2,singles,red,3-rod,618.33,623.2,goal
+a,2,singles,blue,5-rod,629.53,630.33,own defence
+a,2,singles,blue,defence,631.43,633.27,goal
+a,2,singles,red,5-rod,642.1,649.67,own 3-rod
+a,2,singles,red,3-rod,649.83,662.73,other 5-rod
+a,2,singles,blue,5-rod,663.33,669.47,other defence
+a,2,singles,red,defence,669.6,681.3,own 5-rod
+a,2,singles,red,5-rod,681.5,689.0,own defence
+a,2,singles,red,defence,689.97,696.9,other 5-rod
+a,2,singles,blue,5-rod,697.17,702.43,own 3-rod
+a,2,singles,blue,3-rod,702.73,711.53,goal
+a,2,singles,red,5-rod,719.43,720.17,own 3-rod
+a,2,singles,red,3-rod,720.33,731.23,other defence
+a,2,singles,blue,defence,731.43,735.77,goal
+a,2,singles,red,5-rod,745.83,750.7,own defence
+a,2,singles,red,defence,751.53,756.67,own 5-rod
+a,2,singles,red,5-rod,756.87,773.1,own 3-rod
+a,2,singles,red,3-rod,773.3,792.07,other defence
+a,2,singles,blue,defence,792.47,795.63,other 5-rod
+a,2,singles,red,5-rod,797.07,804.63,other 5-rod
+a,2,singles,blue,5-rod,804.67,815.27,own defence
+a,2,singles,blue,defence,816.2,825.6,own 5-rod
+a,2,singles,blue,5-rod,826.63,831.67,other 5-rod
+a,2,singles,red,5-rod,831.8,841.27,own 3-rod
+a,2,singles,red,3-rod,841.37,849.43,goal
+a,2,singles,blue,5-rod,856.87,857.77,own 3-rod
+a,2,singles,blue,3-rod,857.93,866.57,other defence
+a,2,singles,red,defence,868.27,881.9,other defence
+a,2,singles,blue,defence,883.17,894.13,other 3-rod
+a,2,singles,red,3-rod,894.2,907.27,other defence
+a,2,singles,blue,defence,907.3,907.63,other 3-rod
+a,2,singles,red,3-rod,907.63,907.63,goal
+a,2,singles,blue,5-rod,913.83,915.37,own 3-rod
+a,2,singles,blue,3-rod,915.63,917.6,other 5-rod
+a,2,singles,red,5-rod,918.5,925.07,own defence
+a,2,singles,red,defence,926.13,932.6,own 5-rod
+a,2,singles,red,5-rod,932.77,939.93,own defence
+a,2,singles,red,defence,941.07,946.13,other 3-rod
+a,2,singles,blue,3-rod,946.2,962.4,other defence
+a,2,singles,red,defence,962.6,971.9,other 5-rod
+a,2,singles,blue,5-rod,972.67,976.3,goal
+a,2,singles,red,5-rod,984.93,1018.9,own 3-rod
+a,2,singles,red,3-rod,1019.0,1032.4,goal
+a,3,singles,red,defence,1070.8,1081.27,own 5-rod
+a,3,singles,red,5-rod,1081.43,1086.53,own 3-rod
+a,3,singles,red,3-rod,1086.67,1113.5,other defence
+a,3,singles,blue,defence,1114.6,1120.5,other defence
+a,3,singles,red,defence,1121.33,1132.67,own 5-rod
+a,3,singles,red,5-rod,1132.87,1139.1,own defence
+a,3,singles,red,defence,1139.7,1153.4,own 5-rod
+a,3,singles,red,5-rod,1153.63,1159.17,own 3-rod
+a,3,singles,red,3-rod,1159.5,1173.67,other defence
+a,3,singles,blue,defence,1173.8,1183.57,own 5-rod
+a,3,singles,blue,5-rod,1183.7,1184.63,other defence
+a,3,singles,red,defence,1184.83,1185.23,other 3-rod
+a,3,singles,blue,3-rod,1185.33,1200.1,own 5-rod
+a,3,singles,blue,5-rod,1200.8,1204.73,other defence
+a,3,singles,red,defence,1206.23,1211.57,own 5-rod
+a,3,singles,red,5-rod,1211.63,1220.9,own 3-rod
+a,3,singles,red,3-rod,1221.0,1228.13,other defence
+a,3,singles,blue,defence,1228.2,1228.4,other 5-rod
+a,3,singles,red,5-rod,1228.4,1228.4,goal
+a,3,singles,blue,5-rod,1235.8,1236.77,own 3-rod
+a,3,singles,blue,3-rod,1236.9,1252.17,other defence
+a,3,singles,red,defence,1252.43,1258.9,other 3-rod
+a,3,singles,blue,3-rod,1258.97,1269.93,other defence
+a,3,singles,red,defence,1270.93,1283.83,own 5-rod
+a,3,singles,red,5-rod,1284.17,1302.2,other defence
+a,3,singles,blue,defence,1303.0,1303.5,own 3-rod
+a,3,singles,blue,3-rod,1303.9,1326.47,other defence
+a,3,singles,red,defence,1328.6,1332.07,own 3-rod
+a,3,singles,red,3-rod,1332.7,1341.13,other defence
+a,3,singles,blue,defence,1341.27,1346.87,goal
+a,3,singles,red,5-rod,1356.5,1369.3,own 3-rod
+a,3,singles,red,3-rod,1369.43,1377.27,goal
+a,3,singles,blue,5-rod,1383.63,1384.3,other 5-rod
+a,3,singles,red,5-rod,1384.97,1390.57,other 5-rod
+a,3,singles,blue,5-rod,1390.6,1391.47,other 5-rod
+a,3,singles,red,5-rod,1392.07,1398.57,own 3-rod
+a,3,singles,red,3-rod,1398.77,1405.63,own defence
+a,3,singles,red,defence,1406.27,1418.87,other 5-rod
+a,3,singles,blue,5-rod,1419.93,1419.93,goal
+a,3,singles,red,5-rod,1469.8,1475.03,own 3-rod
+a,3,singles,red,3-rod,1475.2,1493.37,other 5-rod
+a,3,singles,blue,5-rod,1494.1,1501.67,own 3-rod
+a,3,singles,blue,3-rod,1501.87,1511.8,goal
+a,3,singles,red,5-rod,1520.1,1520.5,own 3-rod
+a,3,singles,red,3-rod,1520.63,1531.63,goal
+a,3,singles,blue,5-rod,1541.17,1542.13,other 3-rod
+a,3,singles,red,3-rod,1543.07,1588.2,own 5-rod
+a,3,singles,red,5-rod,1589.13,1595.67,other defence
+a,3,singles,blue,defence,1598.1,1598.1,goal
+a,3,singles,red,5-rod,1607.8,1607.9,other 5-rod
+a,3,singles,blue,5-rod,1609.77,1610.37,other 3-rod
+a,3,singles,red,3-rod,1611.47,1612.23,other defence
+a,3,singles,blue,defence,1612.8,1619.4,own 5-rod
+a,3,singles,blue,5-rod,1620.4,1624.17,other defence
+a,3,singles,red,defence,1624.33,1624.47,own 5-rod
+a,3,singles,red,5-rod,1625.2,1632.2,other 5-rod
+a,3,singles,blue,5-rod,1633.0,1663.4,other defence
+a,3,singles,red,defence,1663.83,1670.4,other 3-rod
+a,3,singles,blue,3-rod,1670.47,1678.57,other defence
+a,3,singles,red,defence,1678.6,1687.57,other defence
+a,3,singles,blue,defence,1688.27,1688.27,goal
+a,4,singles,red,5-rod,1721.67,1727.3,own 3-rod
+a,4,singles,red,3-rod,1727.4,1740.6,goal
+a,4,singles,blue,5-rod,1747.4,1748.3,own 3-rod
+a,4,singles,blue,3-rod,1748.83,1755.5,goal
+a,4,singles,red,5-rod,1763.4,1764.47,other 5-rod
+a,4,singles,blue,5-rod,1765.4,1766.23,other 3-rod
+a,4,singles,red,3-rod,1766.97,1767.4,other defence
+a,4,singles,blue,defence,1768.57,1776.7,other defence
+a,4,singles,red,defence,1777.23,1786.03,own 5-rod
+a,4,singles,red,5-rod,1786.2,1791.33,other defence
+a,4,singles,blue,defence,1792.0,1798.4,other 3-rod
+a,4,singles,red,3-rod,1799.3,1807.47,goal
+a,4,singles,blue,5-rod,1814.7,1815.77,own 3-rod
+a,4,singles,blue,3-rod,1816.97,1825.47,other defence
+a,4,singles,red,defence,1825.73,1831.4,other 5-rod
+a,4,singles,blue,5-rod,1832.1,1832.1,goal
+a,4,singles,red,5-rod,1855.73,1858.8,other 5-rod
+a,4,singles,blue,5-rod,1858.97,1859.67,other 3-rod
+a,4,singles,red,3-rod,1860.0,1861.03,other 5-rod
+a,4,singles,blue,5-rod,1861.47,1867.07,other 5-rod
+a,4,singles,red,5-rod,1867.97,1872.53,own 3-rod
+a,4,singles,red,3-rod,1872.63,1881.1,other defence
+a,4,singles,blue,defence,1881.7,1882.57,own 5-rod
+a,4,singles,blue,5-rod,1884.63,1885.4,other 5-rod
+a,4,singles,red,5-rod,1886.67,1887.27,other 5-rod
+a,4,singles,blue,5-rod,1887.43,1887.83,stopped
+a,4,singles,red,5-rod,1893.67,1946.47,own 3-rod
+a,4,singles,red,3-rod,1946.63,1963.73,other 5-rod
+a,4,singles,blue,5-rod,1964.4,1970.43,other 5-rod
+a,4,singles,red,5-rod,1970.47,1970.8,other 5-rod
+a,4,singles,blue,5-rod,1970.87,1974.1,other 3-rod
+a,4,singles,red,3-rod,1974.27,1985.1,goal
+a,4,singles,blue,5-rod,1994.07,1997.83,other 5-rod
+a,4,singles,red,5-rod,1997.97,2002.37,other defence
+a,4,singles,blue,defence,2004.1,2007.3,other 3-rod
+a,4,singles,red,3-rod,2007.37,2017.27,goal
+a,4,singles,blue,5-rod,2025.53,2025.77,other defence
+a,4,singles,red,defence,2026.37,2033.07,other 5-rod
+a,4,singles,blue,5-rod,2035.0,2039.77,other defence
+a,4,singles,red,defence,2040.47,2048.03,own 5-rod
+a,4,singles,red,5-rod,2048.17,2061.03,own 3-rod
+a,4,singles,red,3-rod,2061.2,2070.97,goal
+a,5,singles,blue,3-rod,2132.5,2147.07,other defence
+a,5,singles,red,defence,2147.53,2147.53,goal
+a,5,singles,blue,5-rod,2152.9,2153.7,goal
+a,5,singles,red,5-rod,2163.43,2164.9,other defence
+a,5,singles,blue,defence,2165.17,2166.9,own 3-rod
+a,5,singles,blue,3-rod,2167.47,2177.77,other defence
+a,5,singles,red,defence,2179.5,2185.83,own 5-rod
+a,5,singles,red,5-rod,2186.53,2191.97,own defence
+a,5,singles,red,defence,2192.43,2193.6,own 3-rod
+a,5,singles,red,3-rod,2193.93,2212.73,goal
+a,5,singles,blue,5-rod,2218.43,2220.57,other defence
+a,5,singles,red,defence,2221.07,2226.2,other defence
+a,5,singles,blue,defence,2227.0,2237.63,other 3-rod
+a,5,singles,red,3-rod,2237.77,2259.2,other defence
+a,5,singles,blue,defence,2259.57,2268.37,goal against
+a,5,singles,blue,5-rod,2273.2,2276.97,own 3-rod
+a,5,singles,blue,3-rod,2277.2,2289.5,own defence
+a,5,singles,blue,defence,2290.03,2290.2,other 3-rod
+a,5,singles,red,3-rod,2290.43,2290.77,other 5-rod
+a,5,singles,blue,5-rod,2290.93,2298.27,own 3-rod
+a,5,singles,blue,3-rod,2298.37,2313.6,other defence
+a,5,singles,red,defence,2315.17,2320.23,own 5-rod
+a,5,singles,red,5-rod,2321.13,2329.57,own 3-rod
+a,5,singles,red,3-rod,2329.7,2339.03,other defence
+a,5,singles,blue,defence,2339.2,2348.73,own 5-rod
+a,5,singles,blue,5-rod,2348.87,2353.3,own 3-rod
+a,5,singles,blue,3-rod,2353.5,2398.33,goal
+a,5,singles,red,5-rod,2405.07,2423.53,other 5-rod
+a,5,singles,blue,5-rod,2423.6,2424.23,own 3-rod
+a,5,singles,blue,3-rod,2425.07,2447.97,goal
+a,5,singles,red,5-rod,2455.1,2457.57,other 5-rod
+a,5,singles,blue,5-rod,2457.63,2457.93,other defence
+a,5,singles,red,defence,2459.07,2469.93,own 5-rod
+a,5,singles,red,5-rod,2470.07,2475.23,other defence
+a,5,singles,blue,defence,2475.5,2481.5,other 5-rod
+a,5,singles,red,5-rod,2481.67,2482.07,other defence
+a,5,singles,blue,defence,2482.47,2483.13,other 3-rod
+a,5,singles,red,3-rod,2483.2,2483.87,other defence
+a,5,singles,blue,defence,2484.57,2489.13,other 3-rod
+a,5,singles,red,3-rod,2489.3,2504.57,goal
+a,5,singles,red,5-rod,2510.33,2510.33,stopped
+a,5,singles,blue,5-rod,2515.73,2522.93,stopped
+a,5,singles,red,5-rod,2563.9,2567.9,other 5-rod
+a,5,singles,blue,5-rod,2567.93,2573.6,other defence
+a,5,singles,red,defence,2574.17,2584.93,other defence
+a,5,singles,blue,defence,2586.23,2586.8,other defence
+a,5,singles,red,defence,2587.27,2587.43,other 3-rod
+a,5,singles,blue,3-rod,2588.13,2596.7,goal
+a,5,singles,red,5-rod,2605.0,2608.03,own 3-rod
+a,5,singles,red,3-rod,2608.17,2615.47,goal
+a,5,singles,blue,5-rod,2624.7,2628.13,other defence
+a,5,singles,red,defence,2628.83,2636.7,other 3-rod
+a,5,singles,blue,3-rod,2636.73,2644.83,goal
+a,5,singles,red,5-rod,2675.63,2681.33,own 3-rod
+a,5,singles,red,3-rod,2681.43,2691.83,goal
+a,5,singles,blue,5-rod,2699.43,2700.33,own 3-rod
+a,5,singles,blue,3-rod,2700.47,2713.3,other 5-rod
+a,5,singles,red,5-rod,2713.4,2715.47,other 3-rod
+a,5,singles,blue,3-rod,2715.57,2731.27,goal
+a,5,singles,red,5-rod,2740.17,2751.07,other 5-rod
+a,5,singles,blue,5-rod,2751.13,2757.2,own 3-rod
+a,5,singles,blue,3-rod,2757.33,2769.33,goal
+b,6,doubles,blue,5-rod,32.67,37.9,own 3-rod
+b,6,doubles,blue,3-rod,38.0,55.47,goal
+b,6,doubles,red,5-rod,62.27,73.2,other 5-rod
+b,6,doubles,blue,5-rod,73.23,74.0,other 3-rod
+b,6,doubles,red,3-rod,74.23,84.67,other defence
+b,6,doubles,blue,defence,84.8,84.97,other 3-rod
+b,6,doubles,red,3-rod,85.0,85.0,goal
+b,6,doubles,blue,5-rod,91.53,97.13,other 5-rod
+b,6,doubles,red,5-rod,97.4,101.53,other defence
+b,6,doubles,blue,defence,101.9,111.53,other 5-rod
+b,6,doubles,red,5-rod,112.2,116.4,own 3-rod
+b,6,doubles,red,3-rod,116.57,122.43,goal
+b,6,doubles,blue,5-rod,129.83,133.47,other defence
+b,6,doubles,red,defence,134.37,145.43,other 5-rod
+b,6,doubles,blue,5-rod,145.6,146.33,other 5-rod
+b,6,doubles,red,5-rod,146.43,149.97,other defence
+b,6,doubles,blue,defence,150.37,164.17,other 3-rod
+b,6,doubles,red,3-rod,164.4,174.67,goal
+b,6,doubles,blue,5-rod,183.13,184.9,other defence
+b,6,doubles,red,defence,185.6,186.0,own 5-rod
+b,6,doubles,red,5-rod,186.5,187.2,own defence
+b,6,doubles,red,defence,187.63,187.9,other 3-rod
+b,6,doubles,blue,3-rod,188.43,194.87,other defence
+b,6,doubles,red,defence,194.93,198.5,other 5-rod
+b,6,doubles,blue,5-rod,199.3,199.6,other 5-rod
+b,6,doubles,red,5-rod,199.67,200.17,other 3-rod
+b,6,doubles,blue,3-rod,200.33,208.77,other defence
+b,6,doubles,red,defence,208.8,212.37,goal
+b,6,doubles,blue,5-rod,223.83,225.27,own 3-rod
+b,6,doubles,blue,3-rod,225.4,230.3,other defence
+b,6,doubles,red,defence,230.5,237.9,goal
+b,7,doubles,red,5-rod,390.77,394.67,own 3-rod
+b,7,doubles,red,3-rod,394.83,400.83,other defence
+b,7,doubles,blue,defence,401.13,412.73,own 3-rod
+b,7,doubles,blue,3-rod,413.83,421.87,goal
+b,7,doubles,red,5-rod,449.93,452.7,own 3-rod
+b,7,doubles,red,3-rod,452.93,458.47,own defence
+b,7,doubles,red,defence,458.87,469.43,other defence
+b,7,doubles,blue,defence,469.73,470.33,other defence
+b,7,doubles,red,defence,470.33,470.33,goal
+b,7,doubles,blue,5-rod,476.67,479.77,other defence
+b,7,doubles,red,defence,480.13,480.53,own 3-rod
+b,7,doubles,red,3-rod,480.7,481.37,other 5-rod
+b,7,doubles,blue,5-rod,481.53,482.2,other 3-rod
+b,7,doubles,red,3-rod,482.6,482.6,goal
+b,7,doubles,blue,5-rod,492.87,496.8,own 3-rod
+b,7,doubles,blue,3-rod,497.1,507.07,goal
+b,7,doubles,red,5-rod,516.83,517.13,own 3-rod
+b,7,doubles,red,3-rod,517.23,522.9,other 5-rod
+b,7,doubles,blue,5-rod,523.4,523.7,other 5-rod
+b,7,doubles,red,5-rod,524.4,524.6,other 5-rod
+b,7,doubles,blue,5-rod,524.67,533.23,own defence
+b,7,doubles,blue,defence,533.73,538.83,other 3-rod
+b,7,doubles,red,3-rod,539.47,544.23,other defence
+b,7,doubles,blue,defence,549.93,564.07,other 5-rod
+b,7,doubles,red,5-rod,564.93,568.07,other 3-rod
+b,7,doubles,blue,3-rod,569.8,577.77,other 5-rod
+b,7,doubles,red,5-rod,578.7,585.97,other 5-rod
+b,7,doubles,blue,5-rod,586.07,587.53,other defence
+b,7,doubles,red,defence,587.63,588.17,other 3-rod
+b,7,doubles,blue,3-rod,588.23,634.83,other defence
+b,7,doubles,red,defence,634.87,648.43,other 5-rod
+b,7,doubles,blue,5-rod,648.63,652.03,other defence
+b,7,doubles,red,defence,652.2,652.53,own 5-rod
+b,7,doubles,red,5-rod,652.93,656.1,other 5-rod
+b,7,doubles,blue,5-rod,656.13,656.83,other 3-rod
+b,7,doubles,red,3-rod,656.93,662.57,other defence
+b,7,doubles,blue,defence,662.63,662.77,other 3-rod
+b,7,doubles,red,3-rod,662.87,674.1,own 5-rod
+b,7,doubles,red,5-rod,674.33,677.93,own 3-rod
+b,7,doubles,red,3-rod,678.9,689.9,goal
+b,7,doubles,blue,5-rod,700.13,703.5,goal
+b,8,doubles,red,5-rod,737.9,740.2,other 5-rod
+b,8,doubles,blue,5-rod,740.27,744.27,other 5-rod
+b,8,doubles,red,5-rod,745.0,745.0,goal
+b,8,doubles,blue,5-rod,750.57,753.17,other 5-rod
+b,8,doubles,red,5-rod,753.2,760.2,own 3-rod
+b,8,doubles,red,3-rod,760.37,769.97,other defence
+b,8,doubles,blue,defence,770.93,778.87,own 3-rod
+b,8,doubles,blue,3-rod,779.43,784.4,other 3-rod
+b,8,doubles,red,3-rod,785.2,785.53,other defence
+b,8,doubles,blue,defence,785.63,786.17,other 5-rod
+b,8,doubles,red,5-rod,791.2,797.77,other 5-rod
+b,8,doubles,blue,5-rod,798.37,798.6,other 5-rod
+b,8,doubles,red,5-rod,799.03,802.93,own 3-rod
+b,8,doubles,red,3-rod,803.9,814.23,other defence
+b,8,doubles,blue,defence,814.73,823.4,other 3-rod
+b,8,doubles,red,3-rod,824.07,873.63,own 5-rod
+b,8,doubles,red,5-rod,873.9,876.3,own 3-rod
+b,8,doubles,red,3-rod,876.37,883.17,other defence
+b,8,doubles,blue,defence,883.23,883.57,own 3-rod
+b,8,doubles,blue,3-rod,883.87,894.77,goal
+b,8,doubles,red,5-rod,900.27,903.73,other 5-rod
+b,8,doubles,blue,5-rod,907.37,907.6,other 5-rod
+b,8,doubles,red,5-rod,910.0,912.7,other 5-rod
+b,8,doubles,blue,5-rod,913.27,918.53,own 3-rod
+b,8,doubles,blue,3-rod,918.67,924.87,other defence
+b,8,doubles,red,defence,924.9,925.13,own 3-rod
+b,8,doubles,red,3-rod,925.63,926.43,other defence
+b,8,doubles,blue,defence,926.53,934.27,other 3-rod
+b,8,doubles,red,3-rod,935.67,945.97,own defence
+b,8,doubles,red,defence,946.97,961.0,own 5-rod
+b,8,doubles,red,5-rod,961.47,966.3,own 3-rod
+b,8,doubles,red,3-rod,966.4,976.77,own defence
+b,8,doubles,red,defence,979.4,988.9,own 5-rod
+b,8,doubles,red,5-rod,989.2,991.43,other 5-rod
+b,8,doubles,blue,5-rod,1001.27,1001.43,other 3-rod
+b,8,doubles,red,3-rod,1001.53,1002.03,other defence
+b,8,doubles,blue,defence,1002.1,1013.27,own 3-rod
+b,8,doubles,blue,3-rod,1013.57,1023.47,goal
+b,8,doubles,red,5-rod,1030.33,1034.43,own 3-rod
+b,8,doubles,red,3-rod,1034.57,1039.93,goal
+b,8,doubles,blue,5-rod,1047.9,1049.8,other 5-rod
+b,8,doubles,red,5-rod,1049.83,1052.0,other defence
+b,8,doubles,blue,defence,1052.47,1052.9,other 3-rod
+b,8,doubles,red,3-rod,1052.97,1065.83,goal
+b,8,doubles,blue,5-rod,1073.53,1076.9,other defence
+b,8,doubles,red,defence,1081.2,1097.5,other defence
+b,8,doubles,blue,defence,1097.77,1099.5,own 5-rod
+b,8,doubles,blue,5-rod,1099.97,1103.43,other defence
+b,8,doubles,red,defence,1103.77,1106.73,other defence
+b,8,doubles,blue,defence,1106.93,1140.1,own 3-rod
+b,8,doubles,blue,3-rod,1141.17,1142.77,other defence
+b,8,doubles,red,defence,1142.9,1152.1,own 5-rod
+b,8,doubles,red,5-rod,1152.47,1153.17,other 3-rod
+b,8,doubles,blue,3-rod,1153.23,1153.6,other 5-rod
+b,8,doubles,red,5-rod,1154.0,1156.33,own 3-rod
+b,8,doubles,red,3-rod,1156.47,1164.77,goal
+b,8,doubles,blue,5-rod,1172.9,1177.0,own 3-rod
+b,8,doubles,blue,3-rod,1177.13,1184.87,own defence
+b,8,doubles,blue,defence,1187.27,1196.93,other 3-rod
+b,8,doubles,red,3-rod,1197.23,1207.43,goal
+b,9,doubles,blue,3-rod,1252.03,1257.87,other 3-rod
+b,9,doubles,red,3-rod,1264.03,1289.03,own 5-rod
+b,9,doubles,red,5-rod,1289.5,1289.77,other 5-rod
+b,9,doubles,blue,5-rod,1289.8,1290.63,other 3-rod
+b,9,doubles,red,3-rod,1291.43,1293.97,other defence
+b,9,doubles,blue,defence,1294.4,1294.87,other 3-rod
+b,9,doubles,red,3-rod,1295.63,1298.8,other defence
+b,9,doubles,blue,defence,1299.5,1301.67,other 3-rod
+b,9,doubles,red,3-rod,1301.8,1304.1,goal
+b,9,doubles,blue,5-rod,1312.07,1312.07,other 5-rod
+b,9,doubles,red,5-rod,1312.23,1312.87,other 5-rod
+b,9,doubles,blue,5-rod,1319.4,1321.83,other 5-rod
+b,9,doubles,red,5-rod,1321.87,1326.03,own 3-rod
+b,9,doubles,red,3-rod,1326.2,1331.63,goal
+b,9,doubles,blue,5-rod,1338.83,1341.23,own 3-rod
+b,9,doubles,blue,3-rod,1341.4,1347.97,other defence
+b,9,doubles,red,defence,1348.0,1356.93,own 3-rod
+b,9,doubles,red,3-rod,1357.23,1367.07,other defence
+b,9,doubles,blue,defence,1367.13,1376.43,own 5-rod
+b,9,doubles,blue,5-rod,1376.57,1377.2,other 3-rod
+b,9,doubles,red,3-rod,1377.27,1388.5,goal
+b,9,doubles,blue,5-rod,1396.2,1399.87,other defence
+b,9,doubles,red,defence,1400.27,1411.5,other 3-rod
+b,9,doubles,blue,3-rod,1412.3,1413.37,other 5-rod
+b,9,doubles,red,5-rod,1413.47,1414.73,other defence
+b,9,doubles,blue,defence,1415.67,1416.77,other defence
+b,9,doubles,red,defence,1417.1,1430.83,stopped
+b,9,doubles,red,defence,1459.1,1461.17,other 3-rod
+b,9,doubles,blue,3-rod,1461.3,1470.27,other defence
+b,9,doubles,red,defence,1477.47,1494.37,own 5-rod
+b,9,doubles,red,5-rod,1494.77,1498.7,own 3-rod
+b,9,doubles,red,3-rod,1498.93,1505.83,goal
+b,9,doubles,blue,5-rod,1514.8,1517.97,own 3-rod
+b,9,doubles,blue,3-rod,1518.27,1523.73,other defence
+b,9,doubles,red,defence,1523.77,1526.57,own 5-rod
+b,9,doubles,red,5-rod,1526.93,1527.4,other 5-rod
+b,9,doubles,blue,5-rod,1527.43,1527.83,other 5-rod
+b,9,doubles,red,5-rod,1528.43,1531.23,other defence
+b,9,doubles,blue,defence,1531.77,1532.57,other defence
+b,9,doubles,red,defence,1533.4,1543.27,other 5-rod
+b,9,doubles,blue,5-rod,1543.5,1543.9,other defence
+b,9,doubles,red,defence,1544.3,1548.53,goal
+b,9,doubles,blue,5-rod,1556.13,1560.13,other defence
+b,9,doubles,red,defence,1560.3,1567.73,own 3-rod
+b,9,doubles,red,3-rod,1568.23,1568.67,other 5-rod
+b,9,doubles,blue,5-rod,1568.7,1573.87,own 3-rod
+b,9,doubles,blue,3-rod,1574.07,1577.87,goal
+b,9,doubles,red,5-rod,1584.23,1587.77,own 3-rod
+b,9,doubles,red,3-rod,1587.93,1588.1,other defence
+b,9,doubles,blue,defence,1588.6,1589.8,own 3-rod
+b,9,doubles,blue,3-rod,1590.2,1595.8,goal
+b,9,doubles,red,5-rod,1597.37,1630.47,own 3-rod
+b,9,doubles,red,3-rod,1630.57,1636.27,other defence
+b,9,doubles,blue,defence,1646.33,1646.67,other 3-rod
+b,9,doubles,red,3-rod,1646.83,1647.83,other defence
+b,9,doubles,blue,defence,1648.13,1649.6,stopped
+c,10,doubles,red,5-rod,8.7,13.97,other defence
+c,10,doubles,blue,defence,15.07,37.23,own 5-rod
+c,10,doubles,blue,5-rod,38.2,44.87,own 3-rod
+c,10,doubles,blue,3-rod,45.07,48.63,other defence
+c,10,doubles,red,defence,51.57,68.23,own 3-rod
+c,10,doubles,red,3-rod,68.93,69.33,other 5-rod
+c,10,doubles,blue,5-rod,69.4,71.67,own 3-rod
+c,10,doubles,blue,3-rod,71.8,73.4,goal
+c,11,doubles,red,5-rod,92.97,94.2,own 3-rod
+c,11,doubles,red,3-rod,94.43,95.33,own 5-rod
+c,11,doubles,red,5-rod,95.6,97.23,other defence
+c,11,doubles,blue,defence,98.07,109.5,other 3-rod
+c,11,doubles,red,3-rod,111.6,112.33,own 5-rod
+c,11,doubles,red,5-rod,112.57,139.13,own 3-rod
+c,11,doubles,red,3-rod,139.27,141.6,other defence
+c,11,doubles,blue,defence,145.97,151.93,other defence
+c,11,doubles,red,defence,152.67,158.43,own 5-rod
+c,11,doubles,red,5-rod,160.77,161.17,other 3-rod
+c,11,doubles,blue,3-rod,161.53,166.5,other defence
+c,11,doubles,red,defence,167.73,179.87,other defence
+c,11,doubles,blue,defence,180.77,186.4,other defence
+c,11,doubles,red,defence,187.3,188.6,own 5-rod
+c,11,doubles,red,5-rod,191.4,192.0,stopped
+c,11,doubles,blue,5-rod,196.63,200.27,other defence
+c,11,doubles,red,defence,201.1,214.3,own 5-rod
+c,11,doubles,red,5-rod,214.47,217.93,own defence
+c,11,doubles,red,defence,218.97,230.63,other defence
+c,11,doubles,blue,defence,231.53,238.47,own 3-rod
+c,11,doubles,blue,3-rod,240.4,245.57,goal
+c,11,doubles,red,5-rod,258.03,269.87,other 5-rod
+c,11,doubles,blue,5-rod,270.03,275.5,own 3-rod
+c,11,doubles,blue,3-rod,275.7,279.13,own 5-rod
+c,11,doubles,blue,5-rod,282.57,286.43,other 5-rod
+c,11,doubles,red,5-rod,286.53,287.23,own 3-rod
+c,11,doubles,red,3-rod,287.57,291.2,goal
+c,11,doubles,blue,5-rod,305.6,307.23,own 3-rod
+c,11,doubles,blue,3-rod,307.43,311.57,other 3-rod
+c,11,doubles,red,3-rod,312.33,314.13,goal
+c,11,doubles,blue,5-rod,328.47,330.33,own defence
+c,11,doubles,blue,defence,330.87,342.13,other 3-rod
+c,11,doubles,red,3-rod,342.6,349.77,goal
+c,11,doubles,blue,5-rod,390.33,400.43,own 3-rod
+c,11,doubles,blue,3-rod,400.63,403.53,other defence
+c,11,doubles,red,defence,404.8,405.1,other 3-rod
+c,11,doubles,blue,3-rod,405.5,409.97,other defence
+c,11,doubles,red,defence,410.1,417.47,other 5-rod
+c,11,doubles,blue,5-rod,418.83,418.83,other 3-rod
+c,11,doubles,red,3-rod,420.2,422.47,goal
+c,12,doubles,blue,5-rod,473.27,475.73,other defence
+c,12,doubles,red,defence,476.57,483.27,other 5-rod
+c,12,doubles,blue,5-rod,483.63,488.53,other 3-rod
+c,12,doubles,red,3-rod,489.13,490.13,other defence
+c,12,doubles,blue,defence,494.4,494.7,other 3-rod
+c,12,doubles,red,3-rod,494.73,496.27,goal
+c,12,doubles,red,5-rod,499.4,499.6,stopped
+c,12,doubles,blue,5-rod,504.2,505.6,own 3-rod
+c,12,doubles,blue,3-rod,505.97,512.93,own 5-rod
+c,12,doubles,blue,5-rod,513.6,515.67,own 3-rod
+c,12,doubles,blue,3-rod,515.83,522.6,other defence
+c,12,doubles,red,defence,522.97,523.87,stopped
+c,12,doubles,red,5-rod,534.43,538.13,own 3-rod
+c,12,doubles,red,3-rod,538.93,541.43,goal
+c,12,doubles,red,5-rod,548.57,548.73,stopped
+c,12,doubles,blue,5-rod,553.53,556.37,own 3-rod
+c,12,doubles,blue,3-rod,556.5,566.13,other defence
+c,12,doubles,red,defence,566.4,580.73,own 3-rod
+c,12,doubles,red,3-rod,581.07,581.9,other defence
+c,12,doubles,blue,defence,582.1,593.27,other 3-rod
+c,12,doubles,red,3-rod,594.2,598.57,goal
+c,12,doubles,blue,5-rod,615.47,619.87,other 3-rod
+c,12,doubles,red,3-rod,620.7,623.47,other defence
+c,12,doubles,blue,defence,626.53,634.97,goal
+c,13,doubles,blue,3-rod,840.3,845.23,goal
+c,13,doubles,red,5-rod,855.0,859.57,own defence
+c,13,doubles,red,defence,860.57,871.9,other defence
+c,13,doubles,blue,defence,872.07,884.83,other defence
+c,13,doubles,red,defence,886.5,892.33,other 3-rod
+c,13,doubles,blue,3-rod,892.57,897.03,goal
+c,13,doubles,red,5-rod,916.17,919.47,other defence
+c,13,doubles,blue,defence,920.43,926.9,goal
+c,13,doubles,red,5-rod,935.67,938.2,own 3-rod
+c,13,doubles,red,3-rod,938.33,944.53,goal
+c,13,doubles,blue,5-rod,956.17,958.23,own 3-rod
+c,13,doubles,blue,3-rod,958.47,959.6,goal
+c,13,doubles,red,5-rod,968.5,973.5,own 3-rod
+c,13,doubles,red,3-rod,973.8,976.8,goal
+c,13,doubles,blue,5-rod,989.53,991.13,own 3-rod
+c,13,doubles,blue,3-rod,991.33,999.63,other defence
+c,13,doubles,red,defence,1001.4,1011.8,other 5-rod
+c,13,doubles,blue,5-rod,1012.43,1012.43,goal
+c,14,doubles,blue,5-rod,1328.83,1331.4,other defence
+c,14,doubles,red,defence,1332.03,1339.7,other defence
+c,14,doubles,blue,defence,1340.3,1358.83,other 3-rod
+c,14,doubles,red,3-rod,1358.97,1363.3,own defence
+c,14,doubles,red,defence,1364.13,1373.13,own 3-rod
+c,14,doubles,red,3-rod,1373.73,1382.27,goal
+c,14,doubles,blue,5-rod,1392.43,1395.17,own 3-rod
+c,14,doubles,blue,3-rod,1395.33,1405.2,other defence
+c,14,doubles,red,defence,1405.4,1416.27,other defence
+c,14,doubles,blue,defence,1416.43,1416.57,other 3-rod
+c,14,doubles,red,3-rod,1416.67,1422.87,own 5-rod
+c,14,doubles,red,5-rod,1423.17,1423.63,other 5-rod
+c,14,doubles,blue,5-rod,1423.77,1428.07,own 3-rod
+c,14,doubles,blue,3-rod,1428.27,1436.03,goal
+c,14,doubles,red,5-rod,1444.03,1445.23,other defence
+c,14,doubles,blue,defence,1445.8,1451.87,other 5-rod
+c,14,doubles,red,5-rod,1452.8,1457.4,other defence
+c,14,doubles,blue,defence,1458.07,1472.47,own 5-rod
+c,14,doubles,blue,5-rod,1472.83,1475.43,own 3-rod
+c,14,doubles,blue,3-rod,1476.3,1481.23,other defence
+c,14,doubles,red,defence,1481.5,1491.03,other defence
+c,14,doubles,blue,defence,1492.17,1499.83,other 5-rod
+c,14,doubles,red,5-rod,1500.47,1500.7,other 5-rod
+c,14,doubles,blue,5-rod,1500.83,1505.27,own 3-rod
+c,14,doubles,blue,3-rod,1505.43,1510.47,goal
+c,14,doubles,red,5-rod,1516.97,1535.63,own 3-rod
+c,14,doubles,red,3-rod,1535.83,1538.8,other defence
+c,14,doubles,blue,defence,1539.37,1545.17,own 5-rod
+c,14,doubles,blue,5-rod,1545.5,1546.07,other defence
+c,14,doubles,red,defence,1546.53,1560.8,other defence
+c,14,doubles,blue,defence,1561.43,1613.13,other defence
+c,14,doubles,red,defence,1614.5,1624.83,own 3-rod
+c,14,doubles,red,3-rod,1625.17,1631.7,other defence
+c,14,doubles,blue,defence,1632.3,1645.77,goal
+c,14,doubles,red,5-rod,1655.2,1663.83,own 3-rod
+c,14,doubles,red,3-rod,1664.03,1669.27,own 5-rod
+c,14,doubles,red,5-rod,1670.07,1672.37,own 3-rod
+c,14,doubles,red,3-rod,1672.53,1674.87,goal
+c,14,doubles,blue,5-rod,1683.03,1688.47,own 3-rod
+c,14,doubles,blue,3-rod,1688.7,1695.17,other defence
+c,14,doubles,red,defence,1695.6,1697.73,other defence
+c,14,doubles,blue,defence,1698.67,1712.43,own 3-rod
+c,14,doubles,blue,3-rod,1713.27,1718.67,goal
+c,14,doubles,red,5-rod,1727.6,1734.37,other defence
+c,14,doubles,blue,defence,1734.8,1752.63,other 3-rod
+c,14,doubles,red,3-rod,1752.8,1753.6,other defence
+c,14,doubles,blue,defence,1753.67,1780.03,other 5-rod
+c,14,doubles,red,5-rod,1780.17,1784.23,other defence
+c,14,doubles,blue,defence,1784.77,1793.3,own 5-rod
+c,14,doubles,blue,5-rod,1793.83,1798.5,own 3-rod
+c,14,doubles,blue,3-rod,1798.77,1800.5,goal
+c,14,doubles,red,5-rod,1810.07,1814.5,other 3-rod
+c,14,doubles,blue,3-rod,1814.57,1815.27,other 5-rod
+c,14,doubles,red,5-rod,1815.83,1819.1,own defence
+c,14,doubles,red,defence,1820.4,1820.83,other defence
+c,14,doubles,blue,defence,1822.2,1822.43,other defence
+c,14,doubles,red,defence,1824.07,1825.67,own 5-rod
+c,14,doubles,red,5-rod,1827.13,1827.53,other 3-rod
+c,14,doubles,blue,3-rod,1827.7,1828.57,stopped
+c,14,doubles,blue,3-rod,1873.67,1878.9,goal
+c,15,doubles,red,5-rod,1983.43,1986.93,other defence
+c,15,doubles,blue,defence,1987.4,1987.57,other 3-rod
+c,15,doubles,red,3-rod,1987.67,1998.27,other defence
+c,15,doubles,blue,defence,1998.33,2007.67,other 5-rod
+c,15,doubles,red,5-rod,2007.8,2010.07,other defence
+c,15,doubles,blue,defence,2010.83,2020.97,other defence
+c,15,doubles,red,defence,2021.33,2025.77,own 3-rod
+c,15,doubles,red,3-rod,2026.4,2027.5,own 5-rod
+c,15,doubles,red,5-rod,2029.6,2032.4,other defence
+c,15,doubles,blue,defence,2033.07,2042.03,own 3-rod
+c,15,doubles,blue,3-rod,2042.53,2047.9,goal
+c,15,doubles,red,5-rod,2052.5,2052.5,other 3-rod
+c,15,doubles,blue,3-rod,2052.6,2053.17,other 5-rod
+c,15,doubles,red,5-rod,2056.47,2065.87,other 5-rod
+c,15,doubles,blue,5-rod,2065.9,2071.33,own 3-rod
+c,15,doubles,blue,3-rod,2071.5,2076.37,goal
+c,15,doubles,red,5-rod,2083.83,2084.9,other 3-rod
+c,15,doubles,blue,3-rod,2085.73,2089.33,other defence
+c,15,doubles,red,defence,2090.17,2096.33,other defence
+c,15,doubles,blue,defence,2097.0,2100.07,other defence
+c,15,doubles,red,defence,2101.3,2106.6,other 5-rod
+c,15,doubles,blue,5-rod,2107.93,2109.63,other 5-rod
+c,15,doubles,red,5-rod,2110.23,2114.4,other defence
+c,15,doubles,blue,defence,2115.2,2129.83,other defence
+c,15,doubles,red,defence,2133.2,2134.27,other 3-rod
+c,15,doubles,blue,3-rod,2134.37,2139.87,other defence
+c,15,doubles,red,defence,2140.57,2157.73,other defence
+c,15,doubles,blue,defence,2158.4,2167.03,other 5-rod
+c,15,doubles,red,5-rod,2168.47,2169.9,other 3-rod
+c,15,doubles,blue,3-rod,2170.0,2177.0,goal
+c,15,doubles,red,5-rod,2187.8,2193.2,other defence
+c,15,doubles,blue,defence,2193.53,2199.5,other 3-rod
+c,15,doubles,red,3-rod,2199.63,2215.4,stopped
+c,15,doubles,red,3-rod,2234.23,2237.67,other defence
+c,15,doubles,blue,defence,2238.3,2244.73,other defence
+c,15,doubles,red,defence,2245.3,2251.57,own 3-rod
+c,15,doubles,red,3-rod,2251.87,2252.5,other defence
+c,15,doubles,blue,defence,2252.83,2266.63,other defence
+c,15,doubles,red,defence,2267.53,2281.8,other defence
+c,15,doubles,blue,defence,2282.5,2291.2,other 3-rod
+c,15,doubles,red,3-rod,2292.3,2297.97,goal
+c,15,doubles,blue,5-rod,2305.27,2307.03,own 3-rod
+c,15,doubles,blue,3-rod,2307.4,2310.9,goal
+c,15,doubles,red,5-rod,2317.27,2320.87,own 3-rod
+c,15,doubles,red,3-rod,2321.07,2332.2,other defence
+c,15,doubles,blue,defence,2332.5,2337.27,other 5-rod
+c,15,doubles,red,5-rod,2338.17,2338.5,other 5-rod
+c,15,doubles,blue,5-rod,2338.83,2339.23,own 3-rod
+c,15,doubles,blue,3-rod,2339.6,2349.87,goal
+c,16,doubles,red,defence,2425.67,2425.97,own 5-rod
+c,16,doubles,red,5-rod,2426.0,2434.1,own 3-rod
+c,16,doubles,red,3-rod,2434.4,2436.53,other defence
+c,16,doubles,blue,defence,2440.3,2463.9,other 5-rod
+c,16,doubles,red,5-rod,2465.3,2466.07,own 3-rod
+c,16,doubles,red,3-rod,2466.2,2466.97,own 5-rod
+c,16,doubles,red,5-rod,2468.07,2522.8,own 3-rod
+c,16,doubles,red,3-rod,2523.07,2525.77,own 5-rod
+c,16,doubles,red,5-rod,2526.47,2531.83,own 3-rod
+c,16,doubles,red,3-rod,2532.17,2538.67,other defence
+c,16,doubles,blue,defence,2538.8,2548.7,own 5-rod
+c,16,doubles,blue,5-rod,2551.23,2553.97,other defence
+c,16,doubles,red,defence,2554.5,2562.2,own 5-rod
+c,16,doubles,red,5-rod,2562.9,2563.07,own 3-rod
+c,16,doubles,red,3-rod,2563.23,2569.4,other defence
+c,16,doubles,blue,defence,2569.57,2577.57,other 3-rod
+c,16,doubles,red,3-rod,2577.7,2584.17,other defence
+c,16,doubles,blue,defence,2584.97,2596.93,other defence
+c,16,doubles,red,defence,2598.63,2604.1,own 5-rod
+c,16,doubles,red,5-rod,2604.67,2605.0,other defence
+c,16,doubles,blue,defence,2605.63,2633.57,other 5-rod
+c,16,doubles,red,5-rod,2634.53,2638.5,other 5-rod
+c,16,doubles,blue,5-rod,2638.67,2643.57,own 3-rod
+c,16,doubles,blue,3-rod,2643.83,2647.73,own 5-rod
+c,16,doubles,blue,5-rod,2648.63,2650.5,own 3-rod
+c,16,doubles,blue,3-rod,2651.57,2657.57,goal
+c,16,doubles,red,5-rod,2667.47,2671.07,other defence
+c,16,doubles,blue,defence,2671.57,2682.87,other defence
+c,16,doubles,red,defence,2683.33,2688.6,other defence
+c,16,doubles,blue,defence,2690.3,2696.47,own 3-rod
+c,16,doubles,blue,3-rod,2698.1,2698.6,other 5-rod
+c,16,doubles,red,5-rod,2699.43,2705.97,other 3-rod
+c,16,doubles,blue,3-rod,2706.07,2710.43,other defence
+c,16,doubles,red,defence,2713.37,2722.17,other defence
+c,16,doubles,blue,defence,2722.87,2728.23,own 3-rod
+c,16,doubles,blue,3-rod,2728.7,2732.57,goal
+c,16,doubles,red,5-rod,2739.97,2744.37,other defence
+c,16,doubles,blue,defence,2745.07,2751.57,own 3-rod
+c,16,doubles,blue,3-rod,2752.77,2756.13,other defence
+c,16,doubles,red,defence,2756.4,2762.6,other 5-rod
+c,16,doubles,blue,5-rod,2763.73,2765.03,own 3-rod
+c,16,doubles,blue,3-rod,2765.37,2771.27,own defence
+c,16,doubles,blue,defence,2772.17,2778.53,own 5-rod
+c,16,doubles,blue,5-rod,2781.93,2785.23,other 5-rod
+c,16,doubles,red,5-rod,2785.3,2790.5,own 3-rod
+c,16,doubles,red,3-rod,2790.77,2800.17,other defence
+c,16,doubles,blue,defence,2800.63,2810.13,other 5-rod
+c,16,doubles,red,5-rod,2810.3,2810.87,other 5-rod
+c,16,doubles,blue,5-rod,2810.97,2812.5,own 3-rod
+c,16,doubles,blue,3-rod,2812.63,2817.37,own defence
+c,16,doubles,blue,defence,2819.4,2831.77,own 3-rod
+c,16,doubles,blue,3-rod,2832.1,2837.17,goal
+c,16,doubles,red,5-rod,2846.87,2851.0,other defence
+c,16,doubles,blue,defence,2851.67,2854.7,other defence
+c,16,doubles,red,defence,2855.4,2863.13,other 3-rod
+c,16,doubles,blue,3-rod,2863.47,2863.47,goal
+c,16,doubles,red,5-rod,2869.8,2870.37,own 3-rod
+c,16,doubles,red,3-rod,2871.4,2876.5,other defence
+c,16,doubles,blue,defence,2877.1,2885.13,other defence
+c,16,doubles,red,defence,2888.63,2903.57,own 3-rod
+c,16,doubles,red,3-rod,2903.73,2906.9,own 5-rod
+c,16,doubles,red,5-rod,2907.13,2915.07,own defence
+c,16,doubles,red,defence,2915.8,2921.13,other defence
+c,16,doubles,blue,defence,2921.9,2923.93,other defence
+c,16,doubles,red,defence,2924.4,2934.97,other defence
+c,16,doubles,blue,defence,2935.8,2939.7,own 5-rod
+c,16,doubles,blue,5-rod,2944.77,2953.57,own 3-rod
+c,16,doubles,blue,3-rod,2953.8,2961.8,goal
+c,17,doubles,red,5-rod,3341.4,3348.03,own 3-rod
+c,17,doubles,red,3-rod,3348.23,3358.93,other defence
+c,17,doubles,blue,defence,3359.2,3367.93,goal
+c,17,doubles,red,5-rod,3377.33,3382.87,own 3-rod
+c,17,doubles,red,3-rod,3383.2,3384.0,own 5-rod
+c,17,doubles,red,5-rod,3394.77,3395.47,stopped
+c,17,doubles,blue,5-rod,3399.7,3402.67,other 5-rod
+c,17,doubles,red,5-rod,3402.8,3405.8,own 3-rod
+c,17,doubles,red,3-rod,3406.0,3409.83,goal
+c,17,doubles,blue,5-rod,3421.93,3423.1,own 3-rod
+c,17,doubles,blue,3-rod,3423.23,3428.73,other 5-rod
+c,17,doubles,red,5-rod,3429.5,3430.63,own 3-rod
+c,17,doubles,red,3-rod,3430.83,3431.17,other defence
+c,17,doubles,blue,defence,3431.2,3439.93,other 5-rod
+c,17,doubles,red,5-rod,3442.37,3448.3,other 5-rod
+c,17,doubles,blue,5-rod,3448.37,3448.83,other 5-rod
+c,17,doubles,red,5-rod,3449.2,3450.9,other 3-rod
+c,17,doubles,blue,3-rod,3450.97,3453.1,own 5-rod
+c,17,doubles,blue,5-rod,3456.03,3458.57,other defence
+c,17,doubles,red,defence,3459.73,3462.23,other defence
+c,17,doubles,blue,defence,3462.37,3475.63,other 5-rod
+c,17,doubles,red,5-rod,3475.73,3476.33,other 5-rod
+c,17,doubles,blue,5-rod,3476.47,3479.93,other defence
+c,17,doubles,red,defence,3480.9,3485.6,goal
+c,17,doubles,blue,5-rod,3493.57,3494.63,other 5-rod
+c,17,doubles,red,5-rod,3495.07,3511.07,own 3-rod
+c,17,doubles,red,3-rod,3511.77,3513.13,goal
+c,17,doubles,blue,5-rod,3525.33,3562.33,other 5-rod
+c,17,doubles,red,5-rod,3562.37,3562.83,own 3-rod
+c,17,doubles,red,3-rod,3563.03,3563.73,goal
+c,18,doubles,blue,5-rod,3614.1,3616.87,other defence
+c,18,doubles,red,defence,3617.57,3627.9,goal
+c,18,doubles,blue,5-rod,3640.53,3643.47,own 3-rod
+c,18,doubles,blue,3-rod,3643.63,3649.63,own defence
+c,18,doubles,blue,defence,3650.93,3657.53,other defence
+c,18,doubles,red,defence,3659.5,3668.0,own 5-rod
+c,18,doubles,red,5-rod,3668.1,3676.13,other 5-rod
+c,18,doubles,blue,5-rod,3676.17,3682.73,own 3-rod
+c,18,doubles,blue,3-rod,3682.87,3691.2,goal
+c,18,doubles,red,5-rod,3705.4,3716.67,own 3-rod
+c,18,doubles,red,3-rod,3717.0,3726.8,other 5-rod
+c,18,doubles,blue,5-rod,3726.87,3732.23,other 5-rod
+c,18,doubles,red,5-rod,3732.3,3734.87,own 3-rod
+c,18,doubles,red,3-rod,3735.6,3737.33,other defence
+c,18,doubles,blue,defence,3745.83,3753.6,other defence
+c,18,doubles,red,defence,3753.83,3762.37,own 3-rod
+c,18,doubles,red,3-rod,3762.67,3766.07,goal
+c,18,doubles,blue,5-rod,3846.37,3848.23,own 3-rod
+c,18,doubles,blue,3-rod,3848.37,3854.7,goal
+c,18,doubles,red,5-rod,3861.77,3865.13,other 5-rod
+c,18,doubles,blue,5-rod,3865.23,3870.33,own 3-rod
+c,18,doubles,blue,3-rod,3870.57,3874.5,goal
+c,18,doubles,red,5-rod,3885.23,3886.8,other 3-rod
+c,18,doubles,blue,3-rod,3887.27,3891.4,goal
+c,18,doubles,red,5-rod,3896.7,3899.7,own 3-rod
+c,18,doubles,red,3-rod,3899.93,3902.27,goal
+c,18,doubles,blue,5-rod,3918.97,3927.47,own 3-rod
+c,18,doubles,blue,3-rod,3927.73,3937.2,goal
+c,19,doubles,red,5-rod,3962.03,3978.6,other defence
+c,19,doubles,blue,defence,3979.1,3987.43,other defence
+c,19,doubles,red,defence,3988.53,3996.93,goal
+c,19,doubles,blue,5-rod,4004.5,4005.03,other 5-rod
+c,19,doubles,red,5-rod,4005.17,4007.83,other defence
+c,19,doubles,blue,defence,4008.27,4009.23,own 5-rod
+c,19,doubles,blue,5-rod,4010.9,4011.87,other 5-rod
+c,19,doubles,red,5-rod,4011.97,4018.1,own 3-rod
+c,19,doubles,red,3-rod,4018.2,4019.43,goal
+c,19,doubles,blue,5-rod,4034.47,4040.8,own 3-rod
+c,19,doubles,blue,3-rod,4040.97,4045.2,goal
+c,19,doubles,red,5-rod,4055.9,4061.87,other 3-rod
+c,19,doubles,blue,3-rod,4062.87,4066.63,goal
+c,19,doubles,red,5-rod,4071.03,4074.47,own 3-rod
+c,19,doubles,red,3-rod,4074.63,4076.13,other defence
+c,19,doubles,blue,defence,4081.57,4086.93,own 3-rod
+c,19,doubles,blue,3-rod,4087.27,4087.97,other 5-rod
+c,19,doubles,red,5-rod,4088.4,4099.1,other 5-rod
+c,19,doubles,blue,5-rod,4099.13,4104.63,other 5-rod
+c,19,doubles,red,5-rod,4104.67,4109.33,other 3-rod
+c,19,doubles,blue,3-rod,4109.37,4112.0,goal
+c,19,doubles,red,5-rod,4124.37,4126.97,other 5-rod
+c,19,doubles,blue,5-rod,4127.07,4129.63,own 3-rod
+c,19,doubles,blue,3-rod,4129.83,4136.5,goal
+c,19,doubles,red,5-rod,4141.17,4146.83,other 5-rod
+c,19,doubles,blue,5-rod,4147.1,4150.07,own 3-rod
+c,19,doubles,blue,3-rod,4150.27,4153.77,goal
+c,20,doubles,red,5-rod,4221.7,4229.43,own 3-rod
+c,20,doubles,red,3-rod,4229.77,4230.83,other defence
+c,20,doubles,blue,defence,4237.57,4242.63,other 5-rod
+c,20,doubles,red,5-rod,4243.57,4244.3,other defence
+c,20,doubles,blue,defence,4244.7,4252.03,stopped
+c,20,doubles,red,5-rod,4261.63,4261.63,goal against
+c,20,doubles,red,5-rod,4268.97,4278.3,own 3-rod
+c,20,doubles,red,3-rod,4278.63,4280.3,goal
+c,20,doubles,blue,5-rod,4292.63,4293.23,own 3-rod
+c,20,doubles,blue,3-rod,4293.57,4294.7,goal
+c,20,doubles,red,5-rod,4300.9,4304.9,other defence
+c,20,doubles,blue,defence,4305.37,4311.57,other defence
+c,20,doubles,red,defence,4315.37,4322.77,other 3-rod
+c,20,doubles,blue,3-rod,4323.57,4324.93,goal
+c,20,doubles,red,5-rod,4330.17,4336.7,other defence
+c,20,doubles,blue,defence,4337.1,4343.57,other 3-rod
+c,20,doubles,red,3-rod,4343.77,4362.37,goal
+c,20,doubles,blue,5-rod,4373.37,4378.33,own 3-rod
+c,20,doubles,blue,3-rod,4378.67,4379.47,own 5-rod
+c,20,doubles,blue,5-rod,4381.03,4393.5,other 3-rod
+c,20,doubles,red,3-rod,4394.33,4394.83,other 5-rod
+c,20,doubles,blue,5-rod,4394.87,4398.23,other 3-rod
+c,20,doubles,red,3-rod,4398.3,4398.6,own 5-rod
+c,20,doubles,red,5-rod,4398.63,4399.17,other 5-rod
+c,20,doubles,blue,5-rod,4399.3,4399.6,other 5-rod
+c,20,doubles,red,5-rod,4399.83,4399.97,other 5-rod
+c,20,doubles,blue,5-rod,4400.9,4404.57,other 5-rod
+c,20,doubles,red,5-rod,4407.23,4407.43,other 5-rod
+c,20,doubles,blue,5-rod,4408.23,4408.23,goal
+c,20,doubles,blue,defence,4434.7,4441.03,own 3-rod
+c,20,doubles,blue,3-rod,4444.9,4446.8,goal
+c,20,doubles,red,5-rod,4457.63,4460.23,own defence
+c,20,doubles,red,defence,4463.03,4469.5,goal
+c,20,doubles,blue,5-rod,4479.17,4483.73,own defence
+c,20,doubles,blue,defence,4485.77,4492.03,other defence
+c,20,doubles,red,defence,4492.63,4503.43,other defence
+c,20,doubles,blue,defence,4503.73,4520.83,goal
+d00,21,doubles,blue,3-rod,0.03,7.5,goal
+d00,21,doubles,red,5-rod,16.7,16.7,other 5-rod
+d00,21,doubles,blue,5-rod,17.12,23.18,other defence
+d00,21,doubles,red,defence,23.58,24.3,other 3-rod
+d00,21,doubles,blue,3-rod,24.42,33.02,other defence
+d00,21,doubles,red,defence,33.43,42.05,other 5-rod
+d00,21,doubles,blue,5-rod,42.22,42.93,other 3-rod
+d00,21,doubles,red,3-rod,43.72,49.58,goal
+d00,21,doubles,blue,5-rod,57.98,62.23,own 3-rod
+d00,21,doubles,blue,3-rod,62.5,69.38,goal
+d00,22,doubles,red,5-rod,178.92,180.95,other 3-rod
+d00,22,doubles,blue,3-rod,181.38,216.73,goal
+d00,22,doubles,red,5-rod,225.75,228.42,other defence
+d00,22,doubles,blue,defence,229.5,237.33,other 3-rod
+d00,22,doubles,red,3-rod,240.22,248.52,goal
+d00,22,doubles,blue,5-rod,251.33,262.18,own 3-rod
+d00,22,doubles,blue,3-rod,262.23,271.13,goal
+d00,22,doubles,red,5-rod,279.4,281.38,own 3-rod
+d00,22,doubles,red,3-rod,281.53,287.88,other defence
+d00,22,doubles,blue,defence,288.95,292.7,other defence
+d00,22,doubles,red,defence,293.0,308.35,other defence
+d00,22,doubles,blue,defence,308.53,314.5,other defence
+d00,22,doubles,red,defence,315.52,325.95,other 3-rod
+d00,22,doubles,blue,3-rod,326.02,334.22,goal
+d00,22,doubles,red,5-rod,342.72,343.72,other defence
+d00,22,doubles,blue,defence,343.98,348.7,other defence
+d00,22,doubles,red,defence,349.6,354.92,own 3-rod
+d00,22,doubles,red,3-rod,355.3,362.38,other defence
+d00,22,doubles,blue,defence,363.68,381.43,own 3-rod
+d00,22,doubles,blue,3-rod,382.22,391.68,own 5-rod
+d00,22,doubles,blue,5-rod,392.48,396.3,other 5-rod
+d00,22,doubles,red,5-rod,396.48,400.25,own 3-rod
+d00,22,doubles,red,3-rod,400.48,410.55,other 5-rod
+d00,22,doubles,blue,5-rod,411.4,413.32,own 3-rod
+d00,22,doubles,blue,3-rod,413.63,423.65,goal
+d00,22,doubles,red,5-rod,432.42,433.73,other defence
+d00,22,doubles,blue,defence,434.08,443.42,own 3-rod
+d00,22,doubles,blue,3-rod,443.98,451.13,goal
+d00,23,doubles,red,5-rod,492.9,493.85,other defence
+d00,23,doubles,blue,defence,494.6,501.55,other 3-rod
+d00,23,doubles,red,3-rod,501.63,503.4,other defence
+d00,23,doubles,blue,defence,504.53,513.85,other 3-rod
+d00,23,doubles,red,3-rod,514.28,515.03,other 5-rod
+d00,23,doubles,blue,5-rod,515.25,522.18,other defence
+d00,23,doubles,red,defence,523.4,531.1,own 5-rod
+d00,23,doubles,red,5-rod,531.58,533.18,other 5-rod
+d00,23,doubles,blue,5-rod,533.32,540.25,own 3-rod
+d00,23,doubles,blue,3-rod,540.53,551.4,goal
+d00,23,doubles,red,5-rod,560.0,561.02,own 3-rod
+d00,23,doubles,red,3-rod,561.22,571.42,other defence
+d00,23,doubles,blue,defence,572.05,599.83,other defence
+d00,23,doubles,red,defence,600.1,613.33,own 5-rod
+d00,23,doubles,red,5-rod,613.75,614.12,own 3-rod
+d00,23,doubles,red,3-rod,616.05,618.85,own defence
+d00,23,doubles,red,defence,620.2,623.1,other 5-rod
+d00,23,doubles,blue,5-rod,623.3,633.05,own 3-rod
+d00,23,doubles,blue,3-rod,633.32,643.1,other defence
+d00,23,doubles,red,defence,643.55,657.1,own 5-rod
+d00,23,doubles,red,5-rod,657.58,663.35,other defence
+d00,23,doubles,blue,defence,663.93,670.7,other defence
+d00,23,doubles,red,defence,671.83,675.65,other defence
+d00,23,doubles,blue,defence,677.02,680.03,own 3-rod
+d00,23,doubles,blue,3-rod,680.63,689.02,own defence
+d00,23,doubles,blue,defence,691.4,694.23,other 3-rod
+d00,23,doubles,red,3-rod,694.55,700.8,other defence
+d00,23,doubles,blue,defence,701.42,705.9,other defence
+d00,23,doubles,red,defence,707.65,712.73,goal
+d00,23,doubles,blue,5-rod,792.73,797.28,other 5-rod
+d00,23,doubles,red,5-rod,797.42,802.85,other defence
+d00,23,doubles,blue,defence,804.62,809.05,own 3-rod
+d00,23,doubles,blue,3-rod,809.98,818.53,goal
+d00,23,doubles,red,5-rod,827.13,829.65,own 3-rod
+d00,23,doubles,red,3-rod,829.82,835.5,other defence
+d00,23,doubles,blue,defence,835.68,853.33,other defence
+d00,23,doubles,red,defence,853.65,854.02,other 3-rod
+d00,23,doubles,blue,3-rod,854.08,864.63,goal
+d00,23,doubles,red,5-rod,876.35,877.05,own 3-rod
+d00,23,doubles,red,3-rod,877.32,893.05,other defence
+d00,23,doubles,blue,defence,893.28,900.1,own 3-rod
+d00,23,doubles,blue,3-rod,900.42,909.05,goal
+d00,23,doubles,red,5-rod,917.38,917.8,own 3-rod
+d00,23,doubles,red,3-rod,917.85,927.33,goal
+d01,24,doubles,red,5-rod,655.78,661.82,other defence
+d01,24,doubles,blue,defence,662.83,674.77,other defence
+d01,24,doubles,red,defence,676.37,682.23,other defence
+d01,24,doubles,blue,defence,683.32,689.95,other 5-rod
+d01,24,doubles,red,5-rod,690.12,692.35,own 3-rod
+d01,24,doubles,red,3-rod,692.57,699.77,other 5-rod
+d01,24,doubles,blue,5-rod,700.68,709.38,other defence
+d01,24,doubles,red,defence,709.85,710.28,other 3-rod
+d01,24,doubles,blue,3-rod,710.38,723.32,goal
+d01,24,doubles,red,5-rod,730.43,732.52,own 3-rod
+d01,24,doubles,red,3-rod,732.68,743.13,goal
+d01,24,doubles,blue,5-rod,746.65,752.05,other 5-rod
+d01,24,doubles,red,5-rod,752.15,758.67,own 3-rod
+d01,24,doubles,red,3-rod,758.83,764.92,goal
+d01,24,doubles,blue,5-rod,768.18,782.07,own 3-rod
+d01,24,doubles,blue,3-rod,782.18,791.07,goal
+d01,24,doubles,red,5-rod,801.23,803.87,own 3-rod
+d01,24,doubles,red,3-rod,803.98,813.43,goal
+d01,24,doubles,blue,5-rod,816.35,824.58,own 3-rod
+d01,24,doubles,blue,3-rod,824.73,851.15,goal
+d01,24,doubles,red,5-rod,861.15,864.15,own 3-rod
+d01,24,doubles,red,3-rod,864.32,878.27,other defence
+d01,24,doubles,blue,defence,882.12,905.72,goal
+d01,24,doubles,red,5-rod,913.23,916.15,other defence
+d01,24,doubles,blue,defence,916.75,924.68,other defence
+d01,24,doubles,red,defence,926.13,934.67,own 5-rod
+d01,24,doubles,red,5-rod,935.35,939.88,goal
+d01,24,doubles,blue,5-rod,949.48,950.67,goal
+d01,25,doubles,red,5-rod,975.72,980.43,other 3-rod
+d01,25,doubles,blue,3-rod,980.53,990.33,goal
+d01,25,doubles,red,5-rod,998.92,1006.67,other 5-rod
+d01,25,doubles,blue,5-rod,1006.73,1013.78,other 5-rod
+d01,25,doubles,red,5-rod,1013.82,1017.95,other 3-rod
+d01,25,doubles,blue,3-rod,1018.33,1041.13,other defence
+d01,25,doubles,red,defence,1041.55,1046.52,other defence
+d01,25,doubles,blue,defence,1047.03,1057.93,own 5-rod
+d01,25,doubles,blue,5-rod,1059.35,1065.02,other 5-rod
+d01,25,doubles,red,5-rod,1065.12,1071.57,other defence
+d01,25,doubles,blue,defence,1072.27,1078.17,own 5-rod
+d01,25,doubles,blue,5-rod,1078.75,1090.23,own 3-rod
+d01,25,doubles,blue,3-rod,1090.45,1104.08,goal
+d01,25,doubles,red,5-rod,1111.98,1112.73,other 3-rod
+d01,25,doubles,blue,3-rod,1112.98,1113.97,other defence
+d01,25,doubles,red,defence,1116.27,1116.92,stopped
+d01,25,doubles,red,5-rod,1121.97,1125.22,own 3-rod
+d01,25,doubles,red,3-rod,1125.33,1125.93,other 5-rod
+d01,25,doubles,blue,5-rod,1126.07,1127.15,own 3-rod
+d01,25,doubles,blue,3-rod,1127.42,1139.83,other defence
+d01,25,doubles,red,defence,1140.25,1147.83,other 5-rod
+d01,25,doubles,blue,5-rod,1148.73,1150.28,other defence
+d01,25,doubles,red,defence,1150.77,1156.22,other 5-rod
+d01,25,doubles,blue,5-rod,1156.63,1157.12,other 5-rod
+d01,25,doubles,red,5-rod,1157.22,1161.68,other 5-rod
+d01,25,doubles,blue,5-rod,1162.28,1168.37,own 3-rod
+d01,25,doubles,blue,3-rod,1168.67,1182.87,other defence
+d01,25,doubles,red,defence,1183.42,1190.33,other defence
+d01,25,doubles,blue,defence,1191.37,1199.98,stopped
+d02,26,doubles,blue,5-rod,154.83,155.15,other 5-rod
+d02,26,doubles,red,5-rod,155.67,158.98,other 5-rod
+d02,26,doubles,blue,5-rod,159.08,162.87,other defence
+d02,26,doubles,red,defence,163.72,169.12,own 3-rod
+d02,26,doubles,red,3-rod,169.48,177.75,goal
+d02,26,doubles,blue,5-rod,180.83,187.63,other 5-rod
+d02,26,doubles,red,5-rod,187.67,190.83,own 3-rod
+d02,26,doubles,red,3-rod,190.98,200.25,goal
+d02,26,doubles,blue,5-rod,203.72,211.38,other defence
+d02,26,doubles,red,defence,211.87,218.62,own 3-rod
+d02,26,doubles,red,3-rod,219.25,229.48,other 3-rod
+d02,26,doubles,blue,3-rod,229.97,242.75,goal
+d02,26,doubles,red,5-rod,252.27,258.18,own defence
+d02,26,doubles,red,defence,259.25,269.33,other 3-rod
+d02,26,doubles,blue,3-rod,270.38,283.28,other defence
+d02,26,doubles,red,defence,284.78,290.13,goal
+d02,26,doubles,blue,5-rod,295.35,305.05,own 3-rod
+d02,26,doubles,blue,3-rod,305.43,313.37,own 5-rod
+d02,26,doubles,blue,5-rod,314.12,316.47,other 5-rod
+d02,26,doubles,red,5-rod,316.58,316.85,other defence
+d02,26,doubles,blue,defence,317.85,327.93,other 5-rod
+d02,26,doubles,red,5-rod,328.48,331.42,own 3-rod
+d02,26,doubles,red,3-rod,331.63,332.58,other defence
+d02,26,doubles,blue,defence,332.73,339.35,other defence
+d02,26,doubles,red,defence,339.88,347.57,other defence
+d02,26,doubles,blue,defence,348.37,356.08,other defence
+d02,26,doubles,red,defence,356.92,378.83,goal
+d02,26,doubles,blue,5-rod,387.95,388.67,other 5-rod
+d02,26,doubles,red,5-rod,388.75,402.52,own 3-rod
+d02,26,doubles,red,3-rod,402.72,413.07,goal
+d02,27,doubles,blue,5-rod,423.18,424.88,own 3-rod
+d02,27,doubles,blue,3-rod,425.05,426.08,own 5-rod
+d02,27,doubles,blue,5-rod,426.43,430.83,own 3-rod
+d02,27,doubles,blue,3-rod,431.05,431.63,own 5-rod
+d02,27,doubles,blue,5-rod,431.78,437.58,other 5-rod
+d02,27,doubles,red,5-rod,437.72,438.08,other 5-rod
+d02,27,doubles,blue,5-rod,438.25,444.25,other defence
+d02,27,doubles,red,defence,444.67,445.55,other 3-rod
+d02,27,doubles,blue,3-rod,445.75,447.95,own 5-rod
+d02,27,doubles,blue,5-rod,448.32,460.22,other 5-rod
+d02,27,doubles,red,5-rod,460.25,468.18,other 5-rod
+d02,27,doubles,blue,5-rod,468.25,476.73,other 5-rod
+d02,27,doubles,red,5-rod,476.78,482.55,own 3-rod
+d02,27,doubles,red,3-rod,482.67,491.73,other defence
+d02,27,doubles,blue,defence,491.77,498.67,other defence
+d02,27,doubles,red,defence,499.32,505.43,other 3-rod
+d02,27,doubles,blue,3-rod,505.72,505.72,goal
+d02,27,doubles,red,5-rod,514.23,517.58,own 3-rod
+d02,27,doubles,red,3-rod,517.85,531.95,goal
+d02,27,doubles,blue,5-rod,540.63,542.65,other 5-rod
+d02,27,doubles,red,5-rod,543.18,543.18,other 3-rod
+d02,27,doubles,blue,3-rod,543.22,557.85,other defence
+d02,27,doubles,red,defence,558.58,566.55,own 3-rod
+d02,27,doubles,red,3-rod,567.03,567.78,other 5-rod
+d02,27,doubles,blue,5-rod,568.02,569.12,own 3-rod
+d02,27,doubles,blue,3-rod,569.38,577.72,other defence
+d02,27,doubles,red,defence,577.97,591.18,other 5-rod
+d02,27,doubles,blue,5-rod,591.73,605.02,own 3-rod
+d02,27,doubles,blue,3-rod,605.23,618.97,other defence
+d02,27,doubles,red,defence,619.07,628.63,other 3-rod
+d02,27,doubles,blue,3-rod,628.68,645.87,goal
+d02,27,doubles,red,5-rod,655.18,659.38,own 3-rod
+d02,27,doubles,red,3-rod,659.57,667.18,other defence
+d02,27,doubles,blue,defence,667.57,669.12,own 5-rod
+d02,27,doubles,blue,5-rod,669.65,677.72,own 3-rod
+d02,27,doubles,blue,3-rod,677.93,688.35,other defence
+d02,27,doubles,red,defence,688.43,694.23,other 3-rod
+d02,27,doubles,blue,3-rod,694.82,700.53,own 5-rod
+d02,27,doubles,blue,5-rod,701.23,710.18,own 3-rod
+d02,27,doubles,blue,3-rod,710.88,725.58,other defence
+d02,27,doubles,red,defence,727.03,734.52,other defence
+d02,27,doubles,blue,defence,735.23,741.85,other defence
+d02,27,doubles,red,defence,742.23,749.27,other 3-rod
+d02,27,doubles,blue,3-rod,750.12,767.62,other 5-rod
+d02,27,doubles,red,5-rod,768.73,777.65,other 5-rod
+d02,27,doubles,blue,5-rod,777.68,783.87,own 3-rod
+d02,27,doubles,blue,3-rod,783.98,791.57,goal
+d02,27,doubles,red,5-rod,800.17,804.05,other 3-rod
+d02,27,doubles,blue,3-rod,804.47,812.43,other defence
+d02,27,doubles,red,defence,813.02,815.62,own 5-rod
+d02,27,doubles,red,5-rod,816.05,824.17,own 3-rod
+d02,27,doubles,red,3-rod,824.53,831.98,other defence
+d02,27,doubles,blue,defence,840.18,851.55,other 5-rod
+d02,27,doubles,red,5-rod,851.73,858.17,own 3-rod
+d02,27,doubles,red,3-rod,858.33,870.82,other defence
+d02,27,doubles,blue,defence,871.88,881.75,other 3-rod
+d02,27,doubles,red,3-rod,881.77,890.72,other defence
+d02,27,doubles,blue,defence,890.93,893.02,other defence
+d02,27,doubles,red,defence,893.82,902.77,other defence
+d02,27,doubles,blue,defence,903.47,908.25,own 5-rod
+d02,27,doubles,blue,5-rod,908.68,912.68,other 5-rod
+d02,27,doubles,red,5-rod,912.78,916.32,other 5-rod
+d02,27,doubles,blue,5-rod,917.23,921.77,other defence
+d02,27,doubles,red,defence,922.23,927.73,other 3-rod
+d02,27,doubles,blue,3-rod,928.82,950.03,other defence
+d02,27,doubles,red,defence,950.17,959.45,goal
+d02,27,doubles,blue,5-rod,969.33,969.37,other defence
+d02,27,doubles,red,defence,970.17,976.08,other 5-rod
+d02,27,doubles,blue,5-rod,977.37,988.63,other defence
+d02,27,doubles,red,defence,989.13,998.02,other 3-rod
+d02,27,doubles,blue,3-rod,998.62,1007.15,goal
+d02,27,doubles,red,5-rod,1016.68,1018.48,own 3-rod
+d02,27,doubles,red,3-rod,1018.65,1029.77,goal
+d02,27,doubles,blue,5-rod,1035.85,1044.92,other 5-rod
+d02,27,doubles,red,5-rod,1044.95,1045.58,other 3-rod
+d02,27,doubles,blue,3-rod,1045.62,1060.65,goal
+d03,28,singles,red,5-rod,430.28,430.83,other 5-rod
+d03,28,singles,blue,5-rod,430.9,432.43,other 5-rod
+d03,28,singles,red,5-rod,432.52,434.05,own 3-rod
+d03,28,singles,red,3-rod,434.35,435.75,own 5-rod
+d03,28,singles,red,5-rod,435.98,439.48,own 3-rod
+d03,28,singles,red,3-rod,439.6,475.05,other defence
+d03,28,singles,blue,defence,477.73,481.78,other 3-rod
+d03,28,singles,red,3-rod,484.02,491.23,other 3-rod
+d03,28,singles,blue,3-rod,491.98,501.52,other 3-rod
+d03,28,singles,red,3-rod,504.55,506.05,other 3-rod
+d03,28,singles,blue,3-rod,512.08,514.63,goal
+d03,28,singles,red,5-rod,519.55,520.5,own 3-rod
+d03,28,singles,red,3-rod,520.7,522.1,own 5-rod
+d03,28,singles,red,5-rod,523.48,526.42,other 5-rod
+d03,28,singles,blue,5-rod,526.43,526.85,other 5-rod
+d03,28,singles,red,5-rod,527.0,531.0,own 3-rod
+d03,28,singles,red,3-rod,531.15,532.55,own 5-rod
+d03,28,singles,red,5-rod,532.98,536.08,other 5-rod
+d03,28,singles,blue,5-rod,536.13,544.82,other 5-rod
+d03,28,singles,red,5-rod,544.85,545.65,other 5-rod
+d03,28,singles,blue,5-rod,545.73,549.65,own 3-rod
+d03,28,singles,blue,3-rod,549.88,552.93,goal
+d03,28,singles,red,5-rod,560.33,563.6,other 3-rod
+d03,28,singles,blue,3-rod,564.2,568.4,goal
+d03,28,singles,red,5-rod,574.03,574.45,own 3-rod
+d03,28,singles,red,3-rod,574.62,576.08,own 5-rod
+d03,28,singles,red,5-rod,576.33,580.28,own 3-rod
+d03,28,singles,red,3-rod,581.35,581.65,own 5-rod
+d03,28,singles,red,5-rod,581.88,582.83,own defence
+d03,28,singles,red,defence,583.08,583.6,other 3-rod
+d03,28,singles,blue,3-rod,583.73,588.82,other defence
+d03,28,singles,red,defence,589.4,590.15,other 3-rod
+d03,28,singles,blue,3-rod,590.28,594.68,goal
+d03,28,singles,red,5-rod,599.23,599.23,own 3-rod
+d03,28,singles,red,3-rod,599.43,601.9,stopped
+d03,28,singles,red,5-rod,603.12,605.9,other 5-rod
+d03,28,singles,blue,5-rod,606.0,607.98,other 5-rod
+d03,28,singles,red,5-rod,608.2,610.0,other defence
+d03,28,singles,blue,defence,610.83,612.52,other 3-rod
+d03,28,singles,red,3-rod,612.55,613.4,own 5-rod
+d03,28,singles,red,5-rod,613.8,615.43,own 3-rod
+d03,28,singles,red,3-rod,615.58,616.23,own 5-rod
+d03,28,singles,red,5-rod,616.45,618.53,own 3-rod
+d03,28,singles,red,3-rod,618.68,620.4,own 5-rod
+d03,28,singles,red,5-rod,620.65,622.25,own 3-rod
+d03,28,singles,red,3-rod,622.53,624.12,own 5-rod
+d03,28,singles,red,5-rod,624.35,626.95,other defence
+d03,28,singles,blue,defence,627.38,629.3,own 3-rod
+d03,28,singles,blue,3-rod,630.15,640.65,other 3-rod
+d03,28,singles,red,3-rod,641.88,642.03,other defence
+d03,28,singles,blue,defence,642.05,643.07,own 3-rod
+d03,28,singles,blue,3-rod,643.8,647.15,other 5-rod
+d03,28,singles,red,5-rod,648.28,648.82,other 5-rod
+d03,28,singles,blue,5-rod,649.03,649.73,own 3-rod
+d03,28,singles,blue,3-rod,649.88,655.63,other defence
+d03,28,singles,red,defence,655.92,657.03,other 3-rod
+d03,28,singles,blue,3-rod,657.48,661.52,goal
+d03,28,singles,red,5-rod,670.03,673.42,own 3-rod
+d03,28,singles,red,3-rod,673.58,680.78,other 3-rod
+d03,28,singles,blue,3-rod,681.88,686.73,own defence
+d03,28,singles,blue,defence,687.38,688.45,own 3-rod
+d03,28,singles,blue,3-rod,689.1,692.88,other defence
+d03,28,singles,red,defence,692.92,693.83,other 3-rod
+d03,28,singles,blue,3-rod,693.65,693.65,goal
+d03,28,singles,red,5-rod,701.5,702.2,other 5-rod
+d03,28,singles,blue,5-rod,702.25,709.23,own 3-rod
+d03,28,singles,blue,3-rod,709.42,720.35,other defence
+d03,28,singles,red,defence,720.75,721.33,other 3-rod
+d03,28,singles,blue,3-rod,721.9,724.93,other defence
+d03,28,singles,red,defence,725.88,727.92,other 3-rod
+d03,28,singles,blue,3-rod,728.03,737.73,other defence
+d03,28,singles,red,defence,737.88,740.08,other 3-rod
+d03,28,singles,blue,3-rod,740.2,745.83,goal
+d03,28,singles,red,5-rod,754.12,754.68,own 3-rod
+d03,28,singles,red,3-rod,755.08,760.92,goal
+d03,28,singles,blue,3-rod,764.75,773.9,goal
+d03,29,singles,blue,3-rod,811.7,828.53,other 3-rod
+d03,29,singles,red,3-rod,831.08,834.8,other 3-rod
+d03,29,singles,blue,3-rod,838.38,842.25,other 3-rod
+d03,29,singles,red,3-rod,845.08,848.12,other 3-rod
+d03,29,singles,blue,3-rod,851.5,857.0,other defence
+d03,29,singles,red,defence,857.25,857.73,other 3-rod
+d03,29,singles,blue,3-rod,858.32,873.32,other 5-rod
+d03,29,singles,red,5-rod,873.68,874.28,other 3-rod
+d03,29,singles,blue,3-rod,874.42,885.8,own defence
+d03,29,singles,blue,defence,886.15,887.23,own 3-rod
+d03,29,singles,blue,3-rod,887.95,891.75,own defence
+d03,29,singles,blue,defence,892.83,894.95,own 3-rod
+d03,29,singles,blue,3-rod,895.6,911.08,other defence
+d03,29,singles,red,defence,913.55,914.1,other 3-rod
+d03,29,singles,blue,3-rod,914.15,917.83,other defence
+d03,29,singles,red,defence,918.92,919.65,other 3-rod
+d03,29,singles,blue,3-rod,919.8,920.55,other defence
+d03,29,singles,red,defence,921.3,921.9,other 3-rod
+d03,29,singles,blue,3-rod,922.63,930.12,other 5-rod
+d03,29,singles,red,5-rod,930.63,931.65,other 3-rod
+d03,29,singles,blue,3-rod,931.7,933.48,own defence
+d03,29,singles,blue,defence,936.33,940.08,own 3-rod
+d03,29,singles,blue,3-rod,940.75,942.42,own defence
+d03,29,singles,blue,defence,943.05,944.62,stopped
+d04,30,doubles,red,5-rod,400.98,409.37,goal
+d04,30,doubles,blue,5-rod,417.42,421.68,own 3-rod
+d04,30,doubles,blue,3-rod,422.55,433.08,goal
+d04,30,doubles,red,5-rod,440.88,444.15,own 3-rod
+d04,30,doubles,red,3-rod,444.4,453.5,other 5-rod
+d04,30,doubles,blue,5-rod,454.65,455.48,other 5-rod
+d04,30,doubles,red,5-rod,455.77,461.95,own 3-rod
+d04,30,doubles,red,3-rod,462.15,471.98,other 3-rod
+d04,30,doubles,blue,3-rod,472.67,485.37,goal
+d04,30,doubles,red,5-rod,495.35,506.65,other defence
+d04,30,doubles,blue,defence,507.02,516.7,other 5-rod
+d04,30,doubles,red,5-rod,517.95,518.2,other defence
+d04,30,doubles,blue,defence,519.1,524.88,other 3-rod
+d04,30,doubles,red,3-rod,525.78,539.28,goal
+d04,30,doubles,blue,5-rod,543.87,553.15,own 3-rod
+d04,30,doubles,blue,3-rod,553.42,564.67,goal
+d04,30,doubles,red,5-rod,571.9,574.62,other 5-rod
+d04,30,doubles,blue,5-rod,574.65,582.27,other defence
+d04,30,doubles,red,defence,583.55,589.15,goal
+d04,30,doubles,blue,5-rod,592.78,597.5,other 3-rod
+d04,30,doubles,red,3-rod,598.07,604.87,other defence
+d04,30,doubles,blue,defence,607.58,613.15,other defence
+d04,30,doubles,red,defence,613.42,623.07,other defence
+d04,30,doubles,blue,defence,624.02,631.12,other defence
+d04,30,doubles,red,defence,632.3,633.62,goal
+d04,30,doubles,blue,5-rod,641.82,642.48,own 3-rod
+d04,30,doubles,blue,3-rod,642.95,656.15,own defence
+d04,30,doubles,blue,defence,657.47,665.78,other 3-rod
+d04,30,doubles,red,3-rod,665.88,674.78,goal
+d04,31,doubles,blue,5-rod,708.55,710.47,other defence
+d04,31,doubles,red,defence,711.07,716.98,other defence
+d04,31,doubles,blue,defence,717.37,724.3,other 3-rod
+d04,31,doubles,red,3-rod,724.5,739.98,other defence
+d04,31,doubles,blue,defence,743.55,745.5,own 5-rod
+d04,31,doubles,blue,5-rod,745.9,754.55,other 5-rod
+d04,31,doubles,red,5-rod,754.62,754.85,other 5-rod
+d04,31,doubles,blue,5-rod,754.9,760.12,own 3-rod
+d04,31,doubles,blue,3-rod,760.45,768.12,goal
+d04,31,doubles,red,5-rod,775.7,792.55,own 3-rod
+d04,31,doubles,red,3-rod,792.78,806.32,goal
+d04,31,doubles,blue,5-rod,814.37,826.22,own 3-rod
+d04,31,doubles,blue,3-rod,826.55,832.7,goal
+d04,31,doubles,red,5-rod,841.2,843.42,other defence
+d04,31,doubles,blue,defence,843.87,851.12,own 5-rod
+d04,31,doubles,blue,5-rod,851.82,852.15,own 3-rod
+d04,31,doubles,blue,3-rod,852.4,870.07,other defence
+d04,31,doubles,red,defence,870.17,882.05,other 5-rod
+d04,31,doubles,blue,5-rod,882.58,885.2,own 3-rod
+d04,31,doubles,blue,3-rod,885.47,893.53,other defence
+d04,31,doubles,red,defence,894.42,897.05,other 3-rod
+d04,31,doubles,blue,3-rod,897.85,909.42,other defence
+d04,31,doubles,red,defence,910.2,916.5,other 5-rod
+d04,31,doubles,blue,5-rod,916.67,923.92,own 3-rod
+d04,31,doubles,blue,3-rod,924.15,937.08,goal
+d04,31,doubles,red,5-rod,946.32,949.42,other defence
+d04,31,doubles,blue,defence,950.87,957.25,other 3-rod
+d04,31,doubles,red,3-rod,957.37,957.67,other 3-rod
+d04,31,doubles,blue,3-rod,958.32,967.82,goal
+d04,31,doubles,red,5-rod,976.08,983.0,other 5-rod
+d04,31,doubles,blue,5-rod,983.1,983.97,own 3-rod
+d04,31,doubles,blue,3-rod,984.5,986.47,own 5-rod
+d04,31,doubles,blue,5-rod,987.02,994.2,own 3-rod
+d04,31,doubles,blue,3-rod,995.22,1004.4,other defence
+d04,31,doubles,red,defence,1005.18,1011.55,other 3-rod
+d04,31,doubles,blue,3-rod,1011.65,1030.52,goal
+d04,32,doubles,red,5-rod,1076.3,1079.7,other defence
+d04,32,doubles,blue,defence,1080.67,1090.0,other defence
+d04,32,doubles,red,defence,1090.32,1094.82,other 3-rod
+d04,32,doubles,blue,3-rod,1095.97,1096.38,other defence
+d04,32,doubles,red,defence,1096.5,1103.58,other 3-rod
+d04,32,doubles,blue,3-rod,1103.8,1104.08,other defence
+d04,32,doubles,red,defence,1104.87,1108.47,own 3-rod
+d04,32,doubles,red,3-rod,1110.97,1125.88,other defence
+d04,32,doubles,blue,defence,1127.82,1133.68,other defence
+d04,32,doubles,red,defence,1134.85,1138.65,other defence
+d04,32,doubles,blue,defence,1139.0,1148.45,own 5-rod
+d04,32,doubles,blue,5-rod,1148.55,1157.18,own 3-rod
+d04,32,doubles,blue,3-rod,1157.3,1176.92,other defence
+d04,32,doubles,red,defence,1177.05,1185.18,own 3-rod
+d04,32,doubles,red,3-rod,1186.38,1199.77,stopped
+d05,33,doubles,red,3-rod,4.22,6.37,other defence
+d05,33,doubles,blue,defence,8.77,18.65,own 3-rod
+d05,33,doubles,blue,3-rod,18.85,29.05,goal
+d05,33,doubles,red,5-rod,36.25,38.65,goal
+d05,33,doubles,blue,5-rod,48.87,50.22,own 3-rod
+d05,33,doubles,blue,3-rod,50.48,58.52,other defence
+d05,33,doubles,red,defence,58.78,63.77,other defence
+d05,33,doubles,blue,defence,65.35,68.78,own 3-rod
+d05,33,doubles,blue,3-rod,69.15,70.17,other defence
+d05,33,doubles,red,defence,70.3,75.45,other 3-rod
+d05,33,doubles,blue,3-rod,75.87,91.35,other defence
+d05,33,doubles,red,defence,92.07,100.82,other 3-rod
+d05,33,doubles,blue,3-rod,100.87,115.97,goal
+d05,33,doubles,red,5-rod,124.07,125.25,other defence
+d05,33,doubles,blue,defence,125.98,128.98,own 3-rod
+d05,33,doubles,blue,3-rod,129.67,144.87,other defence
+d05,33,doubles,red,defence,145.02,149.82,own 3-rod
+d05,33,doubles,red,3-rod,150.07,156.47,goal
+d05,33,doubles,blue,5-rod,165.47,172.62,own 3-rod
+d05,33,doubles,blue,3-rod,172.87,194.87,goal
+d05,33,doubles,red,5-rod,202.48,216.22,other defence
+d05,33,doubles,blue,defence,216.87,228.87,own 3-rod
+d05,33,doubles,blue,3-rod,229.25,229.72,other defence
+d05,33,doubles,red,defence,229.78,237.3,own 5-rod
+d05,33,doubles,red,5-rod,237.67,245.82,own 3-rod
+d05,33,doubles,red,3-rod,245.95,250.15,other defence
+d05,33,doubles,blue,defence,253.95,258.75,own 3-rod
+d05,33,doubles,blue,3-rod,259.35,259.82,other 5-rod
+d05,33,doubles,red,5-rod,259.98,270.32,own 3-rod
+d05,33,doubles,red,3-rod,270.52,280.35,other 5-rod
+d05,33,doubles,blue,5-rod,280.6,284.88,own 3-rod
+d05,33,doubles,blue,3-rod,285.18,296.12,other defence
+d05,33,doubles,red,defence,296.18,298.52,other defence
+d05,33,doubles,blue,defence,300.07,301.57,goal
+d05,33,doubles,red,5-rod,311.48,315.02,own 3-rod
+d05,33,doubles,red,3-rod,315.17,318.32,goal
+d05,33,doubles,blue,5-rod,327.7,329.62,other defence
+d05,33,doubles,red,defence,330.38,341.67,other defence
+d05,33,doubles,blue,defence,342.37,345.2,own 5-rod
+d05,33,doubles,blue,5-rod,345.72,349.08,other defence
+d05,33,doubles,red,defence,350.38,351.1,other 3-rod
+d05,33,doubles,blue,3-rod,351.17,356.7,goal
+d05,34,doubles,red,5-rod,377.08,379.07,own 3-rod
+d05,34,doubles,red,3-rod,379.28,380.18,own 5-rod
+d05,34,doubles,red,5-rod,380.4,382.52,own 3-rod
+d05,34,doubles,red,3-rod,382.75,384.3,own 5-rod
+d05,34,doubles,red,5-rod,384.57,385.78,own 3-rod
+d05,34,doubles,red,3-rod,385.85,386.95,other defence
+d05,34,doubles,blue,defence,387.58,389.27,other defence
+d05,34,doubles,red,defence,390.48,391.45,other 3-rod
+d05,34,doubles,blue,3-rod,391.55,392.3,stopped
+d05,34,doubles,red,5-rod,402.65,408.3,other 5-rod
+d05,34,doubles,blue,5-rod,408.78,409.1,other 5-rod
+d05,34,doubles,red,5-rod,409.2,409.78,other 5-rod
+d05,34,doubles,blue,5-rod,409.9,414.2,other defence
+d05,34,doubles,red,defence,414.68,419.35,own 5-rod
+d05,34,doubles,red,5-rod,420.07,420.87,other 5-rod
+d05,34,doubles,blue,5-rod,420.95,421.67,other 5-rod
+d05,34,doubles,red,5-rod,421.68,422.38,own defence
+d05,34,doubles,red,defence,423.12,425.75,other 5-rod
+d05,34,doubles,blue,5-rod,426.37,431.18,other 5-rod
+d05,34,doubles,red,5-rod,431.22,437.75,own 3-rod
+d05,34,doubles,red,3-rod,437.9,451.42,other 5-rod
+d05,34,doubles,blue,5-rod,453.67,461.67,own 3-rod
+d05,34,doubles,blue,3-rod,461.78,475.02,other defence
+d05,34,doubles,red,defence,476.4,485.08,other 3-rod
+d05,34,doubles,blue,3-rod,485.1,485.88,other defence
+d05,34,doubles,red,defence,485.98,490.87,own 3-rod
+d05,34,doubles,red,3-rod,491.48,495.48,goal
+d05,34,doubles,blue,5-rod,510.0,516.25,own 3-rod
+d05,34,doubles,blue,3-rod,516.3,521.78,other 5-rod
+d05,34,doubles,red,5-rod,522.07,533.25,other 5-rod
+d05,34,doubles,blue,5-rod,533.27,540.62,own 3-rod
+d05,34,doubles,blue,3-rod,540.92,549.05,goal
+d05,34,doubles,red,5-rod,557.1,565.1,own 3-rod
+d05,34,doubles,red,3-rod,565.25,575.6,other defence
+d05,34,doubles,blue,defence,577.95,578.58,other 3-rod
+d05,34,doubles,red,3-rod,578.75,584.25,goal
+d05,34,doubles,blue,5-rod,590.52,597.37,own 3-rod
+d05,34,doubles,blue,3-rod,597.52,611.07,goal
+d05,34,doubles,red,5-rod,619.87,621.82,other defence
+d05,34,doubles,blue,defence,622.42,629.58,own 5-rod
+d05,34,doubles,blue,5-rod,630.17,643.55,own 3-rod
+d05,34,doubles,blue,3-rod,643.67,663.27,other defence
+d05,34,doubles,red,defence,663.55,672.78,other 3-rod
+d05,34,doubles,blue,3-rod,673.5,685.07,other 5-rod
+d05,34,doubles,red,5-rod,685.95,693.58,other 5-rod
+d05,34,doubles,blue,5-rod,693.67,701.78,goal
+d05,34,doubles,red,5-rod,713.25,720.82,own 3-rod
+d05,34,doubles,red,3-rod,720.98,734.17,other 3-rod
+d05,34,doubles,blue,3-rod,735.97,737.2,other defence
+d05,34,doubles,red,defence,737.62,762.3,other defence
+d05,34,doubles,blue,defence,762.55,767.28,other 5-rod
+d05,34,doubles,red,5-rod,767.75,771.22,other defence
+d05,34,doubles,blue,defence,772.07,784.95,other 3-rod
+d05,34,doubles,red,3-rod,785.02,831.65,goal
+d05,34,doubles,blue,5-rod,842.75,845.58,own 3-rod
+d05,34,doubles,blue,3-rod,845.72,855.5,goal
+e00,35,doubles,red,5-rod,262.9,262.9,stopped
+e00,35,doubles,red,5-rod,283.23,288.6,other defence
+e00,35,doubles,blue,defence,289.33,294.97,other 5-rod
+e00,35,doubles,red,5-rod,295.73,295.73,goal
+e00,35,doubles,blue,5-rod,299.5,304.37,own 3-rod
+e00,35,doubles,blue,3-rod,304.5,307.5,other 3-rod
+e00,35,doubles,red,3-rod,309.13,309.93,own 5-rod
+e00,35,doubles,red,5-rod,310.17,313.1,own 3-rod
+e00,35,doubles,red,3-rod,313.23,315.53,goal
+e00,35,doubles,blue,5-rod,329.33,341.47,own 3-rod
+e00,35,doubles,blue,3-rod,341.67,348.83,other defence
+e00,35,doubles,red,defence,348.9,349.53,other 3-rod
+e00,35,doubles,blue,3-rod,348.9,348.9,goal
+e00,35,doubles,red,5-rod,358.17,359.17,own 3-rod
+e00,35,doubles,red,3-rod,359.27,360.6,goal
+e00,35,doubles,red,3-rod,365.6,372.5,other defence
+e00,35,doubles,blue,defence,373.1,400.3,other 3-rod
+e00,35,doubles,red,3-rod,400.33,401.93,other 5-rod
+e00,35,doubles,blue,5-rod,405.8,409.87,own 3-rod
+e00,35,doubles,blue,3-rod,410.83,414.7,goal
+e00,35,doubles,red,5-rod,419.53,421.93,own 3-rod
+e00,35,doubles,red,3-rod,422.0,423.6,goal
+e00,35,doubles,blue,5-rod,432.77,432.8,other defence
+e00,35,doubles,red,defence,432.97,436.63,other 5-rod
+e00,35,doubles,blue,5-rod,437.97,440.7,own 3-rod
+e00,35,doubles,blue,3-rod,440.97,444.77,goal
+e00,35,doubles,red,5-rod,450.27,453.3,other 5-rod
+e00,35,doubles,blue,5-rod,453.4,466.5,own 3-rod
+e00,35,doubles,blue,3-rod,466.7,473.0,other 3-rod
+e00,35,doubles,red,3-rod,473.97,478.13,other defence
+e00,35,doubles,blue,defence,480.27,483.13,other defence
+e00,35,doubles,red,defence,483.3,483.9,other 3-rod
+e00,35,doubles,blue,3-rod,484.0,488.47,other defence
+e00,35,doubles,red,defence,488.57,493.4,other defence
+e00,35,doubles,blue,defence,494.27,505.73,other defence
+e00,35,doubles,red,defence,506.0,515.67,other defence
+e00,35,doubles,blue,defence,516.1,518.4,other 3-rod
+e00,35,doubles,red,3-rod,519.3,525.73,other defence
+e00,35,doubles,blue,defence,527.27,532.2,own 3-rod
+e00,35,doubles,blue,3-rod,534.67,535.17,other 5-rod
+e00,35,doubles,red,5-rod,535.5,535.5,other 5-rod
+e00,35,doubles,blue,5-rod,536.9,537.5,stopped
+e00,35,doubles,red,5-rod,542.0,542.77,own 3-rod
+e00,35,doubles,red,3-rod,542.83,543.47,other 5-rod
+e00,35,doubles,blue,5-rod,545.33,550.33,own 3-rod
+e00,35,doubles,blue,3-rod,550.47,560.77,stopped
+e00,35,doubles,red,5-rod,563.53,565.23,other 5-rod
+e00,35,doubles,blue,5-rod,565.3,569.3,own 3-rod
+e00,35,doubles,blue,3-rod,570.2,575.87,other defence
+e00,35,doubles,red,defence,576.27,583.1,own 5-rod
+e00,35,doubles,red,5-rod,583.73,588.63,own defence
+e00,35,doubles,red,defence,590.2,590.93,other 5-rod
+e00,35,doubles,blue,5-rod,591.13,591.73,own 3-rod
+e00,35,doubles,blue,3-rod,592.3,600.97,other defence
+e00,35,doubles,red,defence,601.5,603.03,own 5-rod
+e00,35,doubles,red,5-rod,603.77,604.0,other 5-rod
+e00,35,doubles,blue,5-rod,604.1,604.63,other 5-rod
+e00,35,doubles,red,5-rod,604.77,609.1,other defence
+e00,35,doubles,blue,defence,609.83,613.53,other 3-rod
+e00,35,doubles,red,3-rod,614.0,615.33,goal
+e00,35,doubles,red,3-rod,620.1,624.0,own 5-rod
+e00,35,doubles,red,5-rod,631.73,631.97,other 3-rod
+e00,35,doubles,blue,3-rod,632.07,661.83,own 5-rod
+e00,35,doubles,blue,5-rod,662.17,674.4,other defence
+e00,35,doubles,red,defence,675.17,677.73,own 3-rod
+e00,35,doubles,red,3-rod,678.67,682.6,other defence
+e00,35,doubles,blue,defence,684.67,693.27,other 3-rod
+e00,35,doubles,red,3-rod,693.33,695.8,goal
+e00,36,doubles,blue,5-rod,975.0,976.13,own 3-rod
+e00,36,doubles,blue,3-rod,976.57,989.97,other defence
+e00,36,doubles,red,defence,990.0,995.97,other defence
+e00,36,doubles,blue,defence,996.2,998.77,other 3-rod
+e00,36,doubles,red,3-rod,999.1,1004.2,other defence
+e00,36,doubles,blue,defence,1005.23,1008.93,own 3-rod
+e00,36,doubles,blue,3-rod,1009.43,1022.1,other defence
+e00,36,doubles,red,defence,1024.63,1034.6,other defence
+e00,36,doubles,blue,defence,1034.97,1037.73,other 3-rod
+e00,36,doubles,red,3-rod,1037.8,1046.0,own defence
+e00,36,doubles,red,defence,1047.97,1060.67,other defence
+e00,36,doubles,blue,defence,1062.0,1088.6,other 3-rod
+e00,36,doubles,red,3-rod,1089.03,1089.8,other 5-rod
+e00,36,doubles,blue,5-rod,1089.93,1091.6,own defence
+e00,36,doubles,blue,defence,1092.3,1108.2,other 3-rod
+e00,36,doubles,red,3-rod,1108.23,1113.0,other 5-rod
+e00,36,doubles,blue,5-rod,1114.43,1123.5,own defence
+e00,36,doubles,blue,defence,1124.0,1124.63,other defence
+e00,36,doubles,red,defence,1125.87,1133.23,other 3-rod
+e00,36,doubles,blue,3-rod,1133.27,1151.0,other defence
+e00,36,doubles,red,defence,1151.1,1155.57,other 3-rod
+e00,36,doubles,blue,3-rod,1155.63,1158.0,other defence
+e00,36,doubles,red,defence,1158.17,1166.13,own 5-rod
+e00,36,doubles,red,5-rod,1166.93,1169.67,other defence
+e00,36,doubles,blue,defence,1170.8,1171.83,other 5-rod
+e00,36,doubles,red,5-rod,1173.27,1178.9,own 3-rod
+e00,36,doubles,red,3-rod,1179.03,1185.17,other 3-rod
+e00,36,doubles,blue,3-rod,1186.1,1196.6,other defence
+e00,36,doubles,red,defence,1196.97,1197.63,other 3-rod
+e00,36,doubles,blue,3-rod,1197.67,1199.17,stopped
+e01,37,doubles,red,defence,0.07,0.2,other 3-rod
+e01,37,doubles,blue,3-rod,0.27,7.97,other defence
+e01,37,doubles,red,defence,8.07,11.03,goal
+e01,37,doubles,blue,5-rod,28.13,30.9,own 3-rod
+e01,37,doubles,blue,3-rod,31.03,31.6,other 5-rod
+e01,37,doubles,red,5-rod,31.73,36.17,own 3-rod
+e01,37,doubles,red,3-rod,36.43,43.63,own defence
+e01,37,doubles,red,defence,45.37,51.77,other 3-rod
+e01,37,doubles,blue,3-rod,51.8,53.37,other defence
+e01,37,doubles,red,defence,53.43,64.17,other 3-rod
+e01,37,doubles,blue,3-rod,66.17,66.87,other 5-rod
+e01,37,doubles,red,5-rod,66.93,67.47,own 3-rod
+e01,37,doubles,red,3-rod,67.67,73.97,goal
+e01,37,doubles,blue,5-rod,84.9,97.83,own 3-rod
+e01,37,doubles,blue,3-rod,98.07,107.93,other defence
+e01,37,doubles,red,defence,109.3,109.3,goal
+e01,37,doubles,blue,5-rod,120.9,121.73,goal
+e01,37,doubles,red,5-rod,133.5,133.5,other defence
+e01,37,doubles,blue,defence,133.93,135.27,own 3-rod
+e01,37,doubles,blue,3-rod,135.77,141.57,other defence
+e01,37,doubles,red,defence,141.6,152.8,other 5-rod
+e01,37,doubles,blue,5-rod,152.9,153.57,other 3-rod
+e01,37,doubles,red,3-rod,153.6,159.63,other defence
+e01,37,doubles,blue,defence,160.6,162.13,other defence
+e01,37,doubles,red,defence,162.57,167.83,other 3-rod
+e01,37,doubles,blue,3-rod,168.2,181.37,other defence
+e01,37,doubles,red,defence,182.33,186.43,other defence
+e01,37,doubles,blue,defence,186.67,187.3,other 5-rod
+e01,37,doubles,red,5-rod,188.6,191.37,other 3-rod
+e01,37,doubles,blue,3-rod,193.33,201.97,other defence
+e01,37,doubles,red,defence,202.73,208.33,other 5-rod
+e01,37,doubles,blue,5-rod,210.73,223.73,other 3-rod
+e01,37,doubles,red,3-rod,224.27,232.83,goal
+e01,37,doubles,blue,5-rod,245.33,259.77,own 3-rod
+e01,37,doubles,blue,3-rod,259.97,260.4,other defence
+e01,37,doubles,red,defence,260.5,269.5,other 3-rod
+e01,37,doubles,blue,3-rod,270.6,283.5,other defence
+e01,37,doubles,red,defence,284.0,290.5,other 5-rod
+e01,37,doubles,blue,5-rod,290.67,294.47,other 3-rod
+e01,37,doubles,red,3-rod,294.6,300.27,goal
+e01,37,doubles,blue,5-rod,306.07,312.47,own 3-rod
+e01,37,doubles,blue,3-rod,313.8,316.2,other defence
+e01,37,doubles,red,defence,316.5,323.87,other 5-rod
+e01,37,doubles,blue,5-rod,326.8,327.37,other 5-rod
+e01,37,doubles,red,5-rod,327.5,327.7,other defence
+e01,37,doubles,blue,defence,328.47,329.37,other defence
+e01,37,doubles,red,defence,329.77,333.63,own 3-rod
+e01,37,doubles,red,3-rod,334.47,342.93,goal
+e02,38,doubles,blue,5-rod,632.67,632.73,other defence
+e02,38,doubles,red,defence,634.27,635.77,other 5-rod
+e02,38,doubles,blue,5-rod,636.1,636.6,other 5-rod
+e02,38,doubles,red,5-rod,636.73,641.9,own 3-rod
+e02,38,doubles,red,3-rod,642.27,650.4,other defence
+e02,38,doubles,blue,defence,650.47,671.13,own 3-rod
+e02,38,doubles,blue,3-rod,671.7,673.47,other 5-rod
+e02,38,doubles,red,5-rod,674.8,678.0,own 3-rod
+e02,38,doubles,red,3-rod,678.03,678.2,stopped
+e02,38,doubles,red,5-rod,683.3,684.17,other defence
+e02,38,doubles,blue,defence,685.27,691.7,other 3-rod
+e02,38,doubles,red,3-rod,692.47,707.43,own 5-rod
+e02,38,doubles,red,5-rod,707.9,709.0,own 3-rod
+e02,38,doubles,red,3-rod,709.3,725.57,other 5-rod
+e02,38,doubles,blue,5-rod,725.97,731.07,own 3-rod
+e02,38,doubles,blue,3-rod,731.33,733.5,other 5-rod
+e02,38,doubles,red,5-rod,734.03,742.97,other 3-rod
+e02,38,doubles,blue,3-rod,743.1,750.6,other defence
+e02,38,doubles,red,defence,750.67,755.37,own 5-rod
+e02,38,doubles,red,5-rod,764.13,766.03,other 5-rod
+e02,38,doubles,blue,5-rod,766.1,775.9,other defence
+e02,38,doubles,red,defence,776.83,778.37,other 3-rod
+e02,38,doubles,blue,3-rod,778.47,795.57,goal
+e02,38,doubles,red,5-rod,811.2,821.83,other 5-rod
+e02,38,doubles,blue,5-rod,821.93,824.87,other defence
+e02,38,doubles,red,defence,825.4,825.9,own 3-rod
+e02,38,doubles,red,3-rod,826.27,827.17,other 5-rod
+e02,38,doubles,blue,5-rod,827.2,835.53,other 3-rod
+e02,38,doubles,red,3-rod,838.3,842.87,other defence
+e02,38,doubles,blue,defence,843.1,850.83,other defence
+e02,38,doubles,red,defence,850.83,850.83,goal
+e02,38,doubles,blue,5-rod,865.17,866.53,own 3-rod
+e02,38,doubles,blue,3-rod,866.83,868.37,other defence
+e02,38,doubles,red,defence,868.97,870.07,own 3-rod
+e02,38,doubles,red,3-rod,870.63,881.2,other defence
+e02,38,doubles,blue,defence,881.27,886.67,other 5-rod
+e02,38,doubles,red,5-rod,887.13,887.7,other 3-rod
+e02,38,doubles,blue,3-rod,887.83,891.2,other defence
+e02,38,doubles,red,defence,891.37,893.37,other 5-rod
+e02,38,doubles,blue,5-rod,899.5,900.2,stopped
+e02,38,doubles,red,5-rod,908.93,911.0,own 3-rod
+e02,38,doubles,red,3-rod,912.0,924.2,other defence
+e02,38,doubles,blue,defence,925.5,929.0,other 5-rod
+e02,38,doubles,red,5-rod,929.27,929.43,own defence
+e02,38,doubles,red,defence,929.47,929.67,own 5-rod
+e02,38,doubles,red,5-rod,929.77,935.63,other 5-rod
+e02,38,doubles,blue,5-rod,935.67,940.2,own 3-rod
+e02,38,doubles,blue,3-rod,940.47,950.3,other 3-rod
+e02,38,doubles,red,3-rod,950.93,951.57,other 5-rod
+e02,38,doubles,blue,5-rod,951.77,952.8,other 3-rod
+e02,38,doubles,red,3-rod,953.0,958.97,other defence
+e02,38,doubles,blue,defence,959.1,964.73,own 5-rod
+e02,38,doubles,blue,5-rod,972.93,973.9,other 5-rod
+e02,38,doubles,red,5-rod,980.5,982.17,own 3-rod
+e02,38,doubles,red,3-rod,982.33,982.97,other 5-rod
+e02,38,doubles,blue,5-rod,983.33,983.43,other 5-rod
+e02,38,doubles,red,5-rod,984.97,987.47,other 3-rod
+e02,38,doubles,blue,3-rod,987.63,990.93,other defence
+e02,38,doubles,red,defence,991.1,991.93,other 3-rod
+e02,38,doubles,blue,3-rod,992.53,993.83,other defence
+e02,38,doubles,red,defence,993.9,994.17,own 3-rod
+e02,38,doubles,red,3-rod,994.53,997.83,other defence
+e02,38,doubles,blue,defence,998.3,1004.4,stopped
+e02,38,doubles,red,5-rod,1021.0,1023.3,own 3-rod
+e02,38,doubles,red,3-rod,1023.57,1032.37,own 5-rod
+e02,38,doubles,red,5-rod,1032.7,1033.27,other 5-rod
+e02,38,doubles,blue,5-rod,1033.33,1038.63,other 5-rod
+e02,38,doubles,red,5-rod,1038.67,1051.07,other 5-rod
+e02,38,doubles,blue,5-rod,1051.17,1052.93,other 5-rod
+e02,38,doubles,red,5-rod,1053.0,1053.43,own defence
+e02,38,doubles,red,defence,1054.4,1056.0,own 5-rod
+e02,38,doubles,red,5-rod,1056.3,1060.63,own 3-rod
+e02,38,doubles,red,3-rod,1060.97,1065.77,other 3-rod
+e02,38,doubles,blue,3-rod,1068.13,1070.37,other 3-rod
+e02,38,doubles,red,3-rod,1071.63,1078.1,other defence
+e02,38,doubles,blue,defence,1078.63,1083.97,other defence
+e02,38,doubles,red,defence,1084.6,1085.57,goal
+e02,38,doubles,blue,5-rod,1091.83,1099.53,own 3-rod
+e02,38,doubles,blue,3-rod,1099.87,1112.33,other defence
+e02,38,doubles,red,defence,1113.43,1117.0,other 3-rod
+e02,38,doubles,blue,3-rod,1117.37,1120.03,other defence
+e02,38,doubles,red,defence,1120.2,1121.3,other 5-rod
+e02,38,doubles,blue,5-rod,1121.47,1121.7,other 5-rod
+e02,38,doubles,red,5-rod,1121.8,1125.53,other 5-rod
+e02,38,doubles,blue,5-rod,1125.7,1128.53,own 3-rod
+e02,38,doubles,blue,3-rod,1129.1,1129.83,other defence
+e02,38,doubles,red,defence,1129.93,1131.17,other defence
+e02,38,doubles,blue,defence,1131.83,1144.67,other 3-rod
+e02,38,doubles,red,3-rod,1146.5,1148.67,own 5-rod
+e02,38,doubles,red,5-rod,1150.13,1155.9,other 3-rod
+e02,38,doubles,blue,3-rod,1156.63,1160.1,other defence
+e02,38,doubles,red,defence,1160.17,1160.33,stopped
+e02,38,doubles,red,defence,1176.37,1189.8,stopped
+e03,39,doubles,blue,5-rod,444.43,447.3,other defence
+e03,39,doubles,red,defence,447.63,457.77,other 5-rod
+e03,39,doubles,blue,5-rod,457.97,458.33,own 3-rod
+e03,39,doubles,blue,3-rod,458.67,460.43,other defence
+e03,39,doubles,red,defence,460.53,465.33,other defence
+e03,39,doubles,blue,defence,466.3,467.0,other defence
+e03,39,doubles,red,defence,467.13,467.37,other defence
+e03,39,doubles,blue,defence,467.43,474.87,other 5-rod
+e03,39,doubles,red,5-rod,475.13,476.4,own 3-rod
+e03,39,doubles,red,3-rod,476.53,480.63,other defence
+e03,39,doubles,blue,defence,481.63,488.7,other defence
+e03,39,doubles,red,defence,489.07,500.3,own 5-rod
+e03,39,doubles,red,5-rod,500.67,505.33,other 5-rod
+e03,39,doubles,blue,5-rod,505.43,514.67,other 5-rod
+e03,39,doubles,red,5-rod,514.73,515.0,other 5-rod
+e03,39,doubles,blue,5-rod,515.13,519.63,other defence
+e03,39,doubles,red,defence,520.23,524.6,other defence
+e03,39,doubles,blue,defence,524.83,525.07,other 3-rod
+e03,39,doubles,red,3-rod,525.17,535.47,goal
+e03,39,doubles,blue,defence,555.5,562.97,own 3-rod
+e03,39,doubles,blue,3-rod,563.67,570.47,other defence
+e03,39,doubles,red,defence,570.67,579.17,other 5-rod
+e03,39,doubles,blue,5-rod,579.43,579.87,other 5-rod
+e03,39,doubles,red,5-rod,579.97,581.33,goal
+e03,39,doubles,blue,5-rod,592.6,597.9,other defence
+e03,39,doubles,red,defence,598.53,605.77,own 3-rod
+e03,39,doubles,red,3-rod,606.6,613.07,other defence
+e03,39,doubles,blue,defence,614.5,622.7,other defence
+e03,39,doubles,red,defence,623.9,630.83,other 3-rod
+e03,39,doubles,blue,3-rod,631.0,646.37,goal
+e03,39,doubles,red,5-rod,655.87,657.47,own 3-rod
+e03,39,doubles,red,3-rod,657.57,669.9,goal
+e03,39,doubles,blue,5-rod,679.97,683.53,own 3-rod
+e03,39,doubles,blue,3-rod,683.63,695.77,goal
+e03,39,doubles,red,5-rod,711.67,715.03,own 3-rod
+e03,39,doubles,red,3-rod,715.83,716.33,other 3-rod
+e03,39,doubles,blue,3-rod,716.8,726.87,other defence
+e03,39,doubles,red,defence,727.07,743.37,other defence
+e03,39,doubles,blue,defence,744.03,748.63,own 3-rod
+e03,39,doubles,blue,3-rod,748.83,765.2,other 5-rod
+e03,39,doubles,red,5-rod,765.83,766.23,stopped
+e03,39,doubles,blue,5-rod,771.9,775.77,goal
+e03,39,doubles,red,5-rod,783.33,783.33,other 5-rod
+e03,39,doubles,blue,5-rod,783.43,784.37,other 5-rod
+e03,39,doubles,red,5-rod,788.97,789.03,other 5-rod
+e03,39,doubles,blue,5-rod,789.97,790.13,stopped
+e03,39,doubles,red,5-rod,795.57,797.17,other 5-rod
+e03,39,doubles,blue,5-rod,797.2,804.53,other defence
+e03,39,doubles,red,defence,804.83,810.8,own 5-rod
+e03,39,doubles,red,5-rod,812.23,814.2,other defence
+e03,39,doubles,blue,defence,814.83,823.07,own 3-rod
+e03,39,doubles,blue,3-rod,823.9,837.77,other defence
+e03,39,doubles,red,defence,837.83,847.2,other defence
+e03,39,doubles,blue,defence,847.43,848.03,other 3-rod
+e03,39,doubles,red,3-rod,849.77,856.8,other defence
+e03,39,doubles,blue,defence,856.87,859.13,own 3-rod
+e03,39,doubles,blue,3-rod,859.7,869.83,goal
+e03,39,doubles,red,5-rod,884.87,887.53,own 3-rod
+e03,39,doubles,red,3-rod,888.03,895.67,goal
+e03,39,doubles,blue,defence,898.93,905.9,other 3-rod
+e03,39,doubles,red,3-rod,906.23,907.33,other defence
+e03,39,doubles,blue,defence,908.17,918.13,other 5-rod
+e03,39,doubles,red,5-rod,918.33,920.63,other defence
+e03,39,doubles,blue,defence,921.13,925.77,own 5-rod
+e03,39,doubles,blue,5-rod,926.2,931.3,other 3-rod
+e03,39,doubles,red,3-rod,932.03,937.97,goal
+e03,39,doubles,blue,5-rod,947.13,947.57,own 3-rod
+e03,39,doubles,blue,3-rod,947.87,954.97,goal
+e03,39,doubles,red,5-rod,963.03,965.8,other defence
+e03,39,doubles,blue,defence,966.8,977.03,other 5-rod
+e03,39,doubles,red,5-rod,977.5,982.2,own 3-rod
+e03,39,doubles,red,3-rod,982.37,990.4,other defence
+e03,39,doubles,blue,defence,990.47,990.67,other 3-rod
+e03,39,doubles,red,3-rod,990.93,992.13,goal
+e03,39,doubles,blue,5-rod,992.7,1005.5,other 5-rod
+e03,39,doubles,red,5-rod,1005.63,1005.87,other 5-rod
+e03,39,doubles,blue,5-rod,1006.0,1009.27,other 5-rod
+e03,39,doubles,red,5-rod,1009.3,1009.5,other 5-rod
+e03,39,doubles,blue,5-rod,1009.63,1022.93,other defence
+e03,39,doubles,red,defence,1023.27,1039.67,own 5-rod
+e03,39,doubles,red,5-rod,1040.1,1045.27,own 3-rod
+e03,39,doubles,red,3-rod,1045.43,1052.73,other defence
+e03,39,doubles,blue,defence,1055.13,1063.0,other defence
+e03,39,doubles,red,defence,1063.63,1075.47,goal
+e03,39,doubles,blue,5-rod,1086.57,1091.7,own defence
+e03,39,doubles,blue,defence,1093.03,1100.73,other defence
+e03,39,doubles,red,defence,1102.03,1113.07,other defence
+e03,39,doubles,blue,defence,1113.4,1123.17,other 5-rod
+e03,39,doubles,red,5-rod,1123.43,1123.9,other 3-rod
+e03,39,doubles,blue,3-rod,1124.0,1153.5,other defence
+e03,39,doubles,red,defence,1153.53,1163.6,goal
+e05,40,doubles,blue,5-rod,614.63,616.9,own 3-rod
+e05,40,doubles,blue,3-rod,617.1,620.17,goal
+e05,40,doubles,blue,5-rod,624.6,624.6,other 3-rod
+e05,40,doubles,red,3-rod,624.63,625.07,stopped
+e05,40,doubles,red,5-rod,628.97,636.17,own 3-rod
+e05,40,doubles,red,3-rod,636.27,646.43,other defence
+e05,40,doubles,blue,defence,646.77,657.2,other 3-rod
+e05,40,doubles,red,3-rod,657.53,669.07,own defence
+e05,40,doubles,red,defence,669.83,677.93,other defence
+e05,40,doubles,blue,defence,678.27,687.07,other defence
+e05,40,doubles,red,defence,687.73,688.0,other defence
+e05,40,doubles,blue,defence,688.5,698.7,other 3-rod
+e05,40,doubles,red,3-rod,698.73,714.33,own defence
+e05,40,doubles,red,defence,715.83,731.4,other 3-rod
+e05,40,doubles,blue,3-rod,731.43,739.13,other defence
+e05,40,doubles,red,defence,739.53,748.17,goal
+e05,40,doubles,red,5-rod,801.87,802.17,other 5-rod
+e05,40,doubles,blue,5-rod,802.3,803.33,other 5-rod
+e05,40,doubles,red,5-rod,803.43,803.8,own 3-rod
+e05,40,doubles,red,3-rod,803.93,805.13,other defence
+e05,40,doubles,blue,defence,805.73,805.93,other 3-rod
+e05,40,doubles,red,3-rod,806.9,809.4,other defence
+e05,40,doubles,blue,defence,809.43,811.8,stopped
+e05,40,doubles,blue,5-rod,814.17,814.5,own 3-rod
+e05,40,doubles,blue,3-rod,814.63,818.8,other defence
+e05,40,doubles,red,defence,818.9,824.17,other defence
+e05,40,doubles,blue,defence,825.57,827.27,other 3-rod
+e05,40,doubles,red,3-rod,827.3,827.67,other 5-rod
+e05,40,doubles,blue,5-rod,827.73,828.1,other 3-rod
+e05,40,doubles,red,3-rod,828.17,835.6,goal
+e05,40,doubles,blue,5-rod,841.17,853.97,other defence
+e05,40,doubles,red,defence,854.63,863.13,other defence
+e05,40,doubles,blue,defence,864.0,871.43,own 3-rod
+e05,40,doubles,blue,3-rod,871.83,878.0,other defence
+e05,40,doubles,red,defence,878.23,885.43,other 5-rod
+e05,40,doubles,blue,5-rod,885.67,889.7,other 5-rod
+e05,40,doubles,red,5-rod,889.73,892.3,own defence
+e05,40,doubles,red,defence,893.2,899.17,own 3-rod
+e05,40,doubles,red,3-rod,899.63,915.17,goal
+e05,40,doubles,blue,5-rod,926.27,927.47,other 5-rod
+e05,40,doubles,red,5-rod,927.6,929.8,other 5-rod
+e05,40,doubles,blue,5-rod,929.93,933.17,other defence
+e05,40,doubles,red,defence,933.53,942.9,other 5-rod
+e05,40,doubles,blue,5-rod,943.53,946.7,goal
+e05,40,doubles,red,5-rod,954.47,954.63,own 3-rod
+e05,40,doubles,red,3-rod,955.07,961.07,goal
+e05,40,doubles,red,5-rod,974.57,978.17,other defence
+e05,40,doubles,blue,defence,978.6,984.3,other defence
+e05,40,doubles,red,defence,985.0,988.1,other defence
+e05,40,doubles,blue,defence,988.93,994.97,other 3-rod
+e05,40,doubles,red,3-rod,995.73,1009.17,other defence
+e05,40,doubles,blue,defence,1011.3,1016.9,own 5-rod
+e05,40,doubles,blue,5-rod,1017.17,1020.93,other defence
+e05,40,doubles,red,defence,1022.03,1035.1,other 5-rod
+e05,40,doubles,blue,5-rod,1035.33,1043.0,own 3-rod
+e05,40,doubles,blue,3-rod,1044.07,1052.8,goal
+e05,40,doubles,red,5-rod,1061.6,1065.73,own 3-rod
+e05,40,doubles,red,3-rod,1065.9,1078.23,other defence
+e05,40,doubles,blue,defence,1078.93,1093.9,own 3-rod
+e05,40,doubles,blue,3-rod,1094.13,1094.63,other defence
+e05,40,doubles,red,defence,1094.73,1101.43,other 3-rod
+e05,40,doubles,blue,3-rod,1101.83,1106.1,goal
+e05,40,doubles,red,5-rod,1115.67,1119.8,other 5-rod
+e05,40,doubles,blue,5-rod,1119.87,1122.47,own 3-rod
+e05,40,doubles,blue,3-rod,1122.97,1129.97,goal
+e06,41,doubles,red,5-rod,60.63,64.1,own 3-rod
+e06,41,doubles,red,3-rod,64.27,67.0,other 3-rod
+e06,41,doubles,blue,3-rod,68.07,77.93,goal
+e06,41,doubles,red,5-rod,85.47,101.13,other 5-rod
+e06,41,doubles,blue,5-rod,101.27,107.47,other 5-rod
+e06,41,doubles,red,5-rod,107.93,111.77,other defence
+e06,41,doubles,blue,defence,112.37,136.07,other 5-rod
+e06,41,doubles,red,5-rod,136.77,140.0,own 3-rod
+e06,41,doubles,red,3-rod,140.27,146.07,goal
+e06,41,doubles,blue,5-rod,149.27,156.5,other defence
+e06,41,doubles,red,defence,157.73,168.23,own 3-rod
+e06,41,doubles,red,3-rod,168.5,169.1,other 5-rod
+e06,41,doubles,blue,5-rod,169.2,174.9,own 3-rod
+e06,41,doubles,blue,3-rod,175.57,187.93,own 5-rod
+e06,41,doubles,blue,5-rod,188.93,197.87,other defence
+e06,41,doubles,red,defence,198.07,209.77,other 5-rod
+e06,41,doubles,blue,5-rod,209.97,213.97,other 5-rod
+e06,41,doubles,red,5-rod,214.13,221.53,own 3-rod
+e06,41,doubles,red,3-rod,221.77,227.87,other defence
+e06,41,doubles,blue,defence,227.93,233.87,other defence
+e06,41,doubles,red,defence,234.8,245.53,other 5-rod
+e06,41,doubles,blue,5-rod,246.0,255.43,own 3-rod
+e06,41,doubles,blue,3-rod,255.63,260.8,other 5-rod
+e06,41,doubles,red,5-rod,262.17,324.6,own 3-rod
+e06,41,doubles,red,3-rod,324.77,334.3,own defence
+e06,41,doubles,red,defence,335.47,342.57,own 3-rod
+e06,41,doubles,red,3-rod,342.97,350.97,other defence
+e06,41,doubles,blue,defence,351.13,359.43,other defence
+e06,41,doubles,red,defence,359.93,372.6,own 3-rod
+e06,41,doubles,red,3-rod,372.77,375.47,own defence
+e06,41,doubles,red,defence,375.53,375.77,own 3-rod
+e06,41,doubles,red,3-rod,375.87,381.73,goal
+e06,41,doubles,blue,5-rod,391.17,392.77,other defence
+e06,41,doubles,red,defence,394.5,412.23,own 3-rod
+e06,41,doubles,red,3-rod,412.77,414.9,goal
+e06,41,doubles,blue,5-rod,423.1,435.3,other 3-rod
+e06,41,doubles,red,3-rod,435.77,445.63,goal
+e06,41,doubles,blue,5-rod,451.47,453.3,other defence
+e06,41,doubles,red,defence,454.3,466.3,other defence
+e06,41,doubles,blue,defence,467.13,475.77,other 5-rod
+e06,41,doubles,red,5-rod,475.9,479.93,own 3-rod
+e06,41,doubles,red,3-rod,480.23,490.1,other defence
+e06,41,doubles,blue,defence,490.7,497.97,other defence
+e06,41,doubles,red,defence,503.47,528.33,own 5-rod
+e06,41,doubles,red,5-rod,528.97,534.83,own 3-rod
+e06,41,doubles,red,3-rod,535.0,541.07,goal
+e06,42,doubles,blue,5-rod,571.13,571.6,own 3-rod
+e06,42,doubles,blue,3-rod,571.67,572.27,own 5-rod
+e06,42,doubles,blue,5-rod,572.9,574.33,other 3-rod
+e06,42,doubles,red,3-rod,574.47,576.37,other 3-rod
+e06,42,doubles,blue,3-rod,577.43,580.4,other 3-rod
+e06,42,doubles,red,3-rod,580.57,581.3,other 3-rod
+e06,42,doubles,blue,3-rod,581.33,583.07,other 3-rod
+e06,42,doubles,red,3-rod,583.93,584.5,other 3-rod
+e06,42,doubles,blue,3-rod,585.33,587.17,other 3-rod
+e06,42,doubles,red,3-rod,588.0,588.5,own defence
+e06,42,doubles,red,defence,590.7,591.33,other defence
+e06,42,doubles,blue,defence,591.4,593.43,other defence
+e06,42,doubles,red,defence,593.63,594.5,other 3-rod
+e06,42,doubles,blue,3-rod,595.3,596.77,own defence
+e06,42,doubles,blue,defence,598.17,617.3,other 3-rod
+e06,42,doubles,red,3-rod,617.43,618.33,other 5-rod
+e06,42,doubles,blue,5-rod,618.7,619.13,own defence
+e06,42,doubles,blue,defence,619.27,671.93,other 3-rod
+e06,42,doubles,red,3-rod,672.83,674.0,stopped
+e06,42,doubles,blue,5-rod,711.17,716.67,own 3-rod
+e06,42,doubles,blue,3-rod,717.2,723.13,other defence
+e06,42,doubles,red,defence,727.5,748.9,other 5-rod
+e06,42,doubles,blue,5-rod,752.0,759.8,other 5-rod
+e06,42,doubles,red,5-rod,759.93,762.77,own 3-rod
+e06,42,doubles,red,3-rod,762.93,765.8,other defence
+e06,42,doubles,blue,defence,766.5,775.1,other 5-rod
+e06,42,doubles,red,5-rod,775.53,779.67,own 3-rod
+e06,42,doubles,red,3-rod,779.83,788.2,goal
+e06,42,doubles,blue,5-rod,865.77,869.17,own 3-rod
+e06,42,doubles,blue,3-rod,869.33,873.67,other defence
+e06,42,doubles,red,defence,874.0,882.7,other defence
+e06,42,doubles,blue,defence,883.4,893.27,other 3-rod
+e06,42,doubles,red,3-rod,893.33,897.97,other defence
+e06,42,doubles,blue,defence,900.8,908.67,other 5-rod
+e06,42,doubles,red,5-rod,909.27,909.27,goal
+e06,42,doubles,blue,5-rod,917.93,918.27,own 3-rod
+e06,42,doubles,blue,3-rod,918.83,929.93,goal
+e06,42,doubles,red,5-rod,935.77,943.23,own 3-rod
+e06,42,doubles,red,3-rod,943.47,950.83,own 5-rod
+e06,42,doubles,red,5-rod,951.27,956.67,own 3-rod
+e06,42,doubles,red,3-rod,956.9,957.63,other defence
+e06,42,doubles,blue,defence,958.13,961.63,other defence
+e06,42,doubles,red,defence,966.8,979.33,other defence
+e06,42,doubles,blue,defence,980.13,983.13,goal
+e06,42,doubles,red,5-rod,992.83,997.23,other 5-rod
+e06,42,doubles,blue,5-rod,997.27,999.17,other 5-rod
+e06,42,doubles,red,5-rod,999.27,999.53,other defence
+e06,42,doubles,blue,defence,1000.1,1019.47,other 3-rod
+e06,42,doubles,red,3-rod,1019.5,1030.83,other 5-rod
+e06,42,doubles,blue,5-rod,1031.73,1038.37,other defence
+e06,42,doubles,red,defence,1039.0,1047.63,own 3-rod
+e06,42,doubles,red,3-rod,1048.47,1050.43,goal
+e06,42,doubles,blue,5-rod,1053.07,1063.03,other defence
+e06,42,doubles,red,defence,1064.47,1066.27,own 3-rod
+e06,42,doubles,red,3-rod,1069.67,1077.8,goal
+e06,43,doubles,blue,5-rod,1159.5,1159.6,other 5-rod
+e06,43,doubles,red,5-rod,1161.03,1161.23,own defence
+e06,43,doubles,red,defence,1161.63,1163.97,goal
+e06,43,doubles,blue,5-rod,1168.47,1177.73,other 3-rod
+e06,43,doubles,red,3-rod,1178.07,1184.27,goal
+e06,43,doubles,blue,5-rod,1194.97,1194.97,stopped
+e07,44,doubles,blue,5-rod,0.17,2.83,other 5-rod
+e07,44,doubles,red,5-rod,3.33,8.27,own 3-rod
+e07,44,doubles,red,3-rod,8.37,10.47,other defence
+e07,44,doubles,blue,defence,10.67,14.77,stopped
+e07,44,doubles,red,5-rod,21.67,24.37,other 5-rod
+e07,44,doubles,blue,5-rod,24.47,30.33,other 5-rod
+e07,44,doubles,red,5-rod,30.43,34.9,other defence
+e07,44,doubles,blue,defence,35.8,43.0,other defence
+e07,44,doubles,red,defence,43.43,53.3,own 3-rod
+e07,44,doubles,red,3-rod,53.97,60.27,goal
+e07,44,doubles,blue,5-rod,64.97,65.5,other 3-rod
+e07,44,doubles,red,3-rod,65.77,66.3,other 5-rod
+e07,44,doubles,blue,5-rod,66.8,74.13,own 3-rod
+e07,44,doubles,blue,3-rod,74.27,80.6,goal
+e07,44,doubles,red,5-rod,88.47,89.67,other defence
+e07,44,doubles,blue,defence,90.7,95.63,other 5-rod
+e07,44,doubles,red,5-rod,96.17,99.47,other 5-rod
+e07,44,doubles,blue,5-rod,99.6,100.27,other 5-rod
+e07,44,doubles,red,5-rod,100.4,104.33,other 5-rod
+e07,44,doubles,blue,5-rod,104.43,108.8,other 5-rod
+e07,44,doubles,red,5-rod,108.9,109.6,other defence
+e07,44,doubles,blue,defence,110.27,119.67,own 5-rod
+e07,44,doubles,blue,5-rod,120.3,130.67,own 3-rod
+e07,44,doubles,blue,3-rod,130.93,139.53,goal
+e07,44,doubles,red,5-rod,147.23,149.6,other 5-rod
+e07,44,doubles,blue,5-rod,149.63,155.1,other 3-rod
+e07,44,doubles,red,3-rod,156.1,162.7,other 5-rod
+e07,44,doubles,blue,5-rod,164.83,172.0,other defence
+e07,44,doubles,red,defence,172.9,185.4,other 5-rod
+e07,44,doubles,blue,5-rod,185.53,195.43,other defence
+e07,44,doubles,red,defence,195.67,219.23,own 3-rod
+e07,44,doubles,red,3-rod,219.43,228.3,other defence
+e07,44,doubles,blue,defence,228.33,230.77,other 3-rod
+e07,44,doubles,red,3-rod,230.97,230.97,goal
+e07,44,doubles,blue,5-rod,235.3,252.6,other defence
+e07,44,doubles,red,defence,253.17,269.13,goal
+e07,44,doubles,blue,5-rod,278.3,283.23,other defence
+e07,44,doubles,red,defence,283.67,300.4,other defence
+e07,44,doubles,blue,defence,301.1,302.07,other 3-rod
+e07,44,doubles,red,3-rod,302.13,305.23,own 5-rod
+e07,44,doubles,red,5-rod,307.73,317.8,own 3-rod
+e07,44,doubles,red,3-rod,318.0,324.17,other defence
+e07,44,doubles,blue,defence,324.37,335.27,own 5-rod
+e07,44,doubles,blue,5-rod,335.3,335.93,other 5-rod
+e07,44,doubles,red,5-rod,336.0,341.5,other defence
+e07,44,doubles,blue,defence,342.3,352.3,goal
+e07,44,doubles,red,5-rod,443.3,448.47,own 3-rod
+e07,44,doubles,red,3-rod,448.6,455.47,goal
+e07,45,doubles,blue,defence,655.4,662.9,own 5-rod
+e07,45,doubles,blue,5-rod,663.7,669.23,own 3-rod
+e07,45,doubles,blue,3-rod,669.43,682.73,goal
+e07,45,doubles,red,5-rod,692.1,694.77,other defence
+e07,45,doubles,blue,defence,696.07,709.93,own 3-rod
+e07,45,doubles,blue,3-rod,710.1,717.93,other defence
+e07,45,doubles,red,defence,717.97,718.23,other 3-rod
+e07,45,doubles,blue,3-rod,718.27,718.63,stopped
+e07,45,doubles,red,5-rod,734.33,740.03,other 5-rod
+e07,45,doubles,blue,5-rod,751.13,752.2,own 3-rod
+e07,45,doubles,blue,3-rod,752.3,761.0,own defence
+e07,45,doubles,blue,defence,762.5,763.7,other 3-rod
+e07,45,doubles,red,3-rod,763.73,764.57,other 5-rod
+e07,45,doubles,blue,5-rod,764.77,766.07,other 5-rod
+e07,45,doubles,red,5-rod,766.1,814.3,goal
+e07,45,doubles,blue,5-rod,822.0,825.67,own 3-rod
+e07,45,doubles,blue,3-rod,825.9,832.5,other defence
+e07,45,doubles,red,defence,832.57,832.83,other 3-rod
+e07,45,doubles,blue,3-rod,832.87,839.6,other defence
+e07,45,doubles,red,defence,839.67,847.17,other defence
+e07,45,doubles,blue,defence,848.47,856.93,other defence
+e07,45,doubles,red,defence,857.1,862.73,other defence
+e07,45,doubles,blue,defence,864.2,871.73,own 3-rod
+e07,45,doubles,blue,3-rod,872.07,872.97,other defence
+e07,45,doubles,red,defence,874.73,892.6,other 3-rod
+e07,45,doubles,blue,3-rod,892.63,898.3,other defence
+e07,45,doubles,red,defence,898.7,898.83,other 3-rod
+e07,45,doubles,blue,3-rod,899.17,903.23,other defence
+e07,45,doubles,red,defence,903.27,923.17,other defence
+e07,45,doubles,blue,defence,923.37,923.87,other 3-rod
+e07,45,doubles,red,3-rod,923.9,935.8,goal
+e07,45,doubles,blue,5-rod,944.87,949.43,own 3-rod
+e07,45,doubles,blue,3-rod,949.57,980.47,goal
+e07,45,doubles,red,5-rod,988.7,992.1,own 3-rod
+e07,45,doubles,red,3-rod,992.43,1008.77,other defence
+e07,45,doubles,blue,defence,1008.93,1017.2,own 3-rod
+e07,45,doubles,blue,3-rod,1017.9,1041.67,goal
+e07,46,doubles,red,5-rod,1127.23,1130.7,stopped
+e07,46,doubles,red,5-rod,1136.7,1136.7,stopped
+e07,46,doubles,blue,5-rod,1138.23,1138.4,stopped
+e07,46,doubles,red,5-rod,1145.47,1150.93,other 5-rod
+e07,46,doubles,blue,5-rod,1150.97,1155.63,own 3-rod
+e07,46,doubles,blue,3-rod,1155.87,1161.17,goal
+e07,46,doubles,red,5-rod,1166.77,1169.6,own 3-rod
+e07,46,doubles,red,3-rod,1169.8,1182.43,other 5-rod
+e07,46,doubles,blue,5-rod,1183.37,1188.73,other defence
+e07,46,doubles,red,defence,1189.27,1200.0,stopped
+e08,47,doubles,red,defence,0.03,3.43,other 5-rod
+e08,47,doubles,blue,5-rod,3.6,7.87,other 5-rod
+e08,47,doubles,red,5-rod,7.9,13.3,own 3-rod
+e08,47,doubles,red,3-rod,13.47,16.1,other defence
+e08,47,doubles,blue,defence,16.13,22.57,own 5-rod
+e08,47,doubles,blue,5-rod,22.83,25.03,other 5-rod
+e08,47,doubles,red,5-rod,25.1,30.07,own 3-rod
+e08,47,doubles,red,3-rod,30.37,38.4,goal
+e08,47,doubles,blue,5-rod,48.27,54.2,own 3-rod
+e08,47,doubles,blue,3-rod,54.3,63.77,other 5-rod
+e08,47,doubles,red,5-rod,63.87,68.7,other defence
+e08,47,doubles,blue,defence,69.4,71.73,other 3-rod
+e08,47,doubles,red,3-rod,71.77,85.77,goal
+e08,47,doubles,blue,5-rod,94.6,105.27,own 3-rod
+e08,47,doubles,blue,3-rod,105.53,118.6,goal
+e08,47,doubles,red,5-rod,125.87,126.6,own 3-rod
+e08,47,doubles,red,3-rod,126.73,128.87,other defence
+e08,47,doubles,blue,defence,129.07,138.53,other defence
+e08,47,doubles,red,defence,138.83,150.73,own 3-rod
+e08,47,doubles,red,3-rod,151.3,158.7,other 3-rod
+e08,47,doubles,blue,3-rod,159.4,164.13,other defence
+e08,47,doubles,red,defence,169.17,186.7,other defence
+e08,47,doubles,blue,defence,187.6,196.07,own 5-rod
+e08,47,doubles,blue,5-rod,196.4,202.47,other 5-rod
+e08,47,doubles,red,5-rod,202.53,208.3,own 3-rod
+e08,47,doubles,red,3-rod,208.47,223.37,own defence
+e08,47,doubles,red,defence,224.23,232.13,goal
+e08,47,doubles,blue,5-rod,242.43,246.7,other defence
+e08,47,doubles,red,defence,247.27,262.53,other 5-rod
+e08,47,doubles,blue,5-rod,263.23,264.1,own 3-rod
+e08,47,doubles,blue,3-rod,264.9,275.17,goal
+e08,47,doubles,red,5-rod,282.57,286.0,other 5-rod
+e08,47,doubles,blue,5-rod,286.03,291.03,own 3-rod
+e08,47,doubles,blue,3-rod,291.33,297.67,other 3-rod
+e08,47,doubles,red,3-rod,298.47,311.17,other defence
+e08,47,doubles,blue,defence,311.93,318.27,other 5-rod
+e08,47,doubles,red,5-rod,319.03,329.17,own 3-rod
+e08,47,doubles,red,3-rod,329.3,335.27,other defence
+e08,47,doubles,blue,defence,335.47,336.4,other 3-rod
+e08,47,doubles,red,3-rod,336.43,338.53,goal
+e08,47,doubles,blue,5-rod,350.53,356.13,other 5-rod
+e08,47,doubles,red,5-rod,356.77,362.27,own 3-rod
+e08,47,doubles,red,3-rod,362.6,370.7,goal
+e08,48,doubles,blue,5-rod,428.4,431.47,other 5-rod
+e08,48,doubles,red,5-rod,431.9,435.43,other 5-rod
+e08,48,doubles,blue,5-rod,435.47,439.43,own defence
+e08,48,doubles,blue,defence,440.4,446.67,goal
+e08,48,doubles,red,5-rod,455.37,458.07,other 5-rod
+e08,48,doubles,blue,5-rod,458.13,461.4,other 3-rod
+e08,48,doubles,red,3-rod,462.0,467.53,other 5-rod
+e08,48,doubles,blue,5-rod,468.33,472.4,own 3-rod
+e08,48,doubles,blue,3-rod,472.7,483.17,other 5-rod
+e08,48,doubles,red,5-rod,483.23,488.77,other defence
+e08,48,doubles,blue,defence,489.53,498.37,other defence
+e08,48,doubles,red,defence,499.57,507.8,own 5-rod
+e08,48,doubles,red,5-rod,508.13,516.37,other defence
+e08,48,doubles,blue,defence,517.03,521.9,own 3-rod
+e08,48,doubles,blue,3-rod,522.43,530.47,own defence
+e08,48,doubles,blue,defence,531.1,542.1,other 3-rod
+e08,48,doubles,red,3-rod,542.13,548.93,own 5-rod
+e08,48,doubles,red,5-rod,549.3,549.57,other 3-rod
+e08,48,doubles,blue,3-rod,549.63,554.2,goal
+e08,48,doubles,red,5-rod,563.73,568.8,other 5-rod
+e08,48,doubles,blue,5-rod,568.9,573.77,other defence
+e08,48,doubles,red,defence,574.13,574.37,own 5-rod
+e08,48,doubles,red,5-rod,575.07,580.53,own 3-rod
+e08,48,doubles,red,3-rod,580.7,583.8,other defence
+e08,48,doubles,blue,defence,584.1,594.7,other 5-rod
+e08,48,doubles,red,5-rod,596.03,604.07,own 3-rod
+e08,48,doubles,red,3-rod,604.27,609.27,goal
+e08,48,doubles,blue,5-rod,618.33,621.63,own 3-rod
+e08,48,doubles,blue,3-rod,621.87,632.27,goal
+e08,48,doubles,red,5-rod,641.33,643.73,own 3-rod
+e08,48,doubles,red,3-rod,643.87,646.73,goal
+e08,48,doubles,blue,5-rod,716.4,718.77,stopped
+e08,48,doubles,blue,5-rod,725.27,729.63,own defence
+e08,48,doubles,blue,defence,730.57,738.43,own 3-rod
+e08,48,doubles,blue,3-rod,738.7,748.2,other defence
+e08,48,doubles,red,defence,748.43,754.77,own 3-rod
+e08,48,doubles,red,3-rod,755.9,759.2,goal
+e08,49,doubles,red,5-rod,884.57,888.33,goal
+e08,49,doubles,blue,5-rod,895.4,897.8,other 5-rod
+e08,49,doubles,red,5-rod,897.87,901.27,own 3-rod
+e08,49,doubles,red,3-rod,901.4,909.23,goal
+e08,49,doubles,blue,5-rod,918.27,922.33,other 5-rod
+e08,49,doubles,red,5-rod,922.37,930.27,other 5-rod
+e08,49,doubles,blue,5-rod,930.33,931.07,other 5-rod
+e08,49,doubles,red,5-rod,931.17,934.23,other defence
+e08,49,doubles,blue,defence,935.17,947.9,other 3-rod
+e08,49,doubles,red,3-rod,947.93,954.1,goal
+e08,49,doubles,blue,5-rod,1003.9,1007.77,other 5-rod
+e08,49,doubles,red,5-rod,1007.87,1013.7,own 3-rod
+e08,49,doubles,red,3-rod,1013.9,1018.2,goal
+e08,49,doubles,red,5-rod,1026.47,1032.93,other 5-rod
+e08,49,doubles,blue,5-rod,1032.97,1038.73,other 3-rod
+e08,49,doubles,red,3-rod,1039.23,1043.6,other defence
+e08,49,doubles,blue,defence,1043.7,1052.33,other 3-rod
+e08,49,doubles,red,3-rod,1052.43,1052.43,goal
+e08,50,doubles,red,5-rod,1110.57,1118.47,own 3-rod
+e08,50,doubles,red,3-rod,1118.8,1120.6,goal
+e08,50,doubles,blue,5-rod,1129.73,1130.77,other 5-rod
+e08,50,doubles,red,5-rod,1130.8,1136.47,own 3-rod
+e08,50,doubles,red,3-rod,1136.7,1139.37,other defence
+e08,50,doubles,blue,defence,1139.93,1144.4,other 5-rod
+e08,50,doubles,red,5-rod,1144.9,1147.5,own 3-rod
+e08,50,doubles,red,3-rod,1147.73,1153.8,own 5-rod
+e08,50,doubles,red,5-rod,1154.7,1155.97,other defence
+e08,50,doubles,blue,defence,1156.77,1171.8,other 3-rod
+e08,50,doubles,red,3-rod,1175.07,1180.67,goal
+e08,50,doubles,blue,5-rod,1194.9,1198.57,stopped
+e09,51,doubles,blue,defence,0.47,1.4,other 3-rod
+e09,51,doubles,red,3-rod,2.4,8.97,goal
+e09,51,doubles,blue,5-rod,17.67,20.23,other 5-rod
+e09,51,doubles,red,5-rod,20.27,20.8,other 3-rod
+e09,51,doubles,blue,3-rod,20.93,32.1,other 5-rod
+e09,51,doubles,red,5-rod,32.93,38.67,other 5-rod
+e09,51,doubles,blue,5-rod,38.73,41.43,own 3-rod
+e09,51,doubles,blue,3-rod,42.2,47.5,other defence
+e09,51,doubles,red,defence,47.9,60.1,own 3-rod
+e09,51,doubles,red,3-rod,60.63,67.0,other defence
+e09,51,doubles,blue,defence,68.1,74.2,own 3-rod
+e09,51,doubles,blue,3-rod,74.8,80.8,goal
+e09,51,doubles,red,5-rod,88.33,91.97,other 5-rod
+e09,51,doubles,blue,5-rod,92.07,102.33,other 5-rod
+e09,51,doubles,red,5-rod,102.37,102.97,other 3-rod
+e09,51,doubles,blue,3-rod,103.1,109.9,own 5-rod
+e09,51,doubles,blue,5-rod,110.77,112.27,own 3-rod
+e09,51,doubles,blue,3-rod,112.37,123.43,own defence
+e09,51,doubles,blue,defence,124.47,124.77,other defence
+e09,51,doubles,red,defence,124.77,124.77,goal
+e09,51,doubles,red,5-rod,139.43,141.87,own 3-rod
+e09,51,doubles,red,3-rod,142.0,152.8,goal
+e09,51,doubles,blue,5-rod,160.97,166.83,other 5-rod
+e09,51,doubles,red,5-rod,168.27,171.53,own 3-rod
+e09,51,doubles,red,3-rod,171.73,178.53,other defence
+e09,51,doubles,blue,defence,179.13,187.53,other defence
+e09,51,doubles,red,defence,187.97,201.5,other defence
+e09,51,doubles,blue,defence,202.67,211.37,other 3-rod
+e09,51,doubles,red,3-rod,211.97,218.2,other defence
+e09,51,doubles,blue,defence,218.33,239.27,own 5-rod
+e09,51,doubles,blue,5-rod,239.5,244.73,own 3-rod
+e09,51,doubles,blue,3-rod,245.17,254.53,goal
+e09,51,doubles,red,5-rod,295.6,299.37,other defence
+e09,51,doubles,blue,defence,300.67,311.03,other 5-rod
+e09,51,doubles,red,5-rod,313.63,313.97,other defence
+e09,51,doubles,blue,defence,314.4,323.3,other defence
+e09,51,doubles,red,defence,323.73,331.63,own 5-rod
+e09,51,doubles,red,5-rod,331.97,335.97,own defence
+e09,51,doubles,red,defence,336.0,336.23,own 5-rod
+e09,51,doubles,red,5-rod,336.27,337.03,other defence
+e09,51,doubles,blue,defence,337.73,340.7,other defence
+e09,51,doubles,red,defence,341.07,358.8,other defence
+e09,51,doubles,blue,defence,359.13,378.8,own 3-rod
+e09,51,doubles,blue,3-rod,379.03,379.4,other defence
+e09,51,doubles,red,defence,379.5,396.07,other 5-rod
+e09,51,doubles,blue,5-rod,396.33,397.3,other 5-rod
+e09,51,doubles,red,5-rod,397.37,398.2,own defence
+e09,51,doubles,red,defence,400.9,408.33,own 5-rod
+e09,51,doubles,red,5-rod,409.5,414.97,other defence
+e09,51,doubles,blue,defence,415.93,416.77,other 3-rod
+e09,51,doubles,red,3-rod,417.27,468.57,other 3-rod
+e09,51,doubles,blue,3-rod,469.43,474.9,other defence
+e09,51,doubles,red,defence,475.1,490.6,goal
+e10,52,doubles,red,5-rod,389.73,391.43,own 3-rod
+e10,52,doubles,red,3-rod,391.6,394.87,goal
+e10,52,doubles,blue,5-rod,405.93,407.33,own 3-rod
+e10,52,doubles,blue,3-rod,407.43,415.7,other defence
+e10,52,doubles,red,defence,415.8,425.63,other defence
+e10,52,doubles,blue,defence,425.93,430.1,other 3-rod
+e10,52,doubles,red,3-rod,431.4,432.33,other 5-rod
+e10,52,doubles,blue,5-rod,433.9,434.33,stopped
+e10,52,doubles,red,5-rod,436.67,442.63,other defence
+e10,52,doubles,blue,defence,443.07,445.5,own 3-rod
+e10,52,doubles,blue,3-rod,445.7,454.87,own 5-rod
+e10,52,doubles,blue,5-rod,455.6,461.07,own 3-rod
+e10,52,doubles,blue,3-rod,461.23,476.1,other defence
+e10,52,doubles,red,defence,478.63,482.8,other 3-rod
+e10,52,doubles,blue,3-rod,482.87,483.13,other defence
+e10,52,doubles,red,defence,484.3,490.77,own 5-rod
+e10,52,doubles,red,5-rod,491.17,494.3,other defence
+e10,52,doubles,blue,defence,495.07,499.47,own 5-rod
+e10,52,doubles,blue,5-rod,499.93,501.77,other 5-rod
+e10,52,doubles,red,5-rod,501.83,506.97,other 5-rod
+e10,52,doubles,blue,5-rod,507.0,507.3,other 5-rod
+e10,52,doubles,red,5-rod,507.37,512.53,own 3-rod
+e10,52,doubles,red,3-rod,512.63,522.4,other defence
+e10,52,doubles,blue,defence,522.9,532.93,other 5-rod
+e10,52,doubles,red,5-rod,533.83,534.23,other 5-rod
+e10,52,doubles,blue,5-rod,534.3,536.33,other 5-rod
+e10,52,doubles,red,5-rod,536.4,541.97,own 3-rod
+e10,52,doubles,red,3-rod,542.13,549.0,goal
+e10,52,doubles,blue,5-rod,560.47,560.47,other defence
+e10,52,doubles,red,defence,561.5,566.03,own 3-rod
+e10,52,doubles,red,3-rod,566.4,567.27,other defence
+e10,52,doubles,blue,defence,567.43,579.63,other 3-rod
+e10,52,doubles,red,3-rod,579.77,588.67,own defence
+e10,52,doubles,red,defence,590.6,592.87,other 5-rod
+e10,52,doubles,blue,5-rod,594.33,600.97,own 3-rod
+e10,52,doubles,blue,3-rod,601.13,608.6,goal
+e10,52,doubles,red,5-rod,615.57,619.47,own 3-rod
+e10,52,doubles,red,3-rod,619.7,629.43,goal
+e10,52,doubles,blue,5-rod,636.6,641.23,other defence
+e10,52,doubles,red,defence,641.83,648.1,own 3-rod
+e10,52,doubles,red,3-rod,648.4,652.23,other 5-rod
+e10,52,doubles,blue,5-rod,652.33,654.03,other 3-rod
+e10,52,doubles,red,3-rod,654.1,659.07,other 5-rod
+e10,52,doubles,blue,5-rod,659.6,665.0,other 5-rod
+e10,52,doubles,red,5-rod,665.07,672.77,other 5-rod
+e10,52,doubles,blue,5-rod,672.8,678.43,other 5-rod
+e10,52,doubles,red,5-rod,678.47,681.27,other 5-rod
+e10,52,doubles,blue,5-rod,682.07,687.93,own 3-rod
+e10,52,doubles,blue,3-rod,688.17,698.73,goal
+e10,52,doubles,red,5-rod,704.9,710.13,goal
+e10,53,doubles,blue,5-rod,743.2,743.2,other defence
+e10,53,doubles,red,defence,743.77,744.1,other 5-rod
+e10,53,doubles,blue,5-rod,747.2,749.2,own 3-rod
+e10,53,doubles,blue,3-rod,749.3,757.3,other defence
+e10,53,doubles,red,defence,757.47,760.3,other defence
+e10,53,doubles,blue,defence,760.9,763.43,own 5-rod
+e10,53,doubles,blue,5-rod,764.73,766.87,own 3-rod
+e10,53,doubles,blue,3-rod,766.97,770.47,other 5-rod
+e10,53,doubles,red,5-rod,772.37,778.0,own 3-rod
+e10,53,doubles,red,3-rod,778.1,784.9,goal
+e10,53,doubles,blue,5-rod,791.5,793.5,own 3-rod
+e10,53,doubles,blue,3-rod,793.63,807.43,other defence
+e10,53,doubles,red,defence,807.6,814.47,other defence
+e10,53,doubles,blue,defence,815.0,831.13,own 3-rod
+e10,53,doubles,blue,3-rod,832.53,845.47,goal
+e10,53,doubles,red,5-rod,853.13,855.8,other defence
+e10,53,doubles,blue,defence,856.17,859.9,own 3-rod
+e10,53,doubles,blue,3-rod,860.23,873.0,other defence
+e10,53,doubles,red,defence,873.07,883.1,other defence
+e10,53,doubles,blue,defence,883.83,886.87,other 3-rod
+e10,53,doubles,red,3-rod,886.9,900.0,goal
+e10,53,doubles,blue,5-rod,905.43,911.3,other 5-rod
+e10,53,doubles,red,5-rod,911.47,916.67,own 3-rod
+e10,53,doubles,red,3-rod,916.9,933.33,goal
+e10,53,doubles,blue,5-rod,942.73,947.23,own 3-rod
+e10,53,doubles,blue,3-rod,947.3,956.23,goal
+e10,53,doubles,red,5-rod,965.07,967.1,other defence
+e10,53,doubles,blue,defence,967.57,973.33,own 5-rod
+e10,53,doubles,blue,5-rod,973.8,976.93,own 3-rod
+e10,53,doubles,blue,3-rod,977.07,988.93,other defence
+e10,53,doubles,red,defence,989.0,996.63,own 3-rod
+e10,53,doubles,red,3-rod,996.97,1015.47,other defence
+e10,53,doubles,blue,defence,1015.5,1018.57,goal
+e10,53,doubles,red,5-rod,1027.3,1030.5,other 5-rod
+e10,53,doubles,blue,5-rod,1030.57,1041.47,other defence
+e10,53,doubles,red,defence,1042.23,1060.4,other defence
+e10,53,doubles,blue,defence,1060.93,1064.9,other 3-rod
+e10,53,doubles,red,3-rod,1065.97,1078.87,goal
+e10,53,doubles,blue,5-rod,1087.47,1091.43,other 5-rod
+e10,53,doubles,red,5-rod,1091.5,1098.73,other 5-rod
+e10,53,doubles,blue,5-rod,1098.77,1103.07,other 5-rod
+e10,53,doubles,red,5-rod,1103.13,1112.57,other 5-rod
+e10,53,doubles,blue,5-rod,1112.6,1122.27,other 5-rod
+e10,53,doubles,red,5-rod,1122.3,1130.17,own 3-rod
+e10,53,doubles,red,3-rod,1130.3,1139.9,goal
+e11,54,doubles,blue,3-rod,0.03,7.2,other 3-rod
+e11,54,doubles,red,3-rod,8.17,20.03,goal
+e11,54,doubles,blue,5-rod,28.1,30.63,other defence
+e11,54,doubles,red,defence,31.2,36.4,goal
+e11,54,doubles,blue,5-rod,45.6,48.23,other 5-rod
+e11,54,doubles,red,5-rod,48.27,60.1,other defence
+e11,54,doubles,blue,defence,61.1,65.0,own 5-rod
+e11,54,doubles,blue,5-rod,66.07,70.23,own 3-rod
+e11,54,doubles,blue,3-rod,70.57,75.3,other defence
+e11,54,doubles,red,defence,75.33,79.43,own 5-rod
+e11,54,doubles,red,5-rod,79.93,84.03,other 5-rod
+e11,54,doubles,blue,5-rod,84.07,90.93,other 5-rod
+e11,54,doubles,red,5-rod,91.0,97.6,own 3-rod
+e11,54,doubles,red,3-rod,97.8,110.23,other defence
+e11,54,doubles,blue,defence,110.27,111.27,other 3-rod
+e11,54,doubles,red,3-rod,111.3,124.63,other defence
+e11,54,doubles,blue,defence,125.6,127.6,own 5-rod
+e11,54,doubles,blue,5-rod,128.57,133.8,own 3-rod
+e11,54,doubles,blue,3-rod,133.97,138.47,goal
+e11,54,doubles,red,5-rod,147.97,153.6,other 5-rod
+e11,54,doubles,blue,5-rod,153.63,159.07,other defence
+e11,54,doubles,red,defence,159.33,165.83,own 5-rod
+e11,54,doubles,red,5-rod,166.47,170.13,own 3-rod
+e11,54,doubles,red,3-rod,170.27,170.57,other defence
+e11,54,doubles,blue,defence,170.67,184.03,own 3-rod
+e11,54,doubles,blue,3-rod,184.47,185.1,other 5-rod
+e11,54,doubles,red,5-rod,185.2,198.8,other 5-rod
+e11,54,doubles,blue,5-rod,198.83,206.4,own 3-rod
+e11,54,doubles,blue,3-rod,206.67,216.17,goal
+e11,54,doubles,red,5-rod,226.8,232.87,own 3-rod
+e11,54,doubles,red,3-rod,234.03,245.43,goal
+e11,54,doubles,blue,5-rod,252.4,257.47,other 5-rod
+e11,54,doubles,red,5-rod,257.5,262.0,other defence
+e11,54,doubles,blue,defence,263.1,263.93,goal against
+e11,54,doubles,blue,5-rod,269.27,278.37,other 5-rod
+e11,54,doubles,red,5-rod,278.4,279.0,other 3-rod
+e11,54,doubles,blue,3-rod,279.13,292.93,other defence
+e11,54,doubles,red,defence,294.63,299.6,other defence
+e11,54,doubles,blue,defence,299.9,300.3,other 3-rod
+e11,54,doubles,red,3-rod,300.37,316.5,other defence
+e11,54,doubles,blue,defence,317.4,328.77,other 3-rod
+e11,54,doubles,red,3-rod,329.73,340.47,other defence
+e11,54,doubles,blue,defence,340.6,347.57,own 5-rod
+e11,54,doubles,blue,5-rod,348.8,349.83,other 5-rod
+e11,54,doubles,red,5-rod,350.07,358.17,other defence
+e11,54,doubles,blue,defence,358.8,386.87,goal
+e11,54,doubles,red,5-rod,396.8,400.03,own 3-rod
+e11,54,doubles,red,3-rod,400.23,420.37,other defence
+e11,54,doubles,blue,defence,420.43,433.23,other 5-rod
+e11,54,doubles,red,5-rod,433.9,441.6,other defence
+e11,54,doubles,blue,defence,442.53,448.13,own 3-rod
+e11,54,doubles,blue,3-rod,448.47,465.0,goal
+e11,55,doubles,blue,defence,594.5,601.07,other defence
+e11,55,doubles,red,defence,602.17,609.4,own 5-rod
+e11,55,doubles,red,5-rod,609.97,611.93,own 3-rod
+e11,55,doubles,red,3-rod,612.03,638.63,goal
+e11,55,doubles,blue,5-rod,648.23,652.1,other defence
+e11,55,doubles,red,defence,652.73,668.93,own 5-rod
+e11,55,doubles,red,5-rod,670.03,670.63,other 3-rod
+e11,55,doubles,blue,3-rod,670.73,682.03,goal
+e11,55,doubles,red,5-rod,691.07,695.73,own defence
+e11,55,doubles,red,defence,697.2,702.23,own 5-rod
+e11,55,doubles,red,5-rod,702.8,714.3,own 3-rod
+e11,55,doubles,red,3-rod,714.57,729.67,goal
+e11,55,doubles,blue,5-rod,737.8,748.73,own 3-rod
+e11,55,doubles,blue,3-rod,748.8,759.3,own 5-rod
+e11,55,doubles,blue,5-rod,760.57,761.13,stopped
+e11,55,doubles,blue,5-rod,763.47,764.67,other defence
+e11,55,doubles,red,defence,765.63,779.3,other 5-rod
+e11,55,doubles,blue,5-rod,779.53,779.8,own defence
+e11,55,doubles,blue,defence,780.3,785.9,own 3-rod
+e11,55,doubles,blue,3-rod,786.0,796.1,other defence
+e11,55,doubles,red,defence,797.1,808.6,other defence
+e11,55,doubles,blue,defence,809.9,844.63,other 5-rod
+e11,55,doubles,red,5-rod,844.77,851.47,other defence
+e11,55,doubles,blue,defence,852.23,853.67,other 5-rod
+e11,55,doubles,red,5-rod,854.93,864.4,own 3-rod
+e11,55,doubles,red,3-rod,864.57,873.13,goal
+e11,55,doubles,blue,5-rod,878.13,890.27,other 5-rod
+e11,55,doubles,red,5-rod,890.33,907.63,other defence
+e11,55,doubles,blue,defence,908.0,915.93,own 3-rod
+e11,55,doubles,blue,3-rod,916.27,917.73,other 5-rod
+e11,55,doubles,red,5-rod,918.6,931.63,own 3-rod
+e11,55,doubles,red,3-rod,931.93,947.43,goal
+e11,55,doubles,blue,5-rod,954.93,954.93,stopped
+e11,55,doubles,blue,5-rod,983.4,987.67,own 3-rod
+e11,55,doubles,blue,3-rod,987.83,994.23,goal
+e11,55,doubles,red,5-rod,1002.63,1007.57,other defence
+e11,55,doubles,blue,defence,1008.4,1012.97,goal
+e11,55,doubles,red,5-rod,1022.37,1024.9,own defence
+e11,55,doubles,red,defence,1026.43,1027.13,other 3-rod
+e11,55,doubles,blue,3-rod,1028.5,1029.13,goal
+e11,55,doubles,red,5-rod,1074.0,1077.63,other 5-rod
+e11,55,doubles,blue,5-rod,1077.67,1082.3,own 3-rod
+e11,55,doubles,blue,3-rod,1082.47,1092.3,other defence
+e11,55,doubles,red,defence,1092.57,1100.57,other 5-rod
+e11,55,doubles,blue,5-rod,1100.8,1107.17,other 5-rod
+e11,55,doubles,red,5-rod,1107.2,1111.07,own 3-rod
+e11,55,doubles,red,3-rod,1111.2,1119.57,other defence
+e11,55,doubles,blue,defence,1119.6,1126.1,goal
+e11,56,doubles,blue,5-rod,1172.0,1181.3,own 3-rod
+e11,56,doubles,blue,3-rod,1182.03,1190.83,goal
+e11,56,doubles,red,5-rod,1198.83,1200.0,stopped
+e12,57,doubles,red,5-rod,0.03,3.27,other defence
+e12,57,doubles,blue,defence,3.83,9.77,own 5-rod
+e12,57,doubles,blue,5-rod,10.6,15.77,own 3-rod
+e12,57,doubles,blue,3-rod,15.93,27.3,other 3-rod
+e12,57,doubles,red,3-rod,28.47,35.43,goal
+e12,57,doubles,blue,5-rod,44.9,51.1,own 3-rod
+e12,57,doubles,blue,3-rod,51.17,61.3,goal
+e12,57,doubles,red,5-rod,71.13,76.63,other defence
+e12,57,doubles,blue,defence,77.33,97.1,other defence
+e12,57,doubles,red,defence,97.93,109.0,other 3-rod
+e12,57,doubles,blue,3-rod,109.63,121.73,own 5-rod
+e12,57,doubles,blue,5-rod,122.8,132.33,other 5-rod
+e12,57,doubles,red,5-rod,132.43,139.4,own 3-rod
+e12,57,doubles,red,3-rod,139.6,157.93,goal
+e12,57,doubles,blue,5-rod,167.4,168.8,own 3-rod
+e12,57,doubles,blue,3-rod,169.07,182.03,other defence
+e12,57,doubles,red,defence,182.33,189.77,other defence
+e12,57,doubles,blue,defence,190.0,206.77,own 3-rod
+e12,57,doubles,blue,3-rod,207.67,217.67,goal
+e12,57,doubles,red,5-rod,225.2,233.63,own 3-rod
+e12,57,doubles,red,3-rod,233.77,241.2,goal
+e12,57,doubles,blue,5-rod,249.27,251.43,other defence
+e12,57,doubles,red,defence,252.37,263.8,other 5-rod
+e12,57,doubles,blue,5-rod,264.1,269.73,other 5-rod
+e12,57,doubles,red,5-rod,269.8,270.0,other 5-rod
+e12,57,doubles,blue,5-rod,270.1,273.3,other 5-rod
+e12,57,doubles,red,5-rod,273.33,277.83,other 5-rod
+e12,57,doubles,blue,5-rod,277.9,284.63,other defence
+e12,57,doubles,red,defence,285.47,286.03,other 3-rod
+e12,57,doubles,blue,3-rod,287.17,290.9,stopped
+e12,57,doubles,blue,3-rod,312.97,326.0,goal
+e12,57,doubles,red,5-rod,333.2,335.8,other defence
+e12,57,doubles,blue,defence,336.8,340.4,other 3-rod
+e12,57,doubles,red,3-rod,342.27,359.97,goal
+e12,57,doubles,blue,5-rod,366.5,366.5,stopped
+e12,57,doubles,blue,5-rod,370.1,371.47,other 5-rod
+e12,57,doubles,red,5-rod,371.53,376.93,other 3-rod
+e12,57,doubles,blue,3-rod,377.9,389.43,other defence
+e12,57,doubles,red,defence,392.77,408.7,own 3-rod
+e12,57,doubles,red,3-rod,408.83,424.83,goal
+e12,57,doubles,blue,5-rod,430.17,430.17,stopped
+e12,57,doubles,blue,5-rod,434.43,438.13,own 3-rod
+e12,57,doubles,blue,3-rod,438.3,448.93,goal
+e12,57,doubles,red,5-rod,457.9,462.63,other 5-rod
+e12,57,doubles,blue,5-rod,462.7,466.6,own 3-rod
+e12,57,doubles,blue,3-rod,466.77,478.8,goal
+e12,57,doubles,red,5-rod,486.13,491.5,own 3-rod
+e12,57,doubles,red,3-rod,491.67,505.97,other defence
+e12,57,doubles,blue,defence,506.0,506.6,other 3-rod
+e12,57,doubles,red,3-rod,506.67,515.53,goal
+e12,57,doubles,blue,5-rod,525.43,527.47,own 3-rod
+e12,57,doubles,blue,3-rod,527.67,535.9,stopped
+e12,57,doubles,red,5-rod,578.57,582.3,own 3-rod
+e12,57,doubles,red,3-rod,582.37,595.13,other defence
+e12,57,doubles,blue,defence,595.33,598.7,other 5-rod
+e12,57,doubles,red,5-rod,598.83,612.07,own 3-rod
+e12,57,doubles,red,3-rod,612.23,641.53,goal
