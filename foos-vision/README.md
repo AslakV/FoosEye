@@ -35,7 +35,8 @@ Use links only for your own videos, or if the owner allows it.
 
 ## What goes out
 
-The picture that goes out is 1 second behind (Settings, "Delay"), so that shots and goals are known in time for the graphics.
+The picture that goes out is 1 second behind (Settings, "Delay"), so that shots are known in time for the graphics. A video file is measured 6.5 seconds before it is shown,
+because many goals are certain only when the ball is served again. So the start takes some seconds longer, but then every goal has its banner and replay in time.
 
 | Output | How |
 |---|---|
@@ -51,14 +52,15 @@ There is no sound in any of them. Take the sound from the camera or a microphone
 
 **Live** is the picture that goes out, with a switch for every graphic. A switch works at once, also while you are on air:
 scoreboard, possession clock, line behind the ball, ball speed, type of shot, way of the shot, goal banner, replay after a goal,
-where the ball is going, rod with the ball, open goal, small table from above, figures and logo. Buttons show a replay of the last shot
+where the ball is going, rod with the ball, open goal, open ways of the 5-rod, small table from above, figures and logo. Buttons show a replay of the last shot
 or the last 8 seconds, and cards with the statistics or a map of the goals. Names and points can be typed or corrected.
-The replay after a goal starts by itself. If the ball is played again before it is over, it goes straight to the shot and then back to the game.
+The replay after a goal starts by itself, 2 seconds after the goal. In a video file it is made to fit before the ball is played again. Live, if the ball is played again before
+it is over, it goes straight to the shot and then back to the game. Switching "Replay after a goal" off ends a running replay. "Replay the last shot" shows the last goal at any time later.
 
 **Analytics** is only for you and is never sent out. It has the same switches as Live, but remembers its own. It shows the rod that has
-the ball right now with its numbers, and the open part of the goal when that is a 3-rod. **Point at any rod** to see its numbers, click to keep it there.
+the ball right now with its numbers, the open part of the goal when that is a 3-rod, and the open ways for a pass when it is a 5-rod. **Point at any rod** to see its numbers, click to keep it there.
 Beside it: both teams, all rods, what every rod earned ([What the rods earned](#what-the-rods-earned)),
-where the goals went in, and what is known about the goalies and shooters. Count this game, this match or everything.
+where the goals went in, and what is known about the players: goalies, shooters, and both sides of the 5-rods. Count this game, this match or everything.
 
 **Loading** is shown in the picture box: which step (get the video, find the table, start), how far it is, and for a link how much is loaded and how long it still takes.
 
@@ -84,7 +86,7 @@ possession as a clip in slow motion, for one team or both, go picture by picture
 "What stood out" says for each team what went well and what to work on. It only says something when it happened often enough.
 Keys: space = play, arrows = 2 seconds, `,` and `.` = one picture.
 
-**Settings**: quality of the saved video, folder, size and delay of the outgoing picture, replay speed, camera.
+**Settings**: quality of the saved video, what to do with skipped pictures, folder, size and delay of the outgoing picture, replay speed, camera.
 
 ## Saved games
 
@@ -101,13 +103,32 @@ A `.foos` file is an ordinary zip file. Rename it to `.zip` to look inside:
 | `stats.json`, `report.txt` | numbers for every rod, both teams and every game, and every ball: who had it, how long, where it went |
 | `table.json` | where the camera is and the measures of the table, to go from metres to picture points and back |
 | `possessions.npz` | every time a 3-rod had the ball, for the goalie and shooter analysis |
+| `holds.npz` | every time a 5-rod had the ball, for the 5-rod analysis (`foos.fiverod.load`). Not in games that were saved before this was added |
 | `notes.json`, `about.json` | clips and your notes; names, day, result |
 
-All times are seconds from the first picture of the video. (Only `possessions.npz` counts from the start of the recording; `possessions_begin_at` in
+All times are seconds from the first picture of the video. (Only `possessions.npz` and `holds.npz` count from the start of the recording; `possessions_begin_at` in
 `about.json` is the difference.) The video is in there on purpose: numbers alone can only teach a later model what
 FoosEye already sees. With the pictures you can also train it to see better.
 
 An hour of 720p is about 0.5 GB with "Normal". Choose "Best" if you want to train with the pictures later (about twice as big).
+
+**What a file holds** is told by `format` in `about.json`: `1` is a game from before the evening of 28 December 2026. `2` has more: the version of FoosEye that measured
+it (`program`), the link and the place in the original video where it begins (`link` or `file`, `begins_at`), and the pauses. Newer versions open older files.
+
+**Skipped pictures** (Settings). If the computer cannot keep up with a video or a camera, up to four pictures are skipped for every one that is measured.
+They are in the saved video, so nothing is lost:
+
+- *Measure after the match* (at first): the saved game is measured again with every picture, in the background, as soon as no camera and no video is running.
+- *Never skip*: a video file is played slower instead. A camera cannot wait, so its games are measured again afterwards.
+- *Leave them out*: it stays as it is.
+
+**Measure again** (button under Games, or `python fooseye.py games again FILE`) does the same for any game, also an old one: it gets every picture and everything that FoosEye has
+learned since. Your notes, title and names stay. The numbers of the first time are kept in the file, in the folder `before`; `games again FILE --back` takes them again.
+A goal that was found only the first time is taken over if the score says that it is missing (`first_time` in `events.json`). On an ordinary laptop it takes less time than the match did.
+
+**Pauses.** From a goal until the next kick-off is played, while the ball is off the table, lies ready, or everybody has let go of the rods, nothing is played. These numbers are
+kept, because it is good to know how long a break took, but they are marked: `pauses` in `about.json`, `playing` in `track.npz` (1 = in play), `pause` at an event, `in_play` in `track.csv`.
+The statistics leave them out: a ball that somebody puts down for the kick-off is no loose ball, and a rod does not have the ball during a time-out.
 
 **Taking a game apart** (button in the review, or on the command line):
 
@@ -133,6 +154,7 @@ with them. In Python:
     python fooseye.py games show FILE                        the report. --json for all numbers
     python fooseye.py games export FILE --video --clips      take it apart
     python fooseye.py games render FILE out.mp4              the whole game as a video with graphics
+    python fooseye.py games again FILE ...                   measure every picture again. --back: take the first numbers again
     python fooseye.py fetch LINK                             only save the video behind a link
     python fooseye.py value                                  what is the ball worth on each rod? With saved games behind it: in your own games
     python fooseye.py cameras                                which cameras are there?
@@ -143,7 +165,7 @@ with them. In Python:
     python run.py                                   live from the first camera
     python run.py match.mp4 --start 600 --seconds 120 --save out.mp4
 
-Keys in that window: `q` quit, `p` pause, `c` find the table again, `r` show the rod statistics so far, `g` another goalie has taken over, `s` another shooter has taken over.
+Keys in that window: `q` quit, `p` pause, `c` find the table again, `r` show the rod statistics so far, `g` another goalie has taken over, `s` another shooter has taken over (he also has the 5-rod).
 
 ## Reports
 
@@ -158,6 +180,10 @@ Keys in that window: `q` quit, `p` pause, `c` find the table again, `r` show the
 | `..._summary.txt` / `.json` | all matches together, and the practice in between |
 | `..._goalie_red_1.txt` / `.png` / `.json` | habits and scores of a goalie and what to shoot at, see "Reading the goalie" |
 | `..._shooter_blue_1.txt` / `.png` / `.json` | where the shots of a 3-rod went, why they failed, and how well the shooter reads the goalie, see "Reading the shooter" |
+| `..._5-rod_defence_red_1.txt` / `.png` / `.json` | where a player leaves the ways open when he defends with his 5-rod, see "Reading the 5-rod" |
+| `..._5-rod_offence_blue_1.txt` / `.png` / `.json` | where his passes and shots from the 5-rod went, and why they failed |
+| `..._passes.csv` | one line for every pass and shot of the 5-rods |
+| `..._holds.npz` | every hold of the 5-rods (`foos.fiverod.load`) |
 | `..._shots.csv` | one line for every shot of the 3-rods: when, where, goal or why not, and which spot was the best at that moment |
 | `..._possessions.npz` | where ball and defenders were in every possession of the 3-rods, so that all of this can be worked out again without the video (`foos.goalie.load`) |
 | `..._events.csv` / `.json` | every shot, pass, goal, catch and stop (`.json` also has the way of the ball in metres) |
@@ -412,8 +438,61 @@ What was measured (562 shots by 24 players, 247 goals; about 70 balls that only 
 Limits: the spot of a stopped shot is known to about 1.5 cm, so neighbours can be mixed up. The reason of a single shot is often wrong
 (a figure stood within 3 cm of the ball in 73 % of the stopped shots, 54 % would be luck). Only the totals are useful.
 
-Everything from the five videos is kept in `analysis/`: the three documents with graphs, `balls.csv` (every ball: who had it, how long, where it went), a report, picture and `.json` for 21 goalies and 15 shooters, `goalies/scores.csv`,
-`shooters/shooters.csv`, `shooters/shots.csv` and `possessions.npz` (868 possessions).
+Everything from the five videos is kept in `analysis/`: the four documents with graphs, `balls.csv` (every ball: who had it, how long, where it went), a report, picture and `.json` for 21 goalies and 15 shooters, `goalies/scores.csv`,
+`shooters/shooters.csv`, `shooters/shots.csv` and `possessions.npz` (868 possessions). For the 5-rods: `fiverod_defenders/`, `passers/` (with `passes.csv`) and `holds.npz`.
+
+## Reading the 5-rod
+
+The same for the 5-rods, both sides. `foos/fiverod.py` is the defence: which ways past his 5-rod does a player leave open?
+`foos/passer.py` is the offence: where do the passes go, why do they fail, and the shots at goal from the 5-rod.
+Everything is seen from the side wall that is nearest to the ball. There are three ways: **wall** (4 cm from the side wall), **lane** (11 cm) and **inside** (19 cm).
+
+**Live** (switch "Open ways", in Live and in Analytics): three strips on the field between the 5-rods. The fuller, the more often this way was open by the time a pass
+could get there, when it looked like this (green from 75 %). At first it shows what players usually do, and with every hold this player himself counts more (half after 40).
+**Take it as a hint**: a way opens and closes in about 0.2 s, and in the real passes the best way of the forecast was not caught more often.
+
+| Defence | What it says |
+|---|---|
+| scores | coverage, hard to read, total. Race and adaption are told in words, because nobody clearly shows them yet |
+| what was stopped | passes against him, for each way, compared with the usual 37 % |
+| how often is each way open, and when | with the range that chance leaves; `*` = more than chance |
+| where does the outer man stand | on the wall, between, on the lane, far from the wall. He can never close wall and lane together |
+| what to look for, how easy to read | as for the goalies, always tested on holds that were not used for learning |
+
+| Offence | What it says |
+|---|---|
+| what becomes of the passes | caught, stopped by the 5-rod, or past it but not caught, with the usual share beside it |
+| which ways, and why do they fail | *already closed* at the decision, *closed too soon* (before the hit), *the 5-rod got there*, *looked open*; after the 5-rod: *own 3-rod not there* or *did not hold it* |
+| shots at goal | from the passing place through the lane, and from further in |
+| does he read the 5-rod | how much more often the chosen ways are open than any way |
+| what can a defender learn | waiting time, where the last run starts, wall or lane, repeated ways, and whether the own 3-rod gives the lane pass away |
+
+In doubles the player with the 3-rod also has the 5-rod, so a sheet changes together with the shooter (key `s`).
+
+All graphs, a sheet for every player and all numbers: **[analysis/fiverod-analysis.md](analysis/fiverod-analysis.md)**
+
+![The four places of the outer man](analysis/pictures/f_ways.png)
+
+![Where the passes went and why they failed](analysis/pictures/f_ends.png)
+
+![Caught passes when the way was open or closed](analysis/pictures/f_hole.png)
+
+What was measured (five videos, 972 holds, 671 passes, 65 shots at goal):
+
+| What | Result |
+|---|---|
+| Passes | caught 47 %, stopped by the other 5-rod 37 %, past it but not caught 16 % |
+| Wall / lane / inside / middle | caught 49 / 48 / 49 / 26 % |
+| Way open at the decision / closed then | caught 49 / 47 %. At the hit: 56 / 38 %. When the ball gets there: 64 / 25 % |
+| How long is a way open? | 0.23 s in the middle. From the decision until the ball is past the 5-rod: about 0.7 s |
+| Wall or lane, 0.2 s before the hit | cannot be told from the ball and the own 3-rod (52 % right, a coin gives 50 %) |
+| Do players differ in caught or stopped passes? | not more than luck |
+| Scores, the same player in two halves | coverage 0.56, hard to read 0.06, total 0.26: only coverage tells something about the player yet |
+| Shots at goal | 13 of 65 went in. Worth about as much as a pass |
+| Two new videos, nothing changed for them | caught 45 %, stopped 40 % of 73 passes. When the forecast said over 80 %, it was open 91 % of the time |
+
+What players usually do is in `foos/usual5.npz`: 12,000 moments of all holds. To make it again with more videos:
+`python -c "from foos.fiverod import gather, load; gather([r[0] for r in load('analysis/holds.npz')])"`.
 
 ## What the rods earned
 
@@ -471,7 +550,7 @@ All tables, what is worth training, and every match: **[analysis/rod-value.md](a
 13. **Window, graphics and saved games** (`foos/app`). `engine.py` ties it together: it reads and tracks as fast as it can, keeps
     the last pictures, and shows them 1 second later with the graphics (`overlay.py`). `tape.py` records everything in pieces of
     4 seconds, `archive.py` cuts the games out, `review.py` finds the moments worth looking at, `server.py` and `web/` are the window.
-    A goal is only certain when the ball is back in play, 5 to 18 seconds later. For the replay and the banner that is too late, so
+    A goal is only certain when the ball is back in play, 4 to 18 seconds later. A video file is therefore measured `AHEAD` = 6.5 s before it is shown. Live that is too late for the replay and the banner, so
     the close look at the shot also says early if it saw the ball go in. That early goal counts nowhere until the real one confirms it.
 
 ## How good is it? (measured December 2026)
@@ -491,7 +570,7 @@ All tables, what is worth training, and every match: **[analysis/rod-value.md](a
 | **How the ball was hit, fair test** | 15 of 21 (71%) | 26 random clips not used for the rules, judged by a player who did not see the program's answer; he could not tell in the other 5. Two of the misses were "not a hit" at all |
 | **Style of the shot or pass, fair test** | 14 of 17 | same clips; he could not tell in 9 |
 | Hits and styles on the 47 clips that the rules were made from | 36 of 45 and 33 of 39 | clips that the program was least sure about; before the rules 19 and 23 |
-| **Goals for the replay and banner, about 1 second after the shot** | 14 of 16, no false ones | 15 minutes of the 2015 final, which the rule was made with. The other 2 get no replay by themselves, but count as usual |
+| **Goals for the replay and banner, about 1 second after the shot** | 14 of 16, no false ones | 15 minutes of the 2015 final, which the rule was made with. In three doubles games of 2026 it was 20 of 36. Live, the others get their banner and replay when they are certain, up to 7 s later; in a video file all are known in time |
 | Goals on video parts never used before | 37 of 37 | 90 minutes from 5 videos: every point on a readable counter was seen as a goal |
 | Goals on the parts used for tuning | 46 of 46 | 85 minutes from 5 videos |
 | Where the ball went in | clear trail 121, faint trace 26, unknown 11 | all 158 goals |
@@ -500,6 +579,10 @@ All tables, what is worth training, and every match: **[analysis/rod-value.md](a
 | A whole final (2015, 46 minutes, practice before it) | match found from 5:34 (a person says 5:33), 5 games, 2 to 3, all 5 scores right; 41 of 42 goals seen, the other one taken from the counter | one video, also used while building this |
 | The same final as a saved game | one file of 301 MB for 41 minutes, all 5 results right, opens in under a second | run with `analyse` |
 | Goals after the last changes, compared with before | 15 of 15 again, and one more real one | December 2026 part, 10 minutes |
+| **What skipping pictures costs**: three doubles games of 2026 with 39 goals, as saved while watching (33 to 62% of the pictures measured) | 34 of the 39, and one that was none | goals checked against counters, kick-offs and, where the two runs differed, by eye |
+| ... the same three, every picture measured | 39 of 39, no false ones | one of them was taken over from the first time, because the video ends right after it. Three rules were made with these games, so this is a little too good |
+| ... shots found with every picture / every second / every third | 98 / 74 / 55 | same three games |
+| The tracker in Aslak's PC, 1080p | 17 to 23 ms for a picture (before: 46) | its Linux part, 4 processors |
 | Pushed table | a real push of 7 mm was corrected | 2025 video |
 | Finding the table from other places (above, side, corner, crooked, 4K, phone) | 17 of 17 | drawn pictures, `tests/check_cameras.py` |
 | Kinks in the way of the ball that nothing can explain | 7 of 442 fast hits (before: 122 of 408) | 8 video parts |
@@ -522,9 +605,10 @@ All tables, what is worth training, and every match: **[analysis/rod-value.md](a
   two players have changed places it may be the grip of the other one. The rules are made from about ten players, from behind a goal.
 - **A figure that only touches the ball while losing it** can be taken for a weak chip or spray.
 - **Easy and hard catches** use simple limits that nobody has checked against a player's opinion yet.
-- **Speed of the computer**: every picture is recorded, but only as many are measured as the computer can follow. Two slow cores
-  manage about 20 a second. The window shows the number at the top. A video file is played at its real speed, so some pictures are only
-  recorded there too; Settings, "Measure every picture of a video file", or the command `analyse` measures all of them.
+- **Speed of the computer**: every picture is recorded, but only as many are measured as the computer can follow. The window shows the number at the top.
+  See "Skipped pictures" above for the others. The slowest part of the tracker is compiled (`native/fast.c`, ready to use as `foos/fast_windows.dll` and `foos/fast_linux.so`).
+  If it cannot be loaded, everything is worked out in Python, with the same answers but about half as fast; `python fooseye.py check` shows which one is used.
+  After a change in `native/fast.c`: `pip install ziglang`, `python native/build.py`, `python tests/check_fast.py`.
 - **Not tried yet** (December 2026): `FoosEye.bat` and the window on Windows itself, a real webcam in the window, a real YouTube or Facebook stream (only a stream made for the test), the virtual
   camera with OBS, and the video encoders of graphics cards. If one of these does not work, `python fooseye.py check` is the first thing to look at.
 - The goal next to the camera is hidden. Goals there are concluded from the ball vanishing and the kick-off.
@@ -554,7 +638,10 @@ the ball size and the cabinet length. If you measure your table and it differs, 
 The test pictures are in `FoosEye/samples`:
 
     python tests/check_value.py                                   what the rods earned: the counted table, the calculation, the points
-    python tests/check_app.py                                     window, graphics, saved games, practice (needs no video)
+    python tests/check_app.py                                     window, graphics, saved games, pauses, measuring again, practice (needs no video)
+    python tests/check_fast.py                                    the compiled part gives the same answers as Python
+    python tests/check_game.py                                    goals, shots and pauses from measured pieces of two matches
+    python tests/check_replay.py                                  goals, replays and switches in both views, in real time (needs no video)
     python tests/check_accuracy.py ../samples/testframes.tar      table, rod angles, feet
     python tests/check_grip.py ../samples/grips.tar               closed / open / snake
     python tests/check_cameras.py                                 the table seen from 17 places
@@ -562,3 +649,4 @@ The test pictures are in `FoosEye/samples`:
     python tests/check_start.py                                   when a match starts, 13 real starts
     python tests/check_goalie.py                                  habits of four goalies, from measured possessions
     python tests/check_shooter.py                                 shots of two shooters and why they failed, from measured possessions
+    python tests/check_fiverod.py                                 5-rod: two defenders and two passers, and made up passes

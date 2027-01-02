@@ -1,0 +1,29 @@
+OFFENCE WITH THE 5-ROD: Dec 2026, right side, from 0:48
+10 passes and 0 shots at goal in 19 holds. 9 more balls rolled away or cannot be told.
+Fewer than 12 passes: take all of this as a first guess.
+
+WHAT BECOMES OF THE PASSES?   (range: with other passes it could have been this)
+  caught by the own 3-rod            5   50%  (27% to 73%)   usual 47%
+  stopped by the other 5-rod         4   40%  (19% to 65%)   usual 37%
+  past the 5-rod, but not caught     1   10%  (2% to 35%)   usual 16%
+
+WHICH WAYS, AND WHY DO THEY FAIL?
+  way     passes  caught            already   closed    5-rod     looked    3-rod     3-rod did cannot    
+                                   closed    too soon  got there open      not there not hold  be told   
+  wall         5  20% (5% to 56%)   1         -         2         -         -         -         1         
+  lane         3  100% (53% to 100%)-         -         -         -         -         -         -         
+  inside       2  50% (12% to 88%)  -         -         -         1         -         -         -         
+  middle       0  -                 -         -         -         -         -         -         -         
+  Already closed = the way was closed at the time to decide (0.3 s before the ball ran). Closed too soon = it closed before the hit.
+  5-rod got there = open at the hit, then closed. Looked open = stopped, although the pictures show room. One pass can be judged wrong: look at the totals.
+
+DOES THE PASSER READ THE OTHER 5-ROD?
+  The chosen ways are open +7 points more often than any way at any moment (14 were possible).
+  Took the best of the three ways 4 of 10 times.
+  The line of the pass is open 66% of the time. At the decision it was open in 78% of the passes, at the hit in 67%, when the ball got there in 56%.
+
+WHAT CAN A DEFENDER LEARN FROM THIS?
+  Passes after 7.0 s (half of the passes between 4.8 and 9.7 s), 2 after more than 10 s.
+  The last run of the ball starts 17 cm from the side wall (half between 16 and 19) and takes 0.23 s.
+  Wall or lane: wall 62% (can be luck).
+  Same way twice in a row: 56% (45% would be chance), no habit.

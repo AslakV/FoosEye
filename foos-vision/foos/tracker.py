@@ -8,6 +8,7 @@ from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
+from . import fast
 from .table import rod_y
 from .goalie import hidden_keeper
 
@@ -22,7 +23,7 @@ class Rod:
 
 
 class Tracker:
-    pool = ThreadPoolExecutor(max(2, min(6, (os.cpu_count() or 4) - 1)))
+    pool = ThreadPoolExecutor(max(2, min(3 if fast.ON else 6, (os.cpu_count() or 4) - 1)))
     def __init__(self, cam, prof, samples, bg=None):
         """samples: some frames from the same video, used to learn colours."""
         self.cam, self.prof = cam, prof
@@ -32,7 +33,7 @@ class Tracker:
         self._find_lamp()
         self._build_rods()
         for r in self.rods:
-            r.shine = r.hidden = None
+            r.shine = r.hidden = r.shape = None
         self._learn_teams(samples)
         self._learn_shine(samples)
         self._build_reach()
@@ -328,6 +329,8 @@ class Tracker:
 
     def _angles(self, frame, r, slide, x=None, th=None):
         """How well does the picture fit a figure at every angle? (average log-likelihood)"""
+        if fast.ON and x is None:
+            return self._angles_fast(frame, r, slide, th)
         x = self._features(frame, r, slide, th) if x is None else x
         s = slice(None) if th is None else th
         body, w = r.surf[s] >= 0, r.w[s]
@@ -341,6 +344,17 @@ class Tracker:
         l = np.logaddexp(np.where(body, lb, lf), -11.5)           # -11.5: anything else (ball, hand, blur)
         per = (l * w).sum((-1, -2)) / w.sum((-1, -2))
         return per.mean(0)
+
+    def _angles_fast(self, frame, r, slide, th=None):
+        """The same as _angles, compiled (see fast.py)"""
+        q = r.shape
+        if q is None:
+            q = r.shape = fast.Shape(self, r)
+        idx = np.arange(len(THETAS), dtype=np.int64) if th is None else np.ascontiguousarray(th, np.int64)
+        xf = (slide + r.off).astype(np.float32)
+        uv = fast.where(q, idx, xf, r.foot.astype(np.float32))
+        lab = cv2.cvtColor(cv2.remap(frame, uv, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), cv2.COLOR_BGR2LAB)
+        return fast.fit(q, r, idx, xf, lab, uv, self.local, self.local_k)
 
     def _shadow(self, r, slide, s=slice(None)):
         xf = (slide + r.off)[:, None, None, None]
@@ -682,17 +696,13 @@ class Ball:
         x0, y0, x1, y1 = tr.roi
         H, W = self.small.shape
         im = cv2.resize(frame[y0:y1, x0:x1], (W, H), interpolation=cv2.INTER_AREA)
-        lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB).astype(np.float32)
+        lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB)
         if not hasattr(self, "loc"):
             gx, gy = np.meshgrid((np.arange(W) + .5) * s + x0, (np.arange(H) + .5) * s + y0)
             k = tr.local_k
             self.loc = cv2.remap(tr.local, ((gx - k / 2) / k).astype(np.float32), ((gy - k / 2) / k).astype(np.float32), 1,
                                  borderMode=cv2.BORDER_REPLICATE)
-        db, da = lab[..., 2] - self.loc[..., 2], lab[..., 1] - self.loc[..., 1]
-        q = lab[..., 0] / np.maximum(self.loc[..., 0], 30)
-        # yellow strength 0..1; skin and red shirts are redder, wood is masked out by the background
-        y = np.clip((db - 7) / 14, 0, 1) * np.clip((13 - da) / 5, 0, 1) * np.clip((q - .35) / .2, 0, 1) * (self.small > 0)
-        m = (y > .3).astype(np.uint8)
+        y, m = (fast.yellow if fast.ON else self._yellow)(lab, self.loc, self.small)
         m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((3, 3)))
         n, lb, st, cen = cv2.connectedComponentsWithStats(m)
         out = []
@@ -714,6 +724,15 @@ class Ball:
             score = 2 * min(full, 1) * peak + peak - .5 * max(full - 1.4, 0) - (.4 if full < .35 and slim < .4 else 0)
             out.append((score, xy, full))
         return sorted(out, key=lambda c: -c[0])
+
+    @staticmethod
+    def _yellow(lab, loc, mask):
+        """Yellow strength 0..1; skin and red shirts are redder, wood is masked out by the background"""
+        lab = lab.astype(np.float32)
+        db, da = lab[..., 2] - loc[..., 2], lab[..., 1] - loc[..., 1]
+        q = lab[..., 0] / np.maximum(loc[..., 0], 30)
+        y = np.clip((db - 7) / 14, 0, 1) * np.clip((13 - da) / 5, 0, 1) * np.clip((q - .35) / .2, 0, 1) * (mask > 0)
+        return y, (y > .3).astype(np.uint8)
 
     def learn_static(self, samples):
         """Spots that look like a ball although the ball is somewhere else are part of the scenery.

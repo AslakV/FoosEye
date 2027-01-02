@@ -69,12 +69,13 @@ def _list(v):
 
 def moment(s):
     """One moment out of the big answer of Session.step"""
-    b, c, q, p = s["ball"], s.get("possession"), s.get("scout"), s.get("path")
+    b, c, q, p, w = s["ball"], s.get("possession"), s.get("scout"), s.get("path"), s.get("ways")
     return dict(t=s["t"], ball=(b["x"], b["y"]) if b["seen"] else None, speed=b["speed"] if b["seen"] else None, missing=b["missing"], last=b["last"],
                 rods=[(r["slide"], r["angle"], bool(r["hand"]), r["slide_conf"]) for r in s["rods"]], reach=bool(s["reach_in"]),
                 pos=(c["rod"], c["seconds"], bool(c["control"])) if c else None,
                 way=dict(points=p["points"], end=p["end"], meets=p["first_in_way"]) if p else None,
                 goalie=dict(rod=q["rod"], now=_list(q["now"]), soon=_list(q["soon"]), known=q["known"], diagonal={k: _list(v) for k, v in q["diagonal"].items()}) if q else None,
+                ways=dict(rod=w["rod"], side=int(w["side"]), now=_list(w["now"]), soon=_list(w["soon"]), known=w["known"]) if w else None,
                 score=dict(s["score"]), sets=dict(s["sets"]), phase=dict(s["phase"]))
 
 
@@ -84,17 +85,36 @@ def steady(m, near, wide=.2):
     hidden for a moment."""
     if m is None:
         return None
-    P = [(max(1 - abs(q["t"] - m["t"]) / wide, .05), q["goalie"]) for q in near if abs(q["t"] - m["t"]) <= wide]
-    G = [(w, g) for w, g in P if g and g["soon"]]
-    rod = (m["goalie"] or {}).get("rod") or (max(G, key=lambda v: v[0])[1]["rod"] if G else None)
-    G = [(w, g) for w, g in G if g["rod"] == rod]
-    if not G:
-        return dict(m, goalie=None)
-    mean = lambda f: (lambda L: [float(v) for v in np.average([v for _, v in L], 0, [w for w, _ in L])] if L else None)([(w, f(g)) for w, g in G if f(g)])
-    last = G[-1][1]
-    side = mean(lambda g: g["diagonal"] and g["diagonal"]["soon"])
-    return dict(m, goalie=dict(last, now=mean(lambda g: g["now"]), soon=mean(lambda g: g["soon"]), show=min(1.0, 2 * len(G) / len(P)),
-                               diagonal=dict(now=last["diagonal"]["now"], soon=side) if side else None))
+    m = dict(m, **_line(m, near))
+    near = [(max(1 - abs(q["t"] - m["t"]) / wide, .05), q) for q in near if abs(q["t"] - m["t"]) <= wide]
+
+    def calm(k, same):
+        """k: goalie (3-rod) or ways (5-rod). same: what must not change in between, for example the rod"""
+        G = [(w, q[k]) for w, q in near if q.get(k) and q[k]["soon"]]
+        if not G:
+            return None, None
+        now = m.get(k) or max(G, key=lambda v: v[0])[1]
+        G = [(w, g) for w, g in G if all(g[v] == now[v] for v in same)]
+        if not G:
+            return None, None
+        mean = lambda f: (lambda L: [float(v) for v in np.average([v for _, v in L], 0, [w for w, _ in L])] if L else None)([(w, f(g)) for w, g in G if f(g)])
+        return dict(G[-1][1], now=mean(lambda g: g["now"]), soon=mean(lambda g: g["soon"]), show=min(1.0, 2 * len(G) / len(near))), mean
+    g, mean = calm("goalie", ("rod",))
+    if g:
+        side = mean(lambda g: g["diagonal"] and g["diagonal"]["soon"])
+        g["diagonal"] = dict(now=g["diagonal"]["now"], soon=side) if side else None
+    return dict(m, goalie=g, ways=calm("ways", ("rod", "side"))[0])
+
+
+def _line(m, near, hold=.35):
+    """The line of where the ball is going, without flashes: not for a single picture, and it fades instead of vanishing at once"""
+    L = [q for q in near if -hold < q["t"] - m["t"] < .15 and q["way"] and q["way"]["end"]]
+    if m["way"] and m["way"]["end"]:
+        return dict(line=1.0) if len(L) > 1 else dict(line=0.0)
+    L = [q for q in L if q["t"] <= m["t"]]
+    if len(L) < 2:
+        return dict(line=0.0)
+    return dict(way=L[-1]["way"], line=float(np.clip(1.25 * (1 - (m["t"] - L[-1]["t"]) / hold), 0, 1)))
 
 
 def between(a, b, t):

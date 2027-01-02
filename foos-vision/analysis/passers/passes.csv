@@ -1,0 +1,714 @@
+video,seconds,passer,defender,rod,kind,waited,run_up,starts_at_mm,hit_at_mm,meets_5_rod_at_mm,way,result,why,room_mm,open_expected,open_average,best_way
+20150927_iuGq5bhD6tQ,362.67,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,6.6,0.17,-205,-252,-301,wall,5-rod,the 5-rod got there,-20,0.66,0.59,wall
+20150927_iuGq5bhD6tQ,374.03,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,10.53,0.23,-181,-263,-321,wall,5-rod,looked open,51,0.78,0.67,wall
+20150927_iuGq5bhD6tQ,390.87,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,7.5,0.1,-212,-332,-328,wall,caught,,86,0.71,0.58,wall
+20150927_iuGq5bhD6tQ,407.8,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,7.8,0.2,-198,-232,-206,lane,caught,,22,0.62,0.58,wall
+20150927_iuGq5bhD6tQ,463.6,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,8.87,0.07,-200,-289,-329,wall,5-rod,closed before the hit,1,0.69,0.59,wall
+20150927_iuGq5bhD6tQ,554.97,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,6.2,0.27,-191,-246,-294,wall,caught,,34,0.63,0.54,wall
+20150927_iuGq5bhD6tQ,578.93,"2015 final, black T-shirt","2015 final, green hoodie",4,shot,6.83,0.2,-257,-155,-125,inside,no goal,,30,0.56,0.6,wall
+20150927_iuGq5bhD6tQ,591.13,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,2.63,0.37,-243,-73,-64,middle,caught,,26,,0.68,wall
+20150927_iuGq5bhD6tQ,618.07,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,3.03,0.4,18,-219,-221,lane,caught,,10,0.54,0.56,wall
+20150927_iuGq5bhD6tQ,649.67,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,10.93,0.57,-237,-12,29,middle,caught,,26,,0.61,wall
+20150927_iuGq5bhD6tQ,688.97,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,7.47,0.2,-204,-258,-267,lane,5-rod,the 5-rod got there,-1,0.57,0.66,wall
+20150927_iuGq5bhD6tQ,720.13,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,5.5,0.23,-176,-244,-244,lane,caught,,34,0.56,0.66,wall
+20150927_iuGq5bhD6tQ,750.7,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,10.6,0.47,-242,-10,33,middle,5-rod,already closed,-15,,0.65,wall
+20150927_iuGq5bhD6tQ,762.63,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,5.77,0.13,-328,-295,-252,lane,5-rod,looked open,16,0.58,0.63,wall
+20150927_iuGq5bhD6tQ,766.4,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,3.3,0.13,-145,-289,-310,wall,5-rod,closed before the hit,-25,0.66,0.6,wall
+20150927_iuGq5bhD6tQ,773.1,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,6.33,0.27,-47,-116,-40,middle,caught,,29,,0.64,wall
+20150927_iuGq5bhD6tQ,804.63,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,7.47,0.5,-169,-283,-215,lane,5-rod,the 5-rod got there,6,0.56,0.62,wall
+20150927_iuGq5bhD6tQ,841.27,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,9.33,0.23,-139,-250,-293,wall,caught,,-1,0.7,0.6,wall
+20150927_iuGq5bhD6tQ,925.03,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,6.43,0.43,-92,-254,-268,lane,5-rod,the 5-rod got there,-11,0.68,0.57,lane
+20150927_iuGq5bhD6tQ,939.87,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,7.1,0.23,-182,-255,-296,wall,5-rod,looked open,18,0.5,0.53,lane
+20150927_iuGq5bhD6tQ,1018.9,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,39.07,0.17,-195,-257,-293,wall,caught,,34,0.68,0.58,wall
+20150927_iuGq5bhD6tQ,1086.5,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,5.07,0.2,-184,-245,-294,wall,caught,,45,0.84,0.63,wall
+20150927_iuGq5bhD6tQ,1139.1,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,6.23,0.37,-242,-59,-22,middle,5-rod,already closed,-19,,0.61,wall
+20150927_iuGq5bhD6tQ,1159.13,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,5.5,0.37,-165,-29,-76,middle,caught,,29,,0.62,wall
+20150927_iuGq5bhD6tQ,1220.87,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,9.23,0.27,-179,-278,-289,wall,caught,,44,0.65,0.61,wall
+20150927_iuGq5bhD6tQ,1302.2,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,2.8,0.17,-188,-243,-248,lane,lost later,own 3-rod not there,19,0.61,0.6,wall
+20150927_iuGq5bhD6tQ,1369.27,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,17.3,0.17,-199,-250,-237,lane,caught,,-1,0.58,0.58,wall
+20150927_iuGq5bhD6tQ,1390.57,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,5.8,0.1,-184,-291,-296,wall,5-rod,looked open,24,0.71,0.57,wall
+20150927_iuGq5bhD6tQ,1398.57,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,3.2,0.13,-196,-328,-328,wall,caught,,-1,0.56,0.59,lane
+20150927_iuGq5bhD6tQ,1475.03,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,50.73,0.13,-255,-225,-196,lane,caught,,23,0.61,0.66,wall
+20150927_iuGq5bhD6tQ,1520.47,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,4.93,0.23,-251,-166,-136,inside,caught,,22,0.41,0.56,lane
+20150927_iuGq5bhD6tQ,1607.9,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,6.07,0.13,-151,-304,-314,wall,5-rod,looked open,39,0.6,0.59,lane
+20150927_iuGq5bhD6tQ,1632.2,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,7.0,0.17,-193,-251,-216,lane,5-rod,looked open,7,0.55,0.58,wall
+20150927_iuGq5bhD6tQ,1764.47,"2015 final, black T-shirt","2015 final, green hoodie",4,shot,4.83,0.2,-237,-139,-109,middle,no goal,,-18,,0.6,wall
+20150927_iuGq5bhD6tQ,1791.33,"2015 final, black T-shirt","2015 final, green hoodie",4,shot,5.13,0.23,-154,-54,-9,middle,no goal,,3,,0.61,wall
+20150927_iuGq5bhD6tQ,1858.8,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,12.13,0.33,-162,-301,-323,wall,5-rod,closed before the hit,-12,0.71,0.64,wall
+20150927_iuGq5bhD6tQ,1872.53,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,4.43,0.2,-174,-247,-299,wall,caught,,51,0.69,0.61,wall
+20150927_iuGq5bhD6tQ,1946.43,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,58.23,0.17,-188,-240,-316,wall,caught,,92,0.68,0.61,wall
+20150927_iuGq5bhD6tQ,2002.37,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,4.27,0.3,-247,-69,-97,middle,lost later,own 3-rod not there,23,,0.62,wall
+20150927_iuGq5bhD6tQ,2061.03,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,12.87,0.43,-186,-266,-265,lane,caught,,13,0.58,0.55,wall
+20150927_iuGq5bhD6tQ,2164.9,"2015 final, black T-shirt","2015 final, green hoodie",4,shot,7.43,0.23,-158,-252,-208,lane,no goal,,32,0.49,0.64,wall
+20150927_iuGq5bhD6tQ,2191.93,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,5.4,0.2,-192,-237,-234,lane,5-rod,already closed,-16,0.52,0.62,wall
+20150927_iuGq5bhD6tQ,2329.57,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,8.33,0.07,-212,-297,-320,wall,caught,,51,0.74,0.62,wall
+20150927_iuGq5bhD6tQ,2417.7,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,7.37,0.13,-159,-289,-316,wall,5-rod,the 5-rod got there,-10,0.7,0.62,wall
+20150927_iuGq5bhD6tQ,2423.5,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,4.87,0.17,-187,-249,-223,lane,5-rod,closed before the hit,0,0.59,0.58,wall
+20150927_iuGq5bhD6tQ,2457.57,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,6.0,0.23,-175,-288,-331,wall,5-rod,closed before the hit,-3,0.69,0.63,wall
+20150927_iuGq5bhD6tQ,2475.23,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,5.17,0.17,-172,-214,-232,lane,lost later,3-rod did not hold it,-11,0.34,0.64,wall
+20150927_iuGq5bhD6tQ,2567.87,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,44.03,0.43,-258,-27,24,middle,5-rod,closed before the hit,-26,,0.61,lane
+20150927_iuGq5bhD6tQ,2608.03,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,8.0,0.2,-224,-168,-134,inside,caught,,14,0.61,0.63,wall
+20150927_iuGq5bhD6tQ,2681.33,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,33.1,0.1,-195,-296,-322,wall,caught,,14,0.63,0.56,wall
+20150927_iuGq5bhD6tQ,2742.83,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,8.6,0.2,-150,-234,-232,lane,5-rod,closed before the hit,-23,0.67,0.61,wall
+20150927_iuGq5bhD6tQ,2751.07,"2015 final, black T-shirt","2015 final, green hoodie",4,pass,7.77,0.2,-177,-236,-307,wall,5-rod,closed before the hit,-26,0.73,0.59,wall
+20150927_iuGq5bhD6tQ,375.27,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,1.07,1.1,-327,-133,27,middle,lost later,own 3-rod not there,30,,0.63,lane
+20150927_iuGq5bhD6tQ,431.67,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,4.67,0.43,-194,-295,-236,lane,caught,,18,0.65,0.59,lane
+20150927_iuGq5bhD6tQ,464.83,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,1.07,0.03,-325,-326,-326,wall,caught,,107,0.76,0.63,wall
+20150927_iuGq5bhD6tQ,630.33,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,3.97,0.37,-203,-272,-246,lane,5-rod,already closed,-5,0.58,0.6,wall
+20150927_iuGq5bhD6tQ,669.47,"2015 final, green hoodie","2015 final, black T-shirt",3,shot,6.13,0.23,-223,-15,-16,middle,no goal,,18,,0.6,lane
+20150927_iuGq5bhD6tQ,702.4,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,5.1,0.13,-197,-230,-289,wall,caught,,43,0.72,0.57,wall
+20150927_iuGq5bhD6tQ,815.23,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,10.4,0.4,-193,-274,-245,lane,5-rod,closed before the hit,-6,0.69,0.62,lane
+20150927_iuGq5bhD6tQ,857.77,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,5.37,0.43,-192,-311,-324,wall,caught,,34,0.69,0.61,wall
+20150927_iuGq5bhD6tQ,915.3,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,4.73,0.43,-191,-293,-212,lane,caught,,2,0.66,0.6,lane
+20150927_iuGq5bhD6tQ,976.3,"2015 final, green hoodie","2015 final, black T-shirt",3,shot,3.47,0.2,-95,-177,-223,lane,goal,,9,0.63,0.6,lane
+20150927_iuGq5bhD6tQ,1184.63,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,0.93,0.87,-335,-278,-259,lane,lost later,own 3-rod not there,27,0.96,0.58,lane
+20150927_iuGq5bhD6tQ,1204.67,"2015 final, green hoodie","2015 final, black T-shirt",3,shot,3.77,1.17,167,-270,-230,lane,no goal,,7,0.7,0.61,wall
+20150927_iuGq5bhD6tQ,1236.73,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,5.4,0.47,-205,-296,-318,wall,caught,,38,0.68,0.58,wall
+20150927_iuGq5bhD6tQ,1384.27,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,3.47,0.1,-159,-321,-288,wall,5-rod,looked open,40,0.61,0.56,wall
+20150927_iuGq5bhD6tQ,1501.63,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,7.53,0.17,-187,-244,-265,lane,caught,,26,0.57,0.59,wall
+20150927_iuGq5bhD6tQ,1610.33,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,0.57,0.2,-108,-44,12,middle,lost later,own 3-rod not there,4,,0.57,lane
+20150927_iuGq5bhD6tQ,1624.13,"2015 final, green hoodie","2015 final, black T-shirt",3,shot,3.73,0.17,-229,-47,-2,middle,no goal,,22,,0.59,wall
+20150927_iuGq5bhD6tQ,1663.4,"2015 final, green hoodie","2015 final, black T-shirt",3,shot,30.4,0.0,-284,-284,-231,lane,no goal,,13,0.6,0.59,wall
+20150927_iuGq5bhD6tQ,1748.27,"2015 final, green hoodie","2015 final, black T-shirt",3,shot,4.37,0.37,-198,-297,-249,lane,no goal,,-8,0.66,0.61,lane
+20150927_iuGq5bhD6tQ,1766.23,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,0.83,0.27,-174,-97,-56,middle,lost later,own 3-rod not there,34,,0.61,wall
+20150927_iuGq5bhD6tQ,1815.77,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,4.23,0.57,-196,-292,-241,lane,caught,,-11,0.52,0.56,wall
+20150927_iuGq5bhD6tQ,1859.67,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,0.6,0.37,-303,-266,-256,lane,5-rod,closed before the hit,-3,0.68,0.55,lane
+20150927_iuGq5bhD6tQ,1867.03,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,5.57,0.2,-245,-163,-95,middle,5-rod,the 5-rod got there,1,,0.61,wall
+20150927_iuGq5bhD6tQ,1885.37,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,0.73,0.47,-229,-266,-230,lane,5-rod,looked open,16,0.61,0.61,wall
+20150927_iuGq5bhD6tQ,1970.4,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,6.0,0.37,-196,-288,-311,wall,5-rod,already closed,-25,0.73,0.64,wall
+20150927_iuGq5bhD6tQ,1973.37,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,2.4,0.03,-300,-293,-245,lane,5-rod,the 5-rod got there,-5,0.63,0.63,wall
+20150927_iuGq5bhD6tQ,2025.7,"2015 final, green hoodie","2015 final, black T-shirt",3,shot,4.33,0.53,252,-205,-225,lane,no goal,,18,0.65,0.61,wall
+20150927_iuGq5bhD6tQ,2039.73,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,4.73,0.03,-285,-265,-125,inside,lost later,3-rod did not hold it,35,0.56,0.6,wall
+20150927_iuGq5bhD6tQ,2153.7,"2015 final, green hoodie","2015 final, black T-shirt",3,shot,3.37,0.37,-201,-260,-218,lane,goal,,18,0.61,0.6,wall
+20150927_iuGq5bhD6tQ,2220.57,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,4.67,0.1,-288,-269,-252,lane,lost later,own 3-rod not there,7,0.64,0.59,lane
+20150927_iuGq5bhD6tQ,2276.93,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,8.07,0.67,-191,-284,-239,lane,caught,,25,0.63,0.62,wall
+20150927_iuGq5bhD6tQ,2298.23,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,7.3,0.7,-194,-291,-315,wall,caught,,49,0.7,0.61,wall
+20150927_iuGq5bhD6tQ,2353.3,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,4.43,0.53,-201,-283,-298,wall,caught,,7,0.66,0.61,wall
+20150927_iuGq5bhD6tQ,2424.2,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,0.5,0.17,-323,-254,-130,inside,caught,,10,0.57,0.61,wall
+20150927_iuGq5bhD6tQ,2573.57,"2015 final, green hoodie","2015 final, black T-shirt",3,shot,5.53,0.63,-191,-282,-233,lane,no goal,,14,0.62,0.63,wall
+20150927_iuGq5bhD6tQ,2628.1,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,7.57,0.43,-180,-255,-236,lane,lost later,3-rod did not hold it,-22,0.65,0.66,wall
+20150927_iuGq5bhD6tQ,2700.3,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,5.43,0.33,-196,-283,-306,wall,caught,,15,0.65,0.57,wall
+20150927_iuGq5bhD6tQ,2757.17,"2015 final, green hoodie","2015 final, black T-shirt",3,pass,5.93,0.13,-192,-229,-269,lane,caught,,22,0.52,0.62,wall
+20190916_H7gTrAXaDFk,68.1,"2019, white T-shirt",,4,pass,6.93,0.03,-263,-275,-224,lane,5-rod,the 5-rod got there,-13,,,
+20190916_H7gTrAXaDFk,73.17,"2019, white T-shirt",,4,pass,4.6,0.3,-121,-247,-208,lane,5-rod,looked open,9,,,
+20190916_H7gTrAXaDFk,101.53,"2019, white T-shirt",,4,pass,4.0,0.2,-208,-172,-148,inside,lost later,own 3-rod not there,19,,,
+20190916_H7gTrAXaDFk,116.37,"2019, white T-shirt",,4,pass,4.17,0.03,-264,-272,-257,lane,caught,,-3,,,
+20190916_H7gTrAXaDFk,149.97,"2019, white T-shirt",,4,shot,3.5,0.13,-323,-267,-237,lane,no goal,,23,,,
+20190916_H7gTrAXaDFk,394.63,"2019, white T-shirt",,4,pass,6.37,0.0,-274,-274,-260,lane,caught,,22,,,
+20190916_H7gTrAXaDFk,452.7,"2019, white T-shirt",,4,pass,12.07,0.17,-205,-246,-190,inside,caught,,35,,,
+20190916_H7gTrAXaDFk,517.1,"2019, white T-shirt",,4,pass,2.9,0.4,-130,-286,-312,wall,caught,,-7,,,
+20190916_H7gTrAXaDFk,568.07,"2019, white T-shirt",,4,pass,3.13,0.27,-239,-164,-150,inside,5-rod,already closed,-15,,,
+20190916_H7gTrAXaDFk,585.97,"2019, white T-shirt",,4,pass,7.2,0.37,-196,-271,-312,wall,5-rod,the 5-rod got there,-2,,,
+20190916_H7gTrAXaDFk,656.1,"2019, white T-shirt",,4,pass,3.17,0.3,-198,-280,-312,wall,5-rod,the 5-rod got there,-26,,,
+20190916_H7gTrAXaDFk,677.93,"2019, white T-shirt",,4,shot,3.5,0.43,152,-20,3,middle,no goal,,29,,,
+20190916_H7gTrAXaDFk,760.2,"2019, white T-shirt",,4,pass,6.9,0.2,-252,-176,-139,inside,caught,,12,,,
+20190916_H7gTrAXaDFk,797.7,"2019, white T-shirt",,4,pass,8.33,0.2,-245,-175,-158,inside,5-rod,looked open,29,,,
+20190916_H7gTrAXaDFk,802.93,"2019, white T-shirt",,4,pass,3.83,0.4,-73,-257,-297,wall,caught,,6,,,
+20190916_H7gTrAXaDFk,876.23,"2019, white T-shirt",,4,pass,2.23,0.5,-124,-241,-298,wall,caught,,6,,,
+20190916_H7gTrAXaDFk,912.7,"2019, white T-shirt",,4,pass,2.7,0.27,-257,-152,-129,inside,5-rod,already closed,-14,,,
+20190916_H7gTrAXaDFk,966.27,"2019, white T-shirt",,4,pass,4.73,0.3,-196,-252,-239,lane,caught,,22,,,
+20190916_H7gTrAXaDFk,1034.33,"2019, white T-shirt",,4,pass,4.97,0.13,-263,-247,-215,lane,caught,,11,,,
+20190916_H7gTrAXaDFk,1051.97,"2019, white T-shirt",,4,shot,2.03,0.27,-270,-122,-89,middle,no goal,,0,,,
+20190916_H7gTrAXaDFk,1156.33,"2019, white T-shirt",,4,pass,2.33,0.4,-167,-271,-312,wall,caught,,15,,,
+20190916_H7gTrAXaDFk,1326.03,"2019, white T-shirt",,4,pass,4.07,0.1,-319,-267,-242,lane,caught,,15,,,
+20190916_H7gTrAXaDFk,1414.73,"2019, white T-shirt",,4,shot,1.27,0.17,44,-22,-25,middle,no goal,,16,,,
+20190916_H7gTrAXaDFk,1498.87,"2019, white T-shirt",,4,pass,4.0,0.47,-186,-274,-285,wall,caught,,-11,,,
+20190916_H7gTrAXaDFk,1531.2,"2019, white T-shirt",,4,shot,2.77,0.2,-215,-164,-148,inside,no goal,,8,,,
+20190916_H7gTrAXaDFk,1587.77,"2019, white T-shirt",,4,pass,3.57,0.03,-260,-257,-285,wall,caught,,2,,,
+20190916_H7gTrAXaDFk,1630.4,"2019, white T-shirt",,4,pass,11.77,0.53,-171,-261,-250,lane,caught,,0,,,
+20250327_KcjWzmT_Np4,13.93,"2025, left side, first 17 minutes","2025, white glove",3,pass,5.97,0.03,-242,-243,-213,lane,5-rod,already closed,-1,0.7,0.63,lane
+20250327_KcjWzmT_Np4,139.13,"2025, left side, first 17 minutes","2025, white glove",3,pass,26.43,0.23,-199,-261,-286,wall,caught,,-17,0.7,0.68,lane
+20250327_KcjWzmT_Np4,217.93,"2025, left side, first 17 minutes","2025, white glove",3,pass,3.33,0.2,-193,-251,-292,wall,5-rod,looked open,24,0.49,0.61,lane
+20250327_KcjWzmT_Np4,538.1,"2025, left side, first 17 minutes","2025, white glove",3,pass,11.43,0.03,-172,-167,-213,lane,caught,,19,0.72,0.63,lane
+20250327_KcjWzmT_Np4,859.57,"2025, left side, first 17 minutes","2025, white glove",3,pass,10.87,0.4,-176,-294,-282,wall,5-rod,looked open,11,0.59,0.64,lane
+20250327_KcjWzmT_Np4,919.43,"2025, left side, first 17 minutes","2025, white glove",3,pass,18.2,0.3,-195,-301,-320,wall,lost later,3-rod did not hold it,-8,0.62,0.67,lane
+20250327_KcjWzmT_Np4,938.17,"2025, left side, first 17 minutes","2025, white glove",3,pass,3.13,0.2,-195,-239,-273,lane,caught,,10,0.81,0.62,lane
+20250327_KcjWzmT_Np4,973.47,"2025, left side, first 17 minutes","2025, white glove",3,pass,3.9,0.23,-199,-247,-239,lane,caught,,28,0.84,0.62,lane
+20250327_KcjWzmT_Np4,44.87,"2025, white glove","2025, left side, first 17 minutes",4,pass,6.6,0.33,-224,-264,-296,wall,caught,,62,0.79,0.58,wall
+20250327_KcjWzmT_Np4,71.67,"2025, white glove","2025, left side, first 17 minutes",4,pass,2.27,0.83,-191,-271,-301,wall,caught,,26,0.85,0.57,wall
+20250327_KcjWzmT_Np4,197.23,"2025, white glove","2025, left side, first 17 minutes",4,pass,5.03,0.03,-268,-267,-287,wall,5-rod,already closed,-9,0.85,0.62,wall
+20250327_KcjWzmT_Np4,200.27,"2025, white glove","2025, left side, first 17 minutes",4,pass,2.6,0.43,-189,-242,-234,lane,5-rod,already closed,-9,0.32,0.64,wall
+20250327_KcjWzmT_Np4,275.5,"2025, white glove","2025, left side, first 17 minutes",4,pass,5.4,0.83,261,-46,-77,middle,caught,,5,,0.59,wall
+20250327_KcjWzmT_Np4,307.23,"2025, white glove","2025, left side, first 17 minutes",4,pass,5.1,0.13,-206,-222,-259,lane,caught,,33,0.39,0.63,wall
+20250327_KcjWzmT_Np4,397.83,"2025, white glove","2025, left side, first 17 minutes",4,pass,41.73,0.43,-92,-280,-251,lane,5-rod,already closed,-24,0.35,0.66,wall
+20250327_KcjWzmT_Np4,400.43,"2025, white glove","2025, left side, first 17 minutes",4,pass,2.2,0.23,-332,-281,-286,wall,caught,,22,0.84,0.6,wall
+20250327_KcjWzmT_Np4,488.53,"2025, white glove","2025, left side, first 17 minutes",4,pass,4.77,0.27,-241,-272,-312,wall,5-rod,already closed,-16,0.81,0.66,wall
+20250327_KcjWzmT_Np4,515.67,"2025, white glove","2025, left side, first 17 minutes",4,pass,1.97,1.17,21,-277,-264,lane,caught,,6,0.39,0.61,wall
+20250327_KcjWzmT_Np4,556.37,"2025, white glove","2025, left side, first 17 minutes",4,pass,7.03,0.03,-248,-245,-224,lane,caught,,7,0.38,0.6,wall
+20250327_KcjWzmT_Np4,617.4,"2025, white glove","2025, left side, first 17 minutes",4,pass,7.73,0.27,-193,-263,-323,wall,5-rod,the 5-rod got there,-2,0.87,0.6,wall
+20250327_KcjWzmT_Np4,958.23,"2025, white glove","2025, left side, first 17 minutes",4,pass,6.73,0.2,-255,-205,-212,lane,caught,,12,0.46,0.64,wall
+20250327_KcjWzmT_Np4,991.13,"2025, white glove","2025, left side, first 17 minutes",4,pass,8.0,0.1,-246,-256,-295,wall,caught,,53,0.84,0.6,wall
+20250327_KcjWzmT_Np4,1395.17,"2025, white glove","2025, left side, from 0:22",4,pass,6.57,0.03,-269,-265,-232,lane,caught,,3,0.7,0.57,lane
+20250327_KcjWzmT_Np4,1428.0,"2025, white glove","2025, left side, from 0:22",4,pass,4.1,0.27,-255,-199,-175,inside,caught,,31,0.83,0.89,lane
+20250327_KcjWzmT_Np4,1475.43,"2025, white glove","2025, left side, from 0:22",4,pass,2.53,1.1,271,-254,-249,lane,caught,,11,0.84,0.41,lane
+20250327_KcjWzmT_Np4,1546.07,"2025, white glove","2025, left side, from 0:22",4,pass,0.57,0.4,53,-123,-145,inside,lost later,own 3-rod not there,27,0.41,0.55,lane
+20250327_KcjWzmT_Np4,1688.47,"2025, white glove","2025, left side, from 0:22",4,pass,9.6,0.3,-155,-243,-229,lane,caught,,27,0.63,0.53,lane
+20250327_KcjWzmT_Np4,1798.43,"2025, white glove","2025, left side, from 0:22",4,pass,4.5,0.53,-103,-277,-157,inside,caught,,24,0.37,0.53,lane
+20250327_KcjWzmT_Np4,2071.33,"2025, white glove","2025, left side, from 0:22",4,pass,1.93,0.07,-295,-304,-316,wall,caught,,6,0.49,0.51,lane
+20250327_KcjWzmT_Np4,2109.63,"2025, white glove","2025, left side, from 0:22",4,pass,1.57,1.17,78,-281,-312,wall,5-rod,looked open,17,0.06,0.56,lane
+20250327_KcjWzmT_Np4,2553.97,"2025, white glove","2025, left side, from 0:22",4,pass,1.77,0.43,-97,-257,-231,lane,lost later,3-rod did not hold it,-27,0.35,0.52,wall
+20250327_KcjWzmT_Np4,2643.57,"2025, white glove","2025, left side, from 0:22",4,pass,4.9,0.2,-250,-196,-141,inside,caught,,15,0.68,0.69,wall
+20250327_KcjWzmT_Np4,2765.2,"2025, white glove","2025, left side, from 0:22",4,pass,1.23,0.83,33,-246,-244,lane,caught,,32,0.58,0.56,wall
+20250327_KcjWzmT_Np4,2785.23,"2025, white glove","2025, left side, from 0:22",4,pass,3.2,0.3,-204,-251,-291,wall,5-rod,the 5-rod got there,-22,0.84,0.74,wall
+20250327_KcjWzmT_Np4,2812.5,"2025, white glove","2025, left side, from 0:22",4,pass,1.47,0.63,-145,-295,-274,lane,caught,,5,0.93,0.45,lane
+20250327_KcjWzmT_Np4,2953.57,"2025, white glove","2025, left side, from 0:22",4,pass,3.23,0.2,-228,-265,-312,wall,caught,,43,0.63,0.48,wall
+20250327_KcjWzmT_Np4,3402.77,"2025, white glove","2025, left side, from 0:53",4,pass,7.1,0.43,-200,-282,-327,wall,5-rod,the 5-rod got there,5,0.72,0.57,wall
+20250327_KcjWzmT_Np4,3423.1,"2025, white glove","2025, left side, from 0:53",4,pass,5.5,0.23,-254,-288,-307,wall,caught,,0,0.78,0.6,wall
+20250327_KcjWzmT_Np4,3458.57,"2025, white glove","2025, left side, from 0:53",4,pass,2.43,0.33,-199,-273,-234,lane,lost later,3-rod did not hold it,10,0.59,0.58,wall
+20250327_KcjWzmT_Np4,3479.93,"2025, white glove","2025, left side, from 0:53",4,shot,3.37,0.07,-189,-152,-130,inside,no goal,,-1,0.6,0.64,wall
+20250327_KcjWzmT_Np4,3494.63,"2025, white glove","2025, left side, from 0:53",4,pass,4.83,0.03,-269,-266,-235,lane,5-rod,already closed,-23,0.51,0.56,wall
+20250327_KcjWzmT_Np4,3616.8,"2025, white glove","2025, left side, from 0:53",4,pass,5.87,0.27,-274,-190,-179,inside,lost later,3-rod did not hold it,22,0.43,0.57,wall
+20250327_KcjWzmT_Np4,3643.47,"2025, white glove","2025, left side, from 0:53",4,pass,8.5,0.27,-327,-261,-292,wall,caught,,-1,0.7,0.63,wall
+20250327_KcjWzmT_Np4,3682.67,"2025, white glove","2025, left side, from 0:53",4,pass,6.37,0.27,-241,-290,-316,wall,caught,,14,0.84,0.67,wall
+20250327_KcjWzmT_Np4,3732.23,"2025, white glove","2025, left side, from 0:53",4,pass,5.37,0.43,-200,-271,-239,lane,5-rod,looked open,28,0.5,0.62,wall
+20250327_KcjWzmT_Np4,3848.23,"2025, white glove","2025, left side, from 0:53",4,pass,65.53,0.53,-186,-275,-296,wall,caught,,47,0.73,0.6,wall
+20250327_KcjWzmT_Np4,3870.33,"2025, white glove","2025, left side, from 0:53",4,pass,4.97,0.43,-111,-281,-250,lane,caught,,29,0.53,0.65,wall
+20250327_KcjWzmT_Np4,3922.97,"2025, white glove","2025, left side, from 0:53",4,pass,11.0,0.13,-234,-246,-313,wall,5-rod,looked open,6,0.55,0.5,lane
+20250327_KcjWzmT_Np4,3927.43,"2025, white glove","2025, left side, from 0:53",4,pass,3.87,0.03,-272,-245,-146,inside,caught,,11,0.6,0.61,wall
+20250327_KcjWzmT_Np4,4038.97,"2025, white glove","2025, left side, from 0:53",4,pass,9.47,0.23,-202,-242,-290,wall,5-rod,the 5-rod got there,5,0.83,0.66,wall
+20250327_KcjWzmT_Np4,4040.8,"2025, white glove","2025, left side, from 0:53",4,pass,1.23,0.6,-173,-255,-298,wall,caught,,17,0.88,0.67,wall
+20250327_KcjWzmT_Np4,4104.57,"2025, white glove","2025, left side, from 0:53",4,pass,5.07,0.23,-242,-291,-225,lane,5-rod,the 5-rod got there,1,0.67,0.49,lane
+20250327_KcjWzmT_Np4,4129.63,"2025, white glove","2025, left side, from 0:53",4,pass,2.5,0.17,-329,-293,-258,lane,caught,,20,0.51,0.62,wall
+20250327_KcjWzmT_Np4,4150.07,"2025, white glove","2025, left side, from 0:53",4,pass,2.8,0.07,-308,-287,-285,wall,caught,,10,0.77,0.6,wall
+20250327_KcjWzmT_Np4,4398.6,"2025, white glove","2025, left side, from 0:53",4,pass,3.73,0.1,-31,-31,-35,middle,5-rod,looked open,13,,0.67,wall
+20250327_KcjWzmT_Np4,4482.17,"2025, white glove","2025, left side, from 0:53",4,pass,8.8,0.03,-310,-304,-312,wall,5-rod,closed before the hit,-19,0.75,0.57,wall
+20250327_KcjWzmT_Np4,4483.73,"2025, white glove","2025, left side, from 0:53",4,pass,0.93,0.5,-91,-259,-218,lane,5-rod,closed before the hit,-27,0.66,0.57,lane
+20250327_KcjWzmT_Np4,1445.23,"2025, left side, from 0:22","2025, white glove",3,shot,4.87,0.27,-301,-271,-232,lane,no goal,,26,0.86,0.5,lane
+20250327_KcjWzmT_Np4,1456.67,"2025, left side, from 0:22","2025, white glove",3,pass,3.87,0.07,-282,-270,-175,inside,5-rod,looked open,24,0.41,0.52,lane
+20250327_KcjWzmT_Np4,1525.8,"2025, left side, from 0:22","2025, white glove",3,pass,9.77,0.57,-177,-268,-291,wall,5-rod,already closed,-10,0.34,0.5,lane
+20250327_KcjWzmT_Np4,1535.6,"2025, left side, from 0:22","2025, white glove",3,pass,9.53,0.73,-170,-241,-217,lane,caught,,15,0.73,0.61,lane
+20250327_KcjWzmT_Np4,1551.97,"2025, left side, from 0:22","2025, white glove",3,pass,0.53,0.03,-321,-320,-294,wall,5-rod,already closed,-16,0.62,0.61,lane
+20250327_KcjWzmT_Np4,1663.83,"2025, left side, from 0:22","2025, white glove",3,pass,4.47,0.17,-254,-234,-223,lane,caught,,20,0.8,0.7,lane
+20250327_KcjWzmT_Np4,1672.37,"2025, left side, from 0:22","2025, white glove",3,pass,2.17,0.07,-261,-251,-224,lane,caught,,19,0.76,0.58,lane
+20250327_KcjWzmT_Np4,1731.53,"2025, left side, from 0:22","2025, white glove",3,pass,7.0,0.1,-215,-232,-234,lane,5-rod,the 5-rod got there,2,0.78,0.61,lane
+20250327_KcjWzmT_Np4,1734.33,"2025, left side, from 0:22","2025, white glove",3,pass,2.53,0.57,-212,-277,-256,lane,lost later,3-rod did not hold it,16,0.76,0.57,lane
+20250327_KcjWzmT_Np4,1784.23,"2025, left side, from 0:22","2025, white glove",3,pass,4.07,0.7,-178,-273,-255,lane,lost later,own 3-rod not there,24,0.74,0.61,lane
+20250327_KcjWzmT_Np4,1986.87,"2025, left side, from 0:22","2025, white glove",3,pass,4.73,0.57,-205,-275,-237,lane,lost later,own 3-rod not there,28,0.78,0.49,lane
+20250327_KcjWzmT_Np4,2010.03,"2025, left side, from 0:22","2025, white glove",3,pass,2.1,0.47,-162,-237,-224,lane,lost later,3-rod did not hold it,15,0.76,0.5,lane
+20250327_KcjWzmT_Np4,2032.37,"2025, left side, from 0:22","2025, white glove",3,shot,2.73,0.6,-211,-272,-228,lane,no goal,,19,0.73,0.57,lane
+20250327_KcjWzmT_Np4,2084.87,"2025, left side, from 0:22","2025, white glove",3,pass,4.77,0.2,-256,-227,-214,lane,5-rod,already closed,5,0.8,0.64,lane
+20250327_KcjWzmT_Np4,2107.9,"2025, left side, from 0:22","2025, white glove",3,pass,0.6,0.13,-321,-299,-289,wall,5-rod,closed before the hit,-5,0.69,0.63,lane
+20250327_KcjWzmT_Np4,2114.37,"2025, left side, from 0:22","2025, white glove",3,shot,4.13,0.37,-245,-135,-112,middle,no goal,,21,,0.61,lane
+20250327_KcjWzmT_Np4,2193.17,"2025, left side, from 0:22","2025, white glove",3,pass,3.77,0.4,-308,-268,-291,wall,lost later,3-rod did not hold it,67,0.56,0.65,lane
+20250327_KcjWzmT_Np4,2320.83,"2025, left side, from 0:22","2025, white glove",3,pass,5.47,0.37,-237,-177,-210,lane,caught,,12,0.7,0.64,lane
+20250327_KcjWzmT_Np4,2466.07,"2025, left side, from 0:22","2025, white glove",3,pass,0.63,0.13,-184,-300,-319,wall,caught,,103,0.81,0.79,lane
+20250327_KcjWzmT_Np4,2522.77,"2025, left side, from 0:22","2025, white glove",3,pass,3.17,0.43,-180,-248,-264,lane,caught,,8,0.81,0.66,lane
+20250327_KcjWzmT_Np4,2531.83,"2025, left side, from 0:22","2025, white glove",3,pass,5.23,0.17,-250,-230,-222,lane,caught,,25,0.75,0.63,lane
+20250327_KcjWzmT_Np4,2671.03,"2025, left side, from 0:22","2025, white glove",3,pass,7.87,0.17,-188,-311,-307,wall,lost later,3-rod did not hold it,35,0.53,0.61,lane
+20250327_KcjWzmT_Np4,2705.9,"2025, left side, from 0:22","2025, white glove",3,pass,6.47,0.57,-198,-270,-301,wall,5-rod,already closed,0,0.42,0.55,lane
+20250327_KcjWzmT_Np4,2744.37,"2025, left side, from 0:22","2025, white glove",3,pass,7.03,0.27,-239,-202,-194,inside,lost later,own 3-rod not there,-6,0.47,0.59,lane
+20250327_KcjWzmT_Np4,2790.57,"2025, left side, from 0:22","2025, white glove",3,pass,5.17,0.1,-282,-264,-246,lane,caught,,23,0.78,0.65,lane
+20250327_KcjWzmT_Np4,2851.0,"2025, left side, from 0:22","2025, white glove",3,shot,10.43,0.3,-245,-139,-116,middle,no goal,,30,,0.6,lane
+20250327_KcjWzmT_Np4,2870.33,"2025, left side, from 0:22","2025, white glove",3,pass,3.3,0.13,-173,-275,-244,lane,caught,,29,0.79,0.72,lane
+20250327_KcjWzmT_Np4,2915.07,"2025, left side, from 0:22","2025, white glove",3,pass,7.8,0.63,-172,-297,-295,wall,5-rod,closed before the hit,-17,0.75,0.73,lane
+20250327_KcjWzmT_Np4,3348.0,"2025, left side, from 0:53","2025, white glove",3,pass,12.2,0.13,-314,-304,-322,wall,caught,,15,0.29,0.59,lane
+20250327_KcjWzmT_Np4,3382.87,"2025, left side, from 0:53","2025, white glove",3,pass,10.27,0.03,-280,-278,-261,lane,caught,,28,0.86,0.63,lane
+20250327_KcjWzmT_Np4,3405.8,"2025, left side, from 0:53","2025, white glove",3,pass,2.93,1.17,160,-209,-217,lane,caught,,5,0.81,0.56,lane
+20250327_KcjWzmT_Np4,3430.57,"2025, left side, from 0:53","2025, white glove",3,pass,1.07,0.47,-71,-216,-218,lane,caught,,34,0.75,0.61,lane
+20250327_KcjWzmT_Np4,3511.03,"2025, left side, from 0:53","2025, white glove",3,pass,1.93,0.13,-208,-316,-318,wall,caught,,25,0.59,0.58,lane
+20250327_KcjWzmT_Np4,3676.1,"2025, left side, from 0:53","2025, white glove",3,pass,8.0,0.13,-277,-264,-231,lane,5-rod,looked open,13,0.78,0.6,lane
+20250327_KcjWzmT_Np4,3734.87,"2025, left side, from 0:53","2025, white glove",3,pass,2.47,0.13,-245,-181,-113,middle,caught,,2,,0.62,lane
+20250327_KcjWzmT_Np4,3865.13,"2025, left side, from 0:53","2025, white glove",3,pass,6.97,0.0,-298,-298,-236,lane,5-rod,looked open,17,0.79,0.6,lane
+20250327_KcjWzmT_Np4,3886.77,"2025, left side, from 0:53","2025, white glove",3,pass,6.13,0.67,-215,-288,-264,lane,5-rod,the 5-rod got there,-17,0.67,0.65,inside
+20250327_KcjWzmT_Np4,3899.7,"2025, left side, from 0:53","2025, white glove",3,pass,4.5,0.23,-185,-265,-316,wall,caught,,14,0.66,0.69,lane
+20250327_KcjWzmT_Np4,3978.57,"2025, left side, from 0:53","2025, white glove",3,pass,16.53,0.5,-187,-253,-221,lane,lost later,3-rod did not hold it,16,0.72,0.65,lane
+20250327_KcjWzmT_Np4,4007.83,"2025, left side, from 0:53","2025, white glove",3,shot,2.63,0.13,-176,-296,-249,lane,no goal,,35,0.83,0.61,lane
+20250327_KcjWzmT_Np4,4018.07,"2025, left side, from 0:53","2025, white glove",3,pass,6.0,0.2,-170,-250,-299,wall,caught,,76,0.61,0.63,lane
+20250327_KcjWzmT_Np4,4029.33,"2025, left side, from 0:53","2025, white glove",3,pass,0.73,0.17,-32,-23,-21,middle,5-rod,looked open,10,,0.46,lane
+20250327_KcjWzmT_Np4,4061.8,"2025, left side, from 0:53","2025, white glove",3,pass,7.47,0.63,-205,-269,-289,wall,5-rod,already closed,-14,0.46,0.61,lane
+20250327_KcjWzmT_Np4,4074.4,"2025, left side, from 0:53","2025, white glove",3,pass,3.37,0.5,-217,-263,-234,lane,caught,,23,0.84,0.61,lane
+20250327_KcjWzmT_Np4,4109.03,"2025, left side, from 0:53","2025, white glove",3,pass,4.23,0.27,-250,-155,-154,inside,5-rod,the 5-rod got there,-16,0.75,0.63,lane
+20250327_KcjWzmT_Np4,4126.97,"2025, left side, from 0:53","2025, white glove",3,pass,6.6,0.2,-196,-243,-240,lane,5-rod,the 5-rod got there,-2,0.8,0.6,lane
+20250327_KcjWzmT_Np4,4146.83,"2025, left side, from 0:53","2025, white glove",3,pass,3.6,0.03,-257,-256,-252,lane,5-rod,looked open,7,0.81,0.62,lane
+20250327_KcjWzmT_Np4,4229.37,"2025, left side, from 0:53","2025, white glove",3,pass,11.2,0.27,-208,-259,-234,lane,caught,,25,0.84,0.63,lane
+20250327_KcjWzmT_Np4,4244.3,"2025, left side, from 0:53","2025, white glove",3,shot,0.73,0.33,-15,-87,-71,middle,no goal,,30,,0.77,lane
+20250327_KcjWzmT_Np4,4278.37,"2025, left side, from 0:53","2025, white glove",3,pass,11.2,0.23,-211,-248,-248,lane,caught,,11,0.78,0.6,lane
+20250327_KcjWzmT_Np4,4304.83,"2025, left side, from 0:53","2025, white glove",3,pass,1.67,0.07,-201,-276,-310,wall,lost later,own 3-rod not there,-20,0.41,0.68,inside
+20250327_KcjWzmT_Np4,4336.7,"2025, left side, from 0:53","2025, white glove",3,pass,4.93,0.47,-188,-278,-280,wall,lost later,own 3-rod not there,-13,0.49,0.63,lane
+20250327_KcjWzmT_Np4,4399.17,"2025, left side, from 0:53","2025, white glove",3,pass,0.53,0.57,-31,-48,46,middle,5-rod,already closed,-5,,0.59,lane
+20250327_KcjWzmT_Np4,4460.2,"2025, left side, from 0:53","2025, white glove",3,pass,6.2,0.13,-200,-259,-236,lane,5-rod,looked open,16,0.88,0.68,lane
+20260417_fwW8medPktY,228.42,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,8.27,0.53,-67,-309,-320,wall,lost later,3-rod did not hold it,25,0.84,0.6,wall
+20260417_fwW8medPktY,281.38,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,6.95,0.37,-200,-284,-216,lane,caught,,-24,0.45,0.62,wall
+20260417_fwW8medPktY,343.68,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,6.15,0.13,-263,-254,-288,wall,5-rod,looked open,32,0.85,0.65,wall
+20260417_fwW8medPktY,400.25,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,3.72,0.87,-267,-138,-124,inside,caught,,33,0.64,0.63,wall
+20260417_fwW8medPktY,433.73,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,6.85,0.1,-291,-288,-320,wall,lost later,3-rod did not hold it,6,0.85,0.68,wall
+20260417_fwW8medPktY,533.18,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,1.37,0.23,-293,-238,-215,lane,5-rod,looked open,7,0.56,0.54,wall
+20260417_fwW8medPktY,561.02,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,6.8,0.72,-231,-68,-36,middle,caught,,5,,0.62,wall
+20260417_fwW8medPktY,663.35,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,5.77,0.28,-247,-179,-165,inside,lost later,own 3-rod not there,28,0.64,0.64,wall
+20260417_fwW8medPktY,732.03,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,3.02,0.65,-64,-289,-257,lane,lost later,own 3-rod not there,24,0.45,0.61,wall
+20260417_fwW8medPktY,802.85,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,5.32,0.33,-63,-178,-207,lane,lost later,3-rod did not hold it,18,0.36,0.59,wall
+20260417_fwW8medPktY,829.6,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,7.78,0.2,-119,-170,-144,inside,caught,,7,0.37,0.53,wall
+20260417_fwW8medPktY,877.05,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,8.63,0.15,-186,-226,-223,lane,caught,,13,0.47,0.66,wall
+20260417_fwW8medPktY,917.8,"April 2026, right side, white glove","April 2026, dark hoodie",4,pass,5.02,0.8,-76,-303,-322,wall,caught,,41,0.8,0.69,wall
+20260417_fwW8medPktY,19.18,"April 2026, dark hoodie","April 2026, right side, white glove",3,pass,2.35,0.0,-304,-304,-219,lane,5-rod,already closed,-5,0.43,0.54,wall
+20260417_fwW8medPktY,23.18,"April 2026, dark hoodie","April 2026, right side, white glove",3,pass,3.35,0.5,-61,-315,-285,wall,lost later,own 3-rod not there,15,0.73,0.6,wall
+20260417_fwW8medPktY,62.22,"April 2026, dark hoodie","April 2026, right side, white glove",3,pass,9.37,0.5,-254,-190,-227,lane,caught,,16,0.48,0.6,wall
+20260417_fwW8medPktY,262.12,"April 2026, dark hoodie","April 2026, right side, white glove",3,pass,10.78,0.5,-192,-293,-247,lane,caught,,1,0.67,0.48,lane
+20260417_fwW8medPktY,413.32,"April 2026, dark hoodie","April 2026, right side, white glove",3,pass,1.92,0.3,-245,-266,-227,lane,caught,,19,0.56,0.6,wall
+20260417_fwW8medPktY,540.32,"April 2026, dark hoodie","April 2026, right side, white glove",3,pass,6.98,0.02,-193,-194,-200,lane,caught,,1,0.69,0.47,lane
+20260417_fwW8medPktY,633.02,"April 2026, dark hoodie","April 2026, right side, white glove",3,pass,9.6,0.25,-260,-183,-160,inside,caught,,11,0.47,0.6,wall
+20260417_fwW8medPktY,726.78,"April 2026, dark hoodie","April 2026, right side, white glove",3,pass,10.3,1.05,-196,-287,-328,wall,5-rod,closed before the hit,-9,0.66,0.56,wall
+20260417_fwW8medPktY,744.9,"April 2026, dark hoodie","April 2026, right side, white glove",3,shot,1.8,0.12,-318,-291,-225,lane,no goal,,16,0.34,0.55,wall
+20260417_fwW8medPktY,779.4,"April 2026, dark hoodie","April 2026, right side, white glove",3,pass,2.35,0.68,-85,-231,-295,wall,5-rod,the 5-rod got there,-19,0.79,0.61,wall
+20260417_fwW8medPktY,797.28,"April 2026, dark hoodie","April 2026, right side, white glove",3,pass,14.05,0.1,-318,-291,-117,middle,5-rod,already closed,-9,,0.58,wall
+20260417_fwW8medPktY,1865.69,"April 2026, white T-shirt","April 2026, black and white print",4,shot,2.08,0.27,-323,-248,-219,lane,no goal,,17,0.46,0.59,wall
+20260417_fwW8medPktY,1896.22,"April 2026, white T-shirt","April 2026, black and white print",4,pass,2.12,0.13,-211,-298,-327,wall,caught,,2,0.79,0.63,wall
+20260417_fwW8medPktY,1936.39,"April 2026, white T-shirt","April 2026, black and white print",4,pass,5.97,0.0,-265,-271,-234,lane,caught,,27,0.39,0.63,wall
+20260417_fwW8medPktY,1962.54,"April 2026, white T-shirt","April 2026, black and white print",4,pass,6.4,0.15,-256,-269,-301,wall,caught,,14,0.69,0.63,wall
+20260417_fwW8medPktY,2007.74,"April 2026, white T-shirt","April 2026, black and white print",4,pass,8.3,0.08,-257,-246,-211,lane,caught,,29,0.37,0.59,wall
+20260417_fwW8medPktY,2068.02,"April 2026, white T-shirt","April 2026, black and white print",4,pass,8.77,0.02,-255,-257,-227,lane,caught,,28,0.51,0.64,wall
+20260417_fwW8medPktY,2120.02,"April 2026, white T-shirt","April 2026, black and white print",4,pass,6.87,0.03,-296,-277,-181,inside,lost later,own 3-rod not there,31,0.65,0.64,wall
+20260417_fwW8medPktY,2143.74,"April 2026, white T-shirt","April 2026, black and white print",4,shot,4.4,0.17,-196,-233,-174,inside,goal,,29,0.59,0.61,wall
+20260417_fwW8medPktY,2182.79,"April 2026, white T-shirt","April 2026, black and white print",4,pass,11.85,0.03,-253,-250,-323,wall,5-rod,the 5-rod got there,6,0.86,0.69,wall
+20260417_fwW8medPktY,2210.54,"April 2026, white T-shirt","April 2026, black and white print",4,pass,13.4,0.32,-229,-269,-306,wall,5-rod,looked open,94,0.82,0.61,wall
+20260417_fwW8medPktY,2221.82,"April 2026, white T-shirt","April 2026, black and white print",4,pass,3.98,0.1,-254,-264,-244,lane,5-rod,already closed,-21,0.46,0.63,wall
+20260417_fwW8medPktY,2275.59,"April 2026, white T-shirt","April 2026, black and white print",4,pass,6.5,0.28,-246,-149,-166,inside,lost later,own 3-rod not there,2,0.62,0.61,wall
+20260417_fwW8medPktY,2329.09,"April 2026, white T-shirt","April 2026, black and white print",4,pass,7.85,0.4,-213,-286,-306,wall,caught,,84,0.82,0.63,wall
+20260417_fwW8medPktY,2365.55,"April 2026, white T-shirt","April 2026, black and white print",4,pass,4.42,0.07,-261,-245,-235,lane,5-rod,already closed,-14,0.45,0.63,wall
+20260417_fwW8medPktY,2562.85,"April 2026, white T-shirt","April 2026, black and white print",4,pass,3.25,0.27,-210,-247,-291,wall,5-rod,already closed,-11,0.75,0.6,wall
+20260417_fwW8medPktY,2594.7,"April 2026, white T-shirt","April 2026, black and white print",4,pass,3.05,0.02,-222,-225,-222,lane,caught,,25,0.52,0.65,wall
+20260417_fwW8medPktY,2802.92,"April 2026, white T-shirt","April 2026, black and white print",4,pass,10.17,0.12,-209,-223,-232,lane,5-rod,closed before the hit,-19,0.63,0.61,wall
+20260417_fwW8medPktY,2805.79,"April 2026, white T-shirt","April 2026, black and white print",4,pass,2.45,0.3,-235,-257,-300,wall,5-rod,the 5-rod got there,-13,0.83,0.71,wall
+20260417_fwW8medPktY,2872.02,"April 2026, white T-shirt","April 2026, black and white print",4,pass,7.78,0.4,-195,-290,-319,wall,5-rod,the 5-rod got there,-1,0.83,0.72,wall
+20260417_fwW8medPktY,2886.42,"April 2026, white T-shirt","April 2026, black and white print",4,pass,5.67,0.02,-247,-247,-220,lane,caught,,30,0.44,0.63,wall
+20260417_fwW8medPktY,2921.59,"April 2026, white T-shirt","April 2026, black and white print",4,pass,8.33,0.4,-205,-266,-321,wall,caught,,7,0.77,0.63,wall
+20260417_fwW8medPktY,3063.22,"April 2026, white T-shirt","April 2026, black and white print",4,pass,9.53,0.42,-218,-256,-224,lane,caught,,16,0.58,0.6,wall
+20260417_fwW8medPktY,3181.49,"April 2026, white T-shirt","April 2026, black and white print",4,pass,8.8,1.17,64,-252,-302,wall,5-rod,closed before the hit,-19,0.71,0.62,wall
+20260417_fwW8medPktY,3262.04,"April 2026, white T-shirt","April 2026, black and white print",4,pass,6.28,0.02,-269,-270,-223,lane,caught,,13,0.49,0.65,wall
+20260417_fwW8medPktY,3320.19,"April 2026, white T-shirt","April 2026, black and white print",4,shot,3.47,0.15,-107,-25,-40,middle,no goal,,31,,0.63,wall
+20260417_fwW8medPktY,3422.35,"April 2026, white T-shirt","April 2026, black and white print",4,pass,7.43,0.15,-185,-199,-206,lane,caught,,5,0.48,0.61,wall
+20260417_fwW8medPktY,1913.2,"April 2026, black and white print","April 2026, white T-shirt",3,pass,8.65,0.22,-184,-276,-319,wall,lost later,3-rod did not hold it,40,0.62,0.55,lane
+20260417_fwW8medPktY,1955.92,"April 2026, black and white print","April 2026, white T-shirt",3,pass,5.4,0.27,-201,-273,-318,wall,5-rod,closed before the hit,-6,0.62,0.49,wall
+20260417_fwW8medPktY,1985.89,"April 2026, black and white print","April 2026, white T-shirt",3,pass,13.83,0.22,-250,-165,-147,inside,caught,,-2,0.32,0.52,lane
+20260417_fwW8medPktY,2028.44,"April 2026, black and white print","April 2026, white T-shirt",3,pass,8.22,1.12,-180,-284,-314,wall,caught,,38,0.56,0.53,lane
+20260417_fwW8medPktY,2154.54,"April 2026, black and white print","April 2026, white T-shirt",3,shot,6.25,0.47,-243,-10,5,middle,goal,,4,,0.58,lane
+20260417_fwW8medPktY,2217.62,"April 2026, black and white print","April 2026, white T-shirt",3,pass,6.88,0.3,-317,-240,-113,middle,5-rod,already closed,-20,,0.62,lane
+20260417_fwW8medPktY,2288.79,"April 2026, black and white print","April 2026, white T-shirt",3,pass,6.1,0.25,-248,-175,-202,lane,5-rod,looked open,8,0.63,0.55,lane
+20260417_fwW8medPktY,2294.1,"April 2026, black and white print","April 2026, white T-shirt",3,pass,4.8,0.18,-318,-274,-228,lane,caught,,8,0.52,0.57,wall
+20260417_fwW8medPktY,2331.0,"April 2026, black and white print","April 2026, white T-shirt",3,pass,1.07,0.32,-235,-171,-131,inside,caught,,0,0.36,0.56,lane
+20260417_fwW8medPktY,2354.15,"April 2026, black and white print","April 2026, white T-shirt",3,shot,1.43,0.25,-94,-182,-159,inside,no goal,,-3,0.36,0.54,lane
+20260417_fwW8medPktY,2372.24,"April 2026, black and white print","April 2026, white T-shirt",3,pass,6.5,0.05,-277,-267,-232,lane,caught,,30,0.73,0.54,lane
+20260417_fwW8medPktY,2566.69,"April 2026, black and white print","April 2026, white T-shirt",3,pass,3.58,0.23,-42,-125,-193,inside,lost later,own 3-rod not there,7,0.39,0.56,lane
+20260417_fwW8medPktY,2591.44,"April 2026, black and white print","April 2026, white T-shirt",3,pass,6.73,0.25,-252,-162,-164,inside,5-rod,looked open,19,0.5,0.58,lane
+20260417_fwW8medPktY,2615.19,"April 2026, black and white print","April 2026, white T-shirt",3,pass,7.6,0.35,-213,-248,-221,lane,lost later,3-rod did not hold it,-8,0.57,0.58,wall
+20260417_fwW8medPktY,2708.89,"April 2026, black and white print","April 2026, white T-shirt",3,pass,9.67,0.95,-194,-280,-307,wall,caught,,44,0.63,0.54,wall
+20260417_fwW8medPktY,2720.34,"April 2026, black and white print","April 2026, white T-shirt",3,pass,2.3,0.62,-274,-29,-9,middle,5-rod,already closed,-10,,0.56,lane
+20260417_fwW8medPktY,2792.5,"April 2026, black and white print","April 2026, white T-shirt",3,pass,5.35,0.18,-191,-267,-313,wall,5-rod,closed before the hit,-19,0.57,0.61,lane
+20260417_fwW8medPktY,2880.6,"April 2026, black and white print","April 2026, white T-shirt",3,pass,8.38,0.05,-284,-273,-210,lane,5-rod,closed before the hit,2,0.66,0.55,lane
+20260417_fwW8medPktY,2946.45,"April 2026, black and white print","April 2026, white T-shirt",3,pass,6.15,0.0,-263,-263,-230,lane,5-rod,closed before the hit,-23,0.7,0.54,lane
+20260417_fwW8medPktY,2972.92,"April 2026, black and white print","April 2026, white T-shirt",3,pass,1.03,0.28,-246,-174,-188,inside,caught,,28,0.47,0.59,lane
+20260417_fwW8medPktY,3004.19,"April 2026, black and white print","April 2026, white T-shirt",3,pass,8.53,0.23,-197,-275,-328,wall,5-rod,closed before the hit,-7,0.64,0.52,wall
+20260417_fwW8medPktY,3008.87,"April 2026, black and white print","April 2026, white T-shirt",3,pass,4.02,0.18,-273,-235,-153,inside,caught,,-8,0.45,0.6,wall
+20260417_fwW8medPktY,3081.55,"April 2026, black and white print","April 2026, white T-shirt",3,pass,8.03,0.75,-172,-238,-220,lane,caught,,13,0.76,0.53,lane
+20260417_fwW8medPktY,3114.05,"April 2026, black and white print","April 2026, white T-shirt",3,shot,8.82,0.23,-258,-175,-131,inside,no goal,,26,0.38,0.55,lane
+20260417_fwW8medPktY,3187.7,"April 2026, black and white print","April 2026, white T-shirt",3,shot,6.02,0.57,-247,-43,-23,middle,no goal,,4,,0.56,lane
+20260417_fwW8medPktY,3325.62,"April 2026, black and white print","April 2026, white T-shirt",3,pass,4.42,0.27,-68,-163,-244,lane,lost later,own 3-rod not there,19,0.56,0.59,wall
+20260417_fwW8medPktY,3373.24,"April 2026, black and white print","April 2026, white T-shirt",3,pass,6.3,0.55,-232,-4,65,middle,5-rod,looked open,32,,0.64,wall
+20260417_fwW8medPktY,3392.44,"April 2026, black and white print","April 2026, white T-shirt",3,pass,11.2,0.18,-200,-246,-221,lane,lost later,3-rod did not hold it,20,0.65,0.53,lane
+20260417_fwW8medPktY,3448.72,"April 2026, black and white print","April 2026, white T-shirt",3,pass,8.9,0.05,-312,-303,-282,wall,5-rod,already closed,-16,0.49,0.54,lane
+20260417_fwW8medPktY,5223.74,"April 2026, black and white print","April 2026, striped shirt",3,shot,8.25,0.28,-257,-178,-144,inside,no goal,,7,0.44,0.58,wall
+20260417_fwW8medPktY,5355.27,"April 2026, black and white print","April 2026, striped shirt",3,pass,9.33,0.08,-278,-263,-242,lane,caught,,6,0.59,0.61,wall
+20260417_fwW8medPktY,5384.34,"April 2026, black and white print","April 2026, striped shirt",3,pass,7.48,0.05,-174,-180,-202,lane,lost later,own 3-rod not there,-1,0.41,0.61,wall
+20260417_fwW8medPktY,5444.65,"April 2026, black and white print","April 2026, striped shirt",3,pass,5.02,0.3,-318,-242,-215,lane,caught,,6,0.48,0.56,wall
+20260417_fwW8medPktY,5556.62,"April 2026, black and white print","April 2026, striped shirt",3,pass,8.65,0.32,-249,-150,-103,middle,5-rod,closed before the hit,0,,0.51,lane
+20260417_fwW8medPktY,5562.15,"April 2026, black and white print","April 2026, striped shirt",3,pass,5.08,0.83,-194,-272,-235,lane,caught,,21,0.63,0.56,lane
+20260417_fwW8medPktY,5623.57,"April 2026, black and white print","April 2026, striped shirt",3,pass,11.35,0.2,-204,-264,-217,lane,5-rod,the 5-rod got there,-6,0.59,0.56,wall
+20260417_fwW8medPktY,5628.27,"April 2026, black and white print","April 2026, striped shirt",3,pass,4.03,0.0,-277,-287,-228,lane,caught,,19,0.73,0.58,lane
+20260417_fwW8medPktY,5725.94,"April 2026, black and white print","April 2026, striped shirt",3,pass,7.08,0.22,-53,-145,-192,inside,caught,,32,0.53,0.58,wall
+20260417_fwW8medPktY,5785.99,"April 2026, black and white print","April 2026, striped shirt",3,pass,0.75,0.03,-248,-247,-242,lane,caught,,17,0.59,0.52,wall
+20260417_fwW8medPktY,5796.24,"April 2026, black and white print","April 2026, striped shirt",3,shot,7.0,0.02,-317,-293,-238,lane,no goal,,28,0.56,0.58,wall
+20260417_fwW8medPktY,5959.22,"April 2026, black and white print","April 2026, striped shirt",3,pass,8.6,0.38,-264,-165,-152,inside,caught,,34,0.55,0.6,wall
+20260417_fwW8medPktY,6052.22,"April 2026, black and white print","April 2026, striped shirt",3,pass,6.97,0.02,-283,-284,-228,lane,caught,,21,0.56,0.62,wall
+20260417_fwW8medPktY,6174.67,"April 2026, black and white print","April 2026, striped shirt",3,pass,12.15,0.28,-315,-237,-156,inside,caught,,14,0.47,0.59,lane
+20260417_fwW8medPktY,6286.94,"April 2026, black and white print","April 2026, striped shirt",3,pass,4.27,0.22,-83,-152,-196,lane,caught,,20,0.37,0.61,wall
+20260417_fwW8medPktY,6331.64,"April 2026, black and white print","April 2026, striped shirt",3,shot,5.67,0.45,-237,-11,-20,middle,no goal,,25,,0.5,lane
+20260417_fwW8medPktY,6416.27,"April 2026, black and white print","April 2026, striped shirt",3,pass,4.25,0.27,-193,-268,-315,wall,lost later,3-rod did not hold it,65,0.38,0.47,lane
+20260417_fwW8medPktY,6423.69,"April 2026, black and white print","April 2026, striped shirt",3,pass,0.53,0.18,-9,-56,-88,middle,5-rod,looked open,10,,0.59,wall
+20260417_fwW8medPktY,6433.24,"April 2026, black and white print","April 2026, striped shirt",3,pass,4.8,0.2,-197,-268,-319,wall,5-rod,already closed,-1,0.48,0.53,lane
+20260417_fwW8medPktY,6463.69,"April 2026, black and white print","April 2026, striped shirt",3,pass,7.95,0.28,-313,-277,-289,wall,caught,,60,0.96,0.63,wall
+20260417_fwW8medPktY,6518.22,"April 2026, black and white print","April 2026, striped shirt",3,pass,10.63,0.43,-200,-285,-305,wall,caught,,1,0.67,0.56,wall
+20260417_fwW8medPktY,6542.64,"April 2026, black and white print","April 2026, striped shirt",3,pass,7.17,0.58,-182,-269,-270,lane,caught,,7,0.64,0.62,wall
+20260417_fwW8medPktY,6599.44,"April 2026, black and white print","April 2026, striped shirt",3,pass,6.85,0.12,-319,-275,-233,lane,caught,,22,0.55,0.53,wall
+20260417_fwW8medPktY,6639.95,"April 2026, black and white print","April 2026, striped shirt",3,pass,7.72,0.27,-195,-266,-303,wall,5-rod,closed before the hit,-22,0.7,0.6,wall
+20260417_fwW8medPktY,6645.57,"April 2026, black and white print","April 2026, striped shirt",3,shot,5.03,0.23,-261,-170,-140,inside,no goal,,13,0.46,0.56,lane
+20260417_fwW8medPktY,6703.82,"April 2026, black and white print","April 2026, striped shirt",3,shot,7.97,0.02,-272,-272,-235,lane,goal,,2,0.5,0.57,wall
+20260417_fwW8medPktY,6847.64,"April 2026, black and white print","April 2026, striped shirt",3,pass,7.85,0.12,-188,-306,-320,wall,caught,,50,0.72,0.6,wall
+20260417_fwW8medPktY,4034.76,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,1.48,0.15,-187,-237,-298,wall,5-rod,closed before the hit,-18,0.62,0.62,inside
+20260417_fwW8medPktY,4043.41,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,3.35,0.63,-188,-332,-328,wall,caught,,-7,0.65,0.59,wall
+20260417_fwW8medPktY,4124.43,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,2.28,0.1,-303,-286,-227,lane,caught,,33,0.65,0.48,lane
+20260417_fwW8medPktY,4130.35,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,3.98,0.02,-275,-272,-304,wall,5-rod,closed before the hit,-21,0.62,0.55,wall
+20260417_fwW8medPktY,4134.93,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,3.98,0.37,-243,-142,-116,middle,caught,,13,,0.52,lane
+20260417_fwW8medPktY,4140.01,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,3.0,0.43,-193,-262,-312,wall,5-rod,the 5-rod got there,3,0.72,0.58,lane
+20260417_fwW8medPktY,4164.26,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,4.62,0.8,-105,-148,-129,inside,5-rod,closed before the hit,-14,0.42,0.52,lane
+20260417_fwW8medPktY,4167.53,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,3.05,0.02,-276,-268,-266,lane,5-rod,looked open,40,0.64,0.49,lane
+20260417_fwW8medPktY,4178.38,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,3.02,0.97,-125,-308,-325,wall,caught,,0,0.61,0.64,lane
+20260417_fwW8medPktY,4184.21,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,3.88,0.8,-321,-181,-160,inside,caught,,33,0.47,0.55,lane
+20260417_fwW8medPktY,4203.16,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,2.32,0.52,-253,-124,-153,inside,caught,,-2,0.39,0.52,lane
+20260417_fwW8medPktY,4209.83,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,3.62,0.47,-307,-194,-196,lane,5-rod,the 5-rod got there,2,0.62,0.55,lane
+20260417_fwW8medPktY,4213.86,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,1.73,0.48,-179,-211,-268,lane,lost later,own 3-rod not there,15,0.67,0.54,lane
+20260417_fwW8medPktY,4219.36,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,1.53,0.85,-109,-304,-326,wall,caught,,8,0.5,0.49,lane
+20260417_fwW8medPktY,4222.46,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,2.02,0.23,-332,-285,-248,lane,caught,,16,0.72,0.5,lane
+20260417_fwW8medPktY,4226.18,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,1.5,0.1,-259,-235,-176,inside,caught,,35,0.32,0.48,lane
+20260417_fwW8medPktY,4230.88,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,2.45,0.68,-321,-212,-212,lane,lost later,3-rod did not hold it,13,0.46,0.61,wall
+20260417_fwW8medPktY,4277.35,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,4.33,0.12,-304,-290,-267,lane,caught,,13,0.58,0.58,wall
+20260417_fwW8medPktY,4306.13,"April 2026, right side, from 1:01","April 2026, left side, white glove",4,pass,6.4,1.05,-100,-267,-317,wall,5-rod,looked open,7,0.71,0.64,wall
+20260417_fwW8medPktY,4036.43,"April 2026, left side, white glove","April 2026, right side, from 1:01",3,pass,1.5,0.15,-230,-210,-185,inside,5-rod,looked open,15,,,
+20260417_fwW8medPktY,4148.71,"April 2026, left side, white glove","April 2026, right side, from 1:01",3,pass,8.55,0.28,-182,-263,-215,lane,5-rod,the 5-rod got there,-19,,,
+20260417_fwW8medPktY,4153.55,"April 2026, left side, white glove","April 2026, right side, from 1:01",3,pass,3.82,1.13,-19,-281,-269,lane,caught,,9,,,
+20260417_fwW8medPktY,4253.65,"April 2026, left side, white glove","April 2026, right side, from 1:01",3,pass,0.68,0.3,-157,-309,-327,wall,caught,,22,,,
+20260417_fwW8medPktY,4313.13,"April 2026, left side, white glove","April 2026, right side, from 1:01",3,pass,6.82,0.27,-193,-260,-232,lane,caught,,24,,,
+20260417_fwW8medPktY,5246.35,"April 2026, striped shirt","April 2026, black and white print",4,pass,8.27,0.9,-61,-259,-285,wall,caught,,26,0.74,0.63,wall
+20260417_fwW8medPktY,5264.02,"April 2026, striped shirt","April 2026, black and white print",4,pass,5.97,0.72,-232,-270,-302,wall,caught,,-11,0.62,0.57,wall
+20260417_fwW8medPktY,5304.17,"April 2026, striped shirt","April 2026, black and white print",4,pass,13.85,0.43,-222,-299,-328,wall,5-rod,looked open,13,0.81,0.63,wall
+20260417_fwW8medPktY,5308.72,"April 2026, striped shirt","April 2026, black and white print",4,pass,4.18,0.6,-205,-278,-308,wall,lost later,own 3-rod not there,7,0.74,0.62,wall
+20260417_fwW8medPktY,5376.69,"April 2026, striped shirt","April 2026, black and white print",4,pass,0.57,0.25,-191,-251,-256,lane,5-rod,looked open,23,0.51,0.62,wall
+20260417_fwW8medPktY,5578.89,"April 2026, striped shirt","April 2026, black and white print",4,pass,5.85,0.3,-203,-253,-316,wall,5-rod,already closed,-16,0.69,0.57,wall
+20260417_fwW8medPktY,5645.49,"April 2026, striped shirt","April 2026, black and white print",4,pass,7.87,0.45,-205,-276,-305,wall,lost later,3-rod did not hold it,12,0.75,0.61,wall
+20260417_fwW8medPktY,5751.49,"April 2026, striped shirt","April 2026, black and white print",4,pass,9.6,0.53,-208,-290,-271,lane,5-rod,closed before the hit,-11,0.52,0.66,wall
+20260417_fwW8medPktY,5785.07,"April 2026, striped shirt","April 2026, black and white print",4,pass,11.58,0.03,-261,-259,-250,lane,5-rod,already closed,-15,0.52,0.58,wall
+20260417_fwW8medPktY,6040.72,"April 2026, striped shirt","April 2026, black and white print",4,shot,6.85,0.33,-186,-272,-310,wall,goal,,19,0.7,0.63,wall
+20260417_fwW8medPktY,6127.32,"April 2026, striped shirt","April 2026, black and white print",4,pass,5.77,0.27,-190,-231,-278,wall,lost later,own 3-rod not there,3,0.71,0.6,wall
+20260417_fwW8medPktY,6208.34,"April 2026, striped shirt","April 2026, black and white print",4,pass,9.17,0.25,-210,-260,-327,wall,5-rod,already closed,-1,0.65,0.55,wall
+20260417_fwW8medPktY,6218.29,"April 2026, striped shirt","April 2026, black and white print",4,pass,9.6,0.33,-196,-253,-294,wall,lost later,own 3-rod not there,-9,0.89,0.62,wall
+20260417_fwW8medPktY,6247.89,"April 2026, striped shirt","April 2026, black and white print",4,pass,8.15,0.33,-322,-257,-268,lane,caught,,7,0.48,0.63,wall
+20260417_fwW8medPktY,6266.95,"April 2026, striped shirt","April 2026, black and white print",4,pass,4.9,0.45,-195,-255,-319,wall,5-rod,closed before the hit,-6,0.77,0.64,wall
+20260417_fwW8medPktY,6272.39,"April 2026, striped shirt","April 2026, black and white print",4,pass,5.05,0.67,-320,-276,-321,wall,caught,,24,0.8,0.63,wall
+20260417_fwW8medPktY,6317.09,"April 2026, striped shirt","April 2026, black and white print",4,pass,9.62,0.1,-208,-294,-321,wall,caught,,53,0.93,0.62,wall
+20260417_fwW8medPktY,6381.14,"April 2026, striped shirt","April 2026, black and white print",4,pass,2.18,0.2,-202,-228,-233,lane,caught,,25,0.39,0.55,wall
+20260417_fwW8medPktY,6387.85,"April 2026, striped shirt","April 2026, black and white print",4,pass,1.08,0.03,-260,-255,-251,lane,caught,,29,0.6,0.47,lane
+20260417_fwW8medPktY,6406.09,"April 2026, striped shirt","April 2026, black and white print",4,pass,11.57,0.45,-188,-224,-217,lane,5-rod,looked open,18,0.46,0.63,wall
+20260417_fwW8medPktY,6410.74,"April 2026, striped shirt","April 2026, black and white print",4,pass,4.12,0.1,-74,-130,-225,lane,5-rod,closed before the hit,-18,0.44,0.6,wall
+20260417_fwW8medPktY,6439.82,"April 2026, striped shirt","April 2026, black and white print",4,pass,6.4,0.0,-282,-292,-251,lane,caught,,30,0.47,0.61,wall
+20260417_fwW8medPktY,6530.32,"April 2026, striped shirt","April 2026, black and white print",4,pass,6.18,0.7,-187,-292,-304,wall,5-rod,the 5-rod got there,-16,0.84,0.65,wall
+20260417_fwW8medPktY,6535.32,"April 2026, striped shirt","April 2026, black and white print",4,pass,4.1,0.35,-214,-256,-331,wall,5-rod,the 5-rod got there,-6,0.81,0.62,wall
+20260417_fwW8medPktY,6560.77,"April 2026, striped shirt","April 2026, black and white print",4,pass,6.72,0.42,-187,-254,-289,wall,5-rod,already closed,-8,0.68,0.59,wall
+20260417_fwW8medPktY,6567.15,"April 2026, striped shirt","April 2026, black and white print",4,pass,5.67,0.13,-318,-298,-300,wall,caught,,0,0.69,0.61,wall
+20260417_fwW8medPktY,6623.89,"April 2026, striped shirt","April 2026, black and white print",4,pass,7.87,0.65,-202,-296,-231,lane,lost later,own 3-rod not there,21,0.52,0.63,wall
+20260417_fwW8medPktY,6695.65,"April 2026, striped shirt","April 2026, black and white print",4,pass,7.63,0.0,-261,-254,-330,wall,5-rod,the 5-rod got there,-5,0.77,0.6,wall
+20260417_fwW8medPktY,6722.89,"April 2026, striped shirt","April 2026, black and white print",4,pass,14.62,0.87,-204,-301,-276,wall,caught,,7,0.75,0.6,wall
+20261204,286.07,"Dec 2026, right side, from 0:00","Dec 2026, jeans shirt",4,pass,22.1,0.47,-202,-295,-267,lane,5-rod,already closed,-21,0.69,0.59,lane
+20261204,288.6,"Dec 2026, right side, from 0:00","Dec 2026, jeans shirt",4,pass,1.93,0.17,-200,-214,-207,lane,lost later,own 3-rod not there,32,0.81,0.42,lane
+20261204,313.1,"Dec 2026, right side, from 0:00","Dec 2026, jeans shirt",4,pass,2.83,0.4,-191,-298,-323,wall,caught,,46,0.59,0.53,lane
+20261204,359.17,"Dec 2026, right side, from 0:00","Dec 2026, jeans shirt",4,pass,3.03,0.4,-219,-302,-318,wall,caught,,40,0.65,0.61,wall
+20261204,421.93,"Dec 2026, right side, from 0:00","Dec 2026, jeans shirt",4,pass,4.33,0.6,-182,-301,-316,wall,caught,,27,0.4,0.49,lane
+20261204,542.77,"Dec 2026, right side, from 0:00","Dec 2026, jeans shirt",4,pass,3.33,0.37,-185,-303,-322,wall,caught,,86,0.5,0.54,lane
+20261204,565.23,"Dec 2026, right side, from 0:00","Dec 2026, jeans shirt",4,pass,4.4,0.33,-194,-296,-321,wall,5-rod,already closed,-15,0.43,0.55,lane
+20261204,609.1,"Dec 2026, right side, from 0:00","Dec 2026, jeans shirt",4,pass,4.3,0.03,-298,-289,-263,lane,lost later,own 3-rod not there,4,0.71,0.57,lane
+20261204,304.33,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,pass,4.83,0.37,-189,-257,-242,lane,caught,,23,,,
+20261204,341.47,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,pass,4.97,0.43,-317,-252,-289,wall,caught,,41,,,
+20261204,409.83,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,pass,3.9,0.23,-182,-244,-223,lane,caught,,15,,,
+20261204,432.77,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,shot,1.83,0.47,-212,-81,-59,middle,no goal,,8,,,
+20261204,440.77,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,pass,3.23,0.07,-264,-251,-223,lane,caught,,16,,,
+20261204,460.93,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,pass,7.5,0.5,-105,-236,-227,lane,5-rod,looked open,28,,,
+20261204,466.5,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,pass,5.1,0.2,-172,-237,-195,inside,caught,,15,,,
+20261204,550.3,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,pass,6.7,0.37,-319,-273,-311,wall,caught,,18,,,
+20261204,569.27,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,pass,3.87,0.83,-316,-248,-258,lane,caught,,13,,,
+20261204,591.73,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,shot,0.6,0.13,-322,-274,-247,lane,no goal,,34,,,
+20261204,674.4,"Dec 2026, jeans shirt","Dec 2026, right side, from 0:00",3,pass,0.6,0.6,-20,-180,-179,inside,lost later,own 3-rod not there,18,,,
+20261204,6814.47,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,pass,1.37,0.57,-80,-224,-225,lane,caught,,13,0.96,0.37,lane
+20261204,6853.93,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,pass,6.53,0.3,-171,-229,-221,lane,lost later,3-rod did not hold it,10,0.62,0.62,wall
+20261204,6889.6,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,pass,3.8,0.2,-147,-218,-223,lane,5-rod,already closed,-10,0.57,0.67,wall
+20261204,6927.47,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,pass,3.0,0.5,-180,-266,-243,lane,5-rod,already closed,-12,0.53,0.67,wall
+20261204,6933.13,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,shot,3.1,0.4,-224,-269,-310,wall,no goal,,5,0.65,0.63,inside
+20261204,6946.7,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,shot,3.07,0.4,-204,-268,-292,wall,goal,,-20,0.7,0.65,wall
+20261204,6968.77,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,shot,4.03,0.4,-3,-95,-88,middle,no goal,,6,,0.64,wall
+20261204,7020.9,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,pass,3.73,0.3,-159,-200,-184,inside,lost later,3-rod did not hold it,-8,0.59,0.63,wall
+20261204,7036.9,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,pass,1.43,0.1,-184,-274,-308,wall,5-rod,already closed,-19,0.33,0.65,lane
+20261204,7043.0,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,pass,5.57,0.7,-315,-263,-291,wall,caught,,27,0.54,0.63,lane
+20261204,7122.43,"Dec 2026, jeans shirt","Dec 2026, white T-shirt",3,pass,2.47,1.17,67,-290,-231,lane,caught,,-19,0.77,0.66,lane
+20261204,7307.47,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,6.13,0.4,-183,-217,-212,lane,5-rod,looked open,32,0.93,0.61,lane
+20261204,7356.43,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,7.17,0.63,-79,-251,-230,lane,lost later,own 3-rod not there,13,0.96,0.44,lane
+20261204,7374.9,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,5.7,0.33,-321,-279,-299,wall,caught,,28,0.58,0.56,lane
+20261204,7396.07,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,7.03,0.3,-180,-258,-231,lane,5-rod,closed before the hit,-21,0.65,0.62,lane
+20261204,7397.87,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,1.1,0.13,-314,-245,-220,lane,lost later,own 3-rod not there,11,0.65,0.62,wall
+20261204,7410.9,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,0.8,0.2,-122,-303,-308,wall,5-rod,the 5-rod got there,-20,0.63,0.61,wall
+20261204,7413.9,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,2.43,0.83,-85,-283,-209,lane,5-rod,already closed,-5,0.92,0.47,lane
+20261204,7455.4,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,9.27,0.67,-59,-226,-201,lane,caught,,30,0.63,0.56,lane
+20261204,7592.8,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,7.87,0.17,-268,-225,-197,lane,lost later,3-rod did not hold it,16,0.41,0.65,wall
+20261204,7635.27,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,9.17,0.5,-278,-120,-71,middle,5-rod,looked open,8,,0.66,wall
+20261204,7653.27,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,2.47,0.33,-196,-265,-253,lane,lost later,own 3-rod not there,7,0.64,0.61,lane
+20261204,7771.53,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,1.23,0.2,-215,-174,-169,inside,caught,,31,0.76,0.7,wall
+20261204,7916.67,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,39.83,0.43,-221,-280,-322,wall,caught,,77,0.68,0.62,wall
+20261204,7959.77,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,7.63,0.37,-165,-246,-240,lane,5-rod,already closed,-4,0.36,0.65,wall
+20261204,8000.07,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,8.73,0.6,-79,-289,-319,wall,caught,,40,0.33,0.57,lane
+20261204,8014.1,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,2.57,0.3,-130,-197,-210,lane,caught,,33,0.75,0.56,lane
+20261204,8035.83,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,1.67,0.57,-64,-220,-221,lane,caught,,9,0.75,0.55,lane
+20261204,8069.1,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,8.4,0.17,-176,-249,-262,lane,caught,,25,0.66,0.59,lane
+20261204,8118.23,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,3.3,0.0,-304,-304,-298,wall,caught,,-14,0.18,0.41,lane
+20261204,8199.17,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,1.77,0.07,-259,-271,-292,wall,5-rod,closed before the hit,-7,0.7,0.67,wall
+20261204,8234.6,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,2.87,0.23,-152,-229,-254,lane,5-rod,the 5-rod got there,5,0.74,0.58,lane
+20261204,8238.33,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,3.43,0.4,-217,-275,-295,wall,lost later,own 3-rod not there,-7,0.52,0.57,lane
+20261204,8260.9,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,2.9,0.57,-176,-286,-311,wall,5-rod,closed before the hit,-24,0.55,0.59,lane
+20261204,8263.03,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,1.73,0.8,-174,-265,-310,wall,lost later,3-rod did not hold it,27,0.32,0.6,lane
+20261204,8402.8,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,2.7,0.53,-190,-263,-292,wall,5-rod,looked open,26,0.86,0.71,wall
+20261204,8430.33,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,5.77,0.07,-264,-275,-331,wall,5-rod,closed before the hit,-9,0.52,0.59,lane
+20261204,8474.13,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,7.33,0.33,-318,-290,-321,wall,caught,,18,0.73,0.66,wall
+20261204,8508.8,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,4.3,0.53,-161,-272,-300,wall,5-rod,already closed,-13,0.67,0.61,lane
+20261204,8530.67,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,10.23,0.4,-207,-256,-230,lane,caught,,14,0.47,0.65,wall
+20261204,8555.13,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,5.37,0.37,-318,-234,-200,lane,5-rod,looked open,34,0.69,0.57,lane
+20261204,8572.0,"Dec 2026, jeans shirt","Dec 2026, sun print",3,shot,7.17,0.27,-322,-254,-234,lane,no goal,,29,0.56,0.59,wall
+20261204,8588.9,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,3.23,0.33,-158,-234,-212,lane,5-rod,closed before the hit,-7,0.44,0.59,wall
+20261204,8595.4,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,5.9,0.1,-251,-234,-260,lane,lost later,own 3-rod not there,27,0.86,0.61,lane
+20261204,8652.57,"Dec 2026, jeans shirt","Dec 2026, sun print",3,shot,5.8,0.43,-149,-252,-214,lane,no goal,,-3,0.54,0.6,inside
+20261204,8683.17,"Dec 2026, jeans shirt","Dec 2026, sun print",3,pass,10.2,0.77,-223,-291,-253,lane,lost later,3-rod did not hold it,34,0.52,0.59,inside
+20261204,1178.9,"Dec 2026, right side, from 0:15","Dec 2026, left side, from 0:15",4,pass,5.07,0.57,-79,-302,-323,wall,caught,,16,,,
+20261204,1267.43,"Dec 2026, right side, from 0:15","Dec 2026, left side, from 0:15",4,pass,0.5,0.83,-320,-158,-180,inside,caught,,19,,,
+20261204,1391.43,"Dec 2026, right side, from 0:15","Dec 2026, left side, from 0:15",4,pass,2.77,0.2,-305,-218,-151,inside,lost later,3-rod did not hold it,6,,,
+20261204,1230.9,"Dec 2026, left side, from 0:15","Dec 2026, right side, from 0:15",3,pass,7.87,0.27,-181,-262,-253,lane,caught,,32,,,
+20261204,1288.93,"Dec 2026, left side, from 0:15","Dec 2026, right side, from 0:15",3,pass,1.67,0.37,-269,-121,-83,middle,5-rod,looked open,7,,,
+20261204,1297.83,"Dec 2026, left side, from 0:15","Dec 2026, right side, from 0:15",3,pass,8.47,0.27,-185,-290,-302,wall,caught,,4,,,
+20261204,1321.73,"Dec 2026, left side, from 0:15","Dec 2026, right side, from 0:15",3,shot,3.93,0.3,-203,-291,-288,wall,goal,,-4,,,
+20261204,1423.73,"Dec 2026, left side, from 0:15","Dec 2026, right side, from 0:15",3,pass,12.9,0.0,-226,-226,-169,inside,5-rod,already closed,-8,,,
+20261204,1459.73,"Dec 2026, left side, from 0:15","Dec 2026, right side, from 0:15",3,pass,12.17,0.4,-117,-255,-288,wall,caught,,38,,,
+20261204,1493.6,"Dec 2026, left side, from 0:15","Dec 2026, right side, from 0:15",3,pass,2.93,0.17,-282,-252,-224,lane,5-rod,looked open,19,,,
+20261204,1512.43,"Dec 2026, left side, from 0:15","Dec 2026, right side, from 0:15",3,pass,3.8,0.33,-204,-321,-296,wall,caught,,-11,,,
+20261204,3032.73,"Dec 2026, green shirt","Dec 2026, right side, from 0:48",3,shot,4.7,1.1,-231,-61,-42,middle,no goal,,28,,0.52,lane
+20261204,3131.1,"Dec 2026, green shirt","Dec 2026, right side, from 0:48",3,pass,5.13,0.1,-222,-191,-151,inside,caught,,15,0.46,0.55,wall
+20261204,3175.9,"Dec 2026, green shirt","Dec 2026, right side, from 0:48",3,shot,9.7,0.83,-203,-69,-61,middle,no goal,,23,,0.61,wall
+20261204,3224.93,"Dec 2026, green shirt","Dec 2026, right side, from 0:48",3,pass,2.93,0.67,-247,-49,-30,middle,lost later,3-rod did not hold it,4,,0.61,wall
+20261204,3266.6,"Dec 2026, green shirt","Dec 2026, right side, from 0:48",3,pass,10.5,0.67,-242,-50,-20,middle,caught,,25,,0.53,wall
+20261204,3435.63,"Dec 2026, green shirt","Dec 2026, right side, from 0:48",3,pass,2.2,1.03,285,-2,-6,middle,5-rod,closed before the hit,1,,0.54,wall
+20261204,3438.67,"Dec 2026, green shirt","Dec 2026, right side, from 0:48",3,pass,2.63,0.13,-257,-219,-184,inside,5-rod,looked open,27,0.59,0.57,wall
+20261204,3528.5,"Dec 2026, green shirt","Dec 2026, right side, from 0:48",3,pass,2.7,0.83,-318,-101,-75,middle,caught,,8,,0.55,lane
+20261204,3078.0,"Dec 2026, right side, from 0:48","Dec 2026, green shirt",4,pass,1.33,0.33,-104,-85,-180,inside,caught,,34,0.95,0.65,inside
+20261204,3084.13,"Dec 2026, right side, from 0:48","Dec 2026, green shirt",4,pass,5.87,0.23,-191,-262,-288,wall,lost later,cannot be told,47,0.54,0.51,lane
+20261204,3109.13,"Dec 2026, right side, from 0:48","Dec 2026, green shirt",4,pass,1.13,1.17,154,-220,-244,lane,caught,,35,0.52,0.49,wall
+20261204,3166.03,"Dec 2026, right side, from 0:48","Dec 2026, green shirt",4,pass,9.53,0.23,-161,-283,-321,wall,5-rod,the 5-rod got there,-1,0.48,0.47,lane
+20261204,3214.07,"Dec 2026, right side, from 0:48","Dec 2026, green shirt",4,pass,12.27,0.3,-205,-294,-308,wall,5-rod,the 5-rod got there,-26,0.96,0.65,wall
+20261204,3310.07,"Dec 2026, right side, from 0:48","Dec 2026, green shirt",4,pass,9.7,0.27,-174,-281,-312,wall,5-rod,already closed,-22,0.68,0.58,wall
+20261204,3382.13,"Dec 2026, right side, from 0:48","Dec 2026, green shirt",4,pass,8.1,0.23,-204,-284,-321,wall,caught,,45,0.5,0.52,lane
+20261204,3423.27,"Dec 2026, right side, from 0:48","Dec 2026, green shirt",4,pass,11.57,0.07,-157,-171,-228,lane,caught,,32,0.66,0.54,lane
+20261204,3460.63,"Dec 2026, right side, from 0:48","Dec 2026, green shirt",4,pass,4.5,0.23,-181,-285,-273,lane,caught,,-10,0.49,0.55,wall
+20261204,3555.87,"Dec 2026, right side, from 0:48","Dec 2026, green shirt",4,pass,5.57,0.2,-188,-243,-190,inside,5-rod,looked open,7,0.5,0.56,lane
+20261204,4047.3,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,18.1,0.6,-220,-294,-253,lane,lost later,own 3-rod not there,6,0.71,0.6,lane
+20261204,4114.63,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,9.1,0.67,-195,-264,-244,lane,5-rod,looked open,17,0.71,0.63,lane
+20261204,4119.57,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,4.37,0.53,-82,-294,-317,wall,lost later,3-rod did not hold it,38,0.41,0.55,lane
+20261204,4197.87,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,12.37,0.43,-172,-241,-250,lane,lost later,own 3-rod not there,0,0.71,0.6,lane
+20261204,4283.5,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,10.43,0.83,-187,-312,-322,wall,caught,,-8,0.51,0.54,lane
+20261204,4375.77,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,shot,9.33,0.63,-165,-278,-327,wall,goal,,0,0.55,0.64,lane
+20261204,4384.43,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,0.93,0.87,-248,-9,17,middle,5-rod,looked open,18,,0.77,lane
+20261204,4404.5,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,7.17,0.17,-224,-314,-324,wall,lost later,3-rod did not hold it,-4,0.46,0.62,lane
+20261204,4531.27,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,5.03,0.77,-169,-297,-270,lane,5-rod,closed before the hit,-12,0.81,0.64,lane
+20261204,4547.53,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,5.9,0.53,-77,-311,-278,wall,caught,,-10,0.63,0.64,lane
+20261204,4622.87,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,13.2,0.2,-151,-214,-231,lane,lost later,3-rod did not hold it,12,0.75,0.62,lane
+20261204,4691.67,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",3,pass,12.2,0.47,-142,-252,-283,wall,5-rod,already closed,-19,0.58,0.63,lane
+20261204,6629.3,"Dec 2026, white T-shirt","Dec 2026, jeans shirt",4,pass,3.77,0.47,-103,-302,-323,wall,5-rod,already closed,-14,0.7,0.67,lane
+20261204,6636.17,"Dec 2026, white T-shirt","Dec 2026, jeans shirt",4,pass,6.4,0.23,-142,-217,-231,lane,caught,,19,0.73,0.61,lane
+20261204,6892.3,"Dec 2026, white T-shirt","Dec 2026, jeans shirt",4,pass,2.47,0.17,-226,-153,-80,middle,5-rod,the 5-rod got there,-17,,0.59,lane
+20261204,6920.27,"Dec 2026, white T-shirt","Dec 2026, jeans shirt",4,pass,0.8,0.03,-4,-3,1,middle,5-rod,closed before the hit,-20,,0.63,lane
+20261204,6929.83,"Dec 2026, white T-shirt","Dec 2026, jeans shirt",4,pass,2.1,1.1,39,-228,-211,lane,5-rod,already closed,1,0.91,0.38,lane
+20261204,6954.63,"Dec 2026, white T-shirt","Dec 2026, jeans shirt",4,pass,2.83,0.67,43,-305,-300,wall,caught,,13,0.59,0.59,lane
+20261204,6978.13,"Dec 2026, white T-shirt","Dec 2026, jeans shirt",4,pass,8.17,0.63,-172,-295,-264,lane,lost later,own 3-rod not there,50,0.63,0.6,wall
+20261204,7065.73,"Dec 2026, white T-shirt","Dec 2026, jeans shirt",4,pass,9.5,0.2,-221,-253,-236,lane,caught,,24,0.73,0.57,lane
+20261204,7111.27,"Dec 2026, white T-shirt","Dec 2026, jeans shirt",4,pass,1.97,0.13,-177,-122,-55,middle,caught,,-23,,0.42,lane
+20261204,7119.77,"Dec 2026, white T-shirt","Dec 2026, jeans shirt",4,pass,6.87,0.7,-181,-298,-242,lane,5-rod,already closed,-23,0.81,0.62,lane
+20261204,9094.73,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",4,shot,8.23,0.63,-192,-292,-237,lane,no goal,,35,0.73,0.64,lane
+20261204,9140.0,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",4,pass,21.3,0.63,-224,-289,-213,lane,5-rod,already closed,3,0.73,0.62,lane
+20261204,9206.4,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",4,pass,40.0,0.2,-260,-291,-208,lane,5-rod,closed before the hit,3,0.53,0.66,wall
+20261204,9210.9,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",4,pass,3.87,0.53,-177,-289,-210,lane,5-rod,the 5-rod got there,-8,0.78,0.66,lane
+20261204,9214.3,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",4,shot,2.63,0.2,-154,-200,-211,lane,goal,,7,0.73,0.62,lane
+20261204,9391.37,"Dec 2026, white T-shirt","Dec 2026, black T-shirt and white glove",4,pass,7.57,0.0,-252,-252,-222,lane,5-rod,looked open,7,0.73,0.62,lane
+20261204,12442.6,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,7.97,0.63,-174,-294,-244,lane,lost later,3-rod did not hold it,33,0.67,0.52,lane
+20261204,12494.43,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,3.27,0.6,-322,-171,-162,inside,lost later,own 3-rod not there,-5,0.45,0.56,lane
+20261204,12506.97,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,5.0,0.2,-264,-293,-309,wall,5-rod,closed before the hit,-24,0.63,0.58,wall
+20261204,12512.53,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,5.07,0.5,-115,-302,-326,wall,caught,,85,0.86,0.75,wall
+20261204,12541.93,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,5.4,0.27,-302,-253,-235,lane,caught,,24,0.53,0.62,wall
+20261204,12619.43,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,7.03,0.07,-209,-222,-232,lane,caught,,19,0.76,0.57,lane
+20261204,12672.77,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,7.57,0.5,-174,-278,-310,wall,5-rod,the 5-rod got there,-14,0.76,0.63,wall
+20261204,12681.93,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,3.33,0.53,7,-272,-320,wall,5-rod,closed before the hit,-14,0.67,0.6,wall
+20261204,12710.1,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,shot,7.7,0.7,-173,-285,-222,lane,goal,,32,0.69,0.58,lane
+20261204,12778.0,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,5.63,0.4,-139,-238,-287,wall,caught,,4,0.76,0.64,wall
+20261204,12855.8,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,6.5,0.1,-244,-306,-319,wall,lost later,3-rod did not hold it,56,0.53,0.56,lane
+20261204,12916.67,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,5.07,0.0,-234,-234,-271,lane,caught,,9,0.65,0.52,lane
+20261204,12967.1,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,7.33,0.47,-225,-295,-254,lane,lost later,own 3-rod not there,29,0.67,0.53,lane
+20261204,13030.47,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,8.13,0.17,-303,-257,-240,lane,5-rod,already closed,-25,0.57,0.64,wall
+20261204,13098.73,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,6.9,0.17,-161,-199,-210,lane,5-rod,already closed,-13,0.58,0.65,wall
+20261204,13110.5,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,7.2,0.6,-82,-247,-309,wall,5-rod,closed before the hit,-5,0.83,0.62,wall
+20261204,13112.57,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,1.63,0.57,-81,-245,-288,wall,5-rod,looked open,76,0.76,0.65,wall
+20261204,13130.13,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,7.67,0.43,-317,-224,-195,inside,caught,,7,0.58,0.64,wall
+20261204,13260.1,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,11.7,0.17,-169,-300,-308,wall,lost later,3-rod did not hold it,29,0.6,0.57,lane
+20261204,13284.03,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,4.0,0.03,-252,-253,-319,wall,5-rod,looked open,21,0.76,0.65,wall
+20261204,13297.6,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,6.47,0.5,-143,-266,-227,lane,caught,,15,0.52,0.63,wall
+20261204,13353.57,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,8.23,0.5,-155,-306,-293,wall,5-rod,closed before the hit,-9,0.77,0.67,wall
+20261204,13370.1,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,3.53,0.53,-108,-293,-251,lane,caught,,12,0.5,0.63,wall
+20261204,13397.9,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,12.7,0.33,-249,-108,2,middle,5-rod,looked open,31,,0.62,wall
+20261204,13432.87,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,10.7,0.6,-96,-293,-253,lane,caught,,28,0.52,0.65,wall
+20261204,13461.97,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,4.33,0.07,-287,-262,-188,inside,5-rod,already closed,-20,0.3,0.49,lane
+20261204,13558.17,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,8.1,0.5,-164,-297,-284,wall,lost later,3-rod did not hold it,0,0.77,0.61,wall
+20261204,13600.03,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,8.93,0.63,-169,-266,-240,lane,caught,,29,0.62,0.58,wall
+20261204,13641.6,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,shot,7.7,0.0,-237,-237,-310,wall,no goal,,38,0.59,0.56,lane
+20261204,13811.93,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,1.93,0.63,-93,-301,-327,wall,caught,,35,0.78,0.62,wall
+20261204,13895.73,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,9.9,0.07,-288,-269,-218,lane,5-rod,already closed,6,0.52,0.67,wall
+20261204,13914.37,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,11.37,0.1,-294,-267,-242,lane,caught,,30,0.57,0.65,wall
+20261204,14051.47,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,6.7,0.57,-173,-296,-262,lane,lost later,own 3-rod not there,-4,0.56,0.63,wall
+20261204,14062.23,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,7.17,0.4,-320,-229,-205,lane,5-rod,already closed,-21,0.58,0.57,wall
+20261204,14064.33,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,1.5,0.07,-153,-177,-325,wall,caught,,57,0.73,0.63,wall
+20261204,14100.03,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,9.63,0.23,-156,-192,-209,lane,5-rod,the 5-rod got there,-18,0.62,0.55,wall
+20261204,14107.63,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,7.17,0.67,-154,-257,-259,lane,lost later,3-rod did not hold it,-2,0.59,0.59,wall
+20261204,14121.47,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,2.67,0.4,-107,-297,-329,wall,5-rod,the 5-rod got there,-8,0.78,0.64,wall
+20261204,14131.63,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,9.7,0.3,-223,-292,-221,lane,caught,,9,0.88,0.43,lane
+20261204,14207.53,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,9.9,0.03,-294,-291,-260,lane,lost later,own 3-rod not there,17,0.47,0.63,wall
+20261204,14277.63,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,42.53,0.03,-244,-255,-253,lane,5-rod,already closed,-13,0.6,0.66,wall
+20261204,14403.27,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,shot,3.23,0.5,-162,-261,-221,lane,no goal,,15,0.53,0.67,wall
+20261204,14476.63,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,11.83,0.73,-160,-294,-263,lane,lost later,own 3-rod not there,1,0.58,0.59,wall
+20261204,14539.4,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,4.63,0.43,-159,-247,-295,wall,caught,,-2,0.67,0.64,lane
+20261204,14633.63,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,12.67,0.2,-182,-209,-226,lane,caught,,14,0.76,0.49,lane
+20261204,14677.8,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,4.33,0.5,-323,-262,-235,lane,5-rod,already closed,-22,0.53,0.58,wall
+20261204,14735.77,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,6.03,0.63,-168,-289,-223,lane,lost later,own 3-rod not there,31,0.59,0.62,wall
+20261204,14776.9,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,5.23,0.47,-156,-257,-210,lane,5-rod,looked open,17,0.5,0.64,wall
+20261204,14862.63,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,10.03,0.53,-157,-266,-218,lane,5-rod,looked open,11,0.65,0.66,wall
+20261204,14891.5,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,9.2,0.4,-160,-242,-296,wall,caught,,12,0.73,0.61,wall
+20261204,14982.3,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,43.47,0.13,-200,-303,-326,wall,caught,,70,0.74,0.63,wall
+20261204,15005.77,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,5.67,0.77,-123,-288,-197,lane,5-rod,looked open,34,0.58,0.59,wall
+20261204,15012.07,"Dec 2026, white T-shirt","Dec 2026, olive T-shirt",4,pass,5.07,0.1,-241,-296,-324,wall,caught,,37,0.71,0.63,wall
+20261204,4076.33,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,1.07,0.33,-87,-238,-213,lane,caught,,8,0.73,0.52,lane
+20261204,4105.43,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,4.63,0.03,-213,-212,-201,lane,5-rod,already closed,-21,0.7,0.73,wall
+20261204,4181.33,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,shot,1.3,0.33,-275,-128,-73,middle,goal,,34,,0.61,lane
+20261204,4257.4,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,7.23,0.77,-181,-239,-273,lane,caught,,32,0.66,0.65,wall
+20261204,4315.03,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,14.33,0.03,-291,-294,-285,wall,caught,,10,0.77,0.65,wall
+20261204,4397.17,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,6.47,0.37,-188,-239,-234,lane,5-rod,already closed,-25,0.63,0.65,wall
+20261204,4414.33,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,1.97,0.23,-300,-253,-257,lane,lost later,own 3-rod not there,29,0.57,0.66,wall
+20261204,4487.53,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,14.17,0.1,-182,-292,-290,wall,caught,,42,0.72,0.65,wall
+20261204,4520.63,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,2.17,0.67,38,-227,-205,lane,lost later,3-rod did not hold it,16,0.66,0.68,wall
+20261204,4564.37,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,5.7,0.73,-213,-286,-314,wall,5-rod,the 5-rod got there,-24,0.68,0.67,lane
+20261204,4565.8,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,0.87,0.37,-98,-256,-236,lane,lost later,own 3-rod not there,6,0.73,0.52,lane
+20261204,4582.2,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,4.57,0.33,-115,-239,-231,lane,caught,,24,0.56,0.67,wall
+20261204,4645.27,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",4,pass,5.13,0.13,-181,-291,-323,wall,caught,,42,0.77,0.65,wall
+20261204,9069.2,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",3,pass,5.47,0.33,-102,-250,-257,lane,caught,,24,0.74,0.74,wall
+20261204,9152.2,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",3,pass,12.03,0.53,-199,-282,-303,wall,caught,,40,0.79,0.64,wall
+20261204,9225.57,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",3,pass,1.17,0.33,-106,-243,-258,lane,caught,,23,0.66,0.67,wall
+20261204,9349.4,"Dec 2026, black T-shirt and white glove","Dec 2026, white T-shirt",3,pass,10.0,0.2,-283,-304,-314,wall,caught,,6,0.68,0.66,wall
+20261204,9538.53,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,1.73,0.6,1,-107,-114,middle,5-rod,already closed,-6,,0.67,inside
+20261204,9555.63,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,4.53,0.43,-241,-274,-248,lane,caught,,34,0.59,0.6,wall
+20261204,9588.7,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,5.23,0.0,-278,-278,-243,lane,lost later,3-rod did not hold it,28,0.68,0.62,lane
+20261204,9607.8,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,4.07,0.27,-225,-251,-217,lane,5-rod,already closed,-9,0.66,0.57,lane
+20261204,9625.03,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,2.43,0.47,-74,-238,-230,lane,5-rod,the 5-rod got there,-6,0.7,0.57,lane
+20261204,9654.2,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,10.6,0.13,-320,-297,-320,wall,caught,,42,0.32,0.59,lane
+20261204,9705.27,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,16.23,0.37,-182,-259,-246,lane,caught,,7,0.69,0.59,lane
+20261204,9846.63,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,10.73,0.53,-209,-266,-235,lane,lost later,3-rod did not hold it,-5,0.75,0.57,lane
+20261204,9864.1,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,0.87,0.63,-37,-274,-244,lane,caught,,30,0.85,0.5,lane
+20261204,9891.03,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,4.9,0.07,-270,-258,-235,lane,caught,,5,0.46,0.63,wall
+20261204,9956.13,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,14.37,0.13,-314,-289,-305,wall,5-rod,looked open,42,0.85,0.64,wall
+20261204,10039.4,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,3.8,0.43,-157,-242,-211,lane,5-rod,already closed,-13,0.52,0.63,wall
+20261204,10072.37,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,4.03,0.43,-125,-266,-245,lane,caught,,29,0.79,0.82,wall
+20261204,10173.73,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,4.7,0.3,-203,-249,-276,wall,lost later,own 3-rod not there,8,0.24,0.57,lane
+20261204,10221.57,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,8.93,0.4,-220,-279,-245,lane,caught,,29,0.84,0.6,lane
+20261204,10497.77,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,5.67,0.4,-197,-255,-221,lane,5-rod,already closed,-12,0.67,0.58,lane
+20261204,10522.27,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,9.5,0.13,-193,-322,-328,wall,5-rod,already closed,-8,0.52,0.59,lane
+20261204,10638.73,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,3.47,0.33,-223,-268,-242,lane,5-rod,the 5-rod got there,-15,0.76,0.58,lane
+20261204,10730.73,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,1.23,0.47,-203,-258,-215,lane,5-rod,closed before the hit,-12,0.71,0.58,lane
+20261204,10798.57,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,10.23,0.03,-198,-168,-48,middle,5-rod,looked open,12,,0.61,wall
+20261204,10820.2,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,7.8,0.23,-192,-252,-291,wall,5-rod,already closed,-4,0.37,0.65,lane
+20261204,10841.43,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,2.63,0.2,-316,-282,-276,wall,caught,,11,0.3,0.56,lane
+20261204,10902.27,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,10.07,0.37,-106,-237,-230,lane,5-rod,closed before the hit,-15,0.76,0.56,lane
+20261204,10912.23,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,1.4,0.53,-85,-240,-218,lane,caught,,4,0.65,0.57,lane
+20261204,10966.8,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,shot,10.87,0.27,-204,-268,-221,lane,no goal,,-21,0.77,0.56,lane
+20261204,11040.23,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,0.6,0.23,-103,-263,-313,wall,5-rod,looked open,11,0.81,0.68,wall
+20261204,11044.7,"Dec 2026, black T-shirt and white glove","Dec 2026, sun print",3,pass,3.93,0.27,-222,-249,-287,wall,caught,,-3,0.45,0.55,lane
+20261204,7311.77,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,3.83,0.37,-155,-224,-221,lane,lost later,3-rod did not hold it,4,0.62,0.59,wall
+20261204,7340.07,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,3.2,0.1,-291,-262,-238,lane,caught,,20,0.67,0.54,lane
+20261204,7421.63,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,7.4,0.33,-231,-138,-128,inside,caught,,35,0.46,0.57,wall
+20261204,7524.57,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,62.4,0.33,-185,-218,-265,lane,caught,,19,0.7,0.59,lane
+20261204,7679.93,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,3.93,0.33,-169,-226,-218,lane,caught,,14,0.64,0.59,wall
+20261204,7734.83,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,5.87,0.83,-37,-303,-322,wall,caught,,28,0.55,0.59,lane
+20261204,7962.77,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,2.7,0.3,-143,-290,-325,wall,caught,,2,0.61,0.61,lane
+20261204,7979.67,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,4.1,0.03,-263,-250,-220,lane,caught,,5,0.63,0.57,lane
+20261204,8006.5,"Dec 2026, sun print","Dec 2026, jeans shirt",4,shot,1.33,0.27,-106,-70,-41,middle,no goal,,7,,0.59,wall
+20261204,8140.93,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,7.8,0.13,-256,-228,-201,lane,5-rod,already closed,-15,0.65,0.62,inside
+20261204,8143.23,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,1.9,0.1,-271,-259,-239,lane,caught,,-4,0.63,0.59,wall
+20261204,8156.67,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,5.27,0.5,-181,-267,-288,wall,caught,,2,0.32,0.6,lane
+20261204,8197.17,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,10.37,0.07,-267,-254,-297,wall,5-rod,looked open,89,0.48,0.59,lane
+20261204,8408.27,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,4.93,0.77,-332,-134,-126,inside,caught,,30,0.55,0.62,lane
+20261204,8424.43,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,6.3,0.03,-279,-276,-258,lane,5-rod,already closed,-19,0.68,0.58,lane
+20261204,8434.83,"Dec 2026, sun print","Dec 2026, jeans shirt",4,shot,4.37,0.03,-259,-270,-211,lane,no goal,,-3,0.63,0.58,lane
+20261204,8489.63,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,5.67,0.3,-226,-166,-136,inside,lost later,3-rod did not hold it,28,0.44,0.56,lane
+20261204,8499.6,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,3.43,0.33,-43,-167,-200,lane,5-rod,already closed,-9,0.71,0.6,lane
+20261204,8504.3,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,3.87,0.2,-244,-182,-50,middle,5-rod,already closed,-20,,0.61,lane
+20261204,8509.6,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,0.6,0.7,304,-182,-240,lane,lost later,own 3-rod not there,-8,0.89,0.64,lane
+20261204,8549.53,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,6.53,0.03,-245,-242,-283,wall,5-rod,closed before the hit,-12,0.68,0.58,wall
+20261204,8709.3,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,1.57,1.2,-274,-62,-10,middle,5-rod,already closed,2,,0.59,lane
+20261204,8717.77,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,7.8,0.3,-171,-234,-264,lane,caught,,10,0.58,0.53,wall
+20261204,8741.5,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,5.4,0.27,-227,-159,-139,inside,lost later,own 3-rod not there,26,0.48,0.59,lane
+20261204,8848.43,"Dec 2026, sun print","Dec 2026, jeans shirt",4,pass,91.77,0.83,-156,-260,-264,lane,caught,,28,0.55,0.62,wall
+20261204,9550.87,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,12.3,0.13,-241,-261,-80,middle,5-rod,closed before the hit,-13,,0.6,lane
+20261204,9569.67,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,5.37,0.27,-297,-253,-215,lane,caught,,3,0.68,0.68,inside
+20261204,9613.3,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,5.27,0.1,-258,-281,-265,lane,caught,,21,0.83,0.66,lane
+20261204,9630.07,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,4.87,0.53,-175,-256,-319,wall,caught,,-12,0.45,0.57,lane
+20261204,9668.7,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,4.83,0.37,-156,-215,-220,lane,lost later,3-rod did not hold it,34,0.67,0.64,lane
+20261204,9726.53,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,4.67,0.1,-304,-291,-320,wall,caught,,39,0.52,0.61,lane
+20261204,9808.3,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,5.53,0.53,-295,-148,-124,inside,caught,,34,0.55,0.64,lane
+20261204,9886.0,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,7.27,0.33,-180,-250,-280,wall,5-rod,closed before the hit,-15,0.52,0.59,lane
+20261204,9929.17,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,9.43,0.6,-164,-274,-243,lane,caught,,30,0.74,0.6,lane
+20261204,9958.2,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,1.43,0.03,-285,-284,-260,lane,5-rod,the 5-rod got there,-9,0.84,0.57,lane
+20261204,9962.23,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,3.2,0.67,-118,-264,-266,lane,caught,,14,0.76,0.63,lane
+20261204,10035.43,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,3.43,0.0,-245,-245,-238,lane,5-rod,looked open,12,0.59,0.64,wall
+20261204,10058.07,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,7.43,0.53,-162,-295,-277,wall,5-rod,closed before the hit,-7,0.53,0.55,lane
+20261204,10088.73,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,5.5,0.47,23,-113,-183,inside,lost later,cannot be told,-2,0.73,0.68,wall
+20261204,10116.33,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,8.17,0.13,-273,-253,-234,lane,lost later,own 3-rod not there,24,0.75,0.65,lane
+20261204,10168.8,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,11.33,0.03,-267,-280,-258,lane,5-rod,already closed,-16,0.65,0.6,lane
+20261204,10180.53,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,5.47,0.33,-163,-285,-325,wall,caught,,64,0.57,0.63,lane
+20261204,10204.07,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,6.27,0.43,-216,-266,-300,wall,caught,,36,0.5,0.57,lane
+20261204,10243.73,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,7.93,0.33,-139,-282,-327,wall,caught,,89,0.58,0.58,lane
+20261204,10501.27,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,3.3,0.27,-149,-283,-302,wall,caught,,63,0.64,0.65,lane
+20261204,10530.27,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,7.8,0.03,-251,-241,-291,wall,5-rod,looked open,76,0.63,0.66,lane
+20261204,10534.23,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,3.0,0.37,-163,-222,-221,lane,lost later,own 3-rod not there,-6,0.95,0.61,lane
+20261204,10613.7,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,5.73,0.1,-329,-275,-239,lane,caught,,22,0.71,0.64,lane
+20261204,10632.9,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,6.33,0.33,-241,-165,-127,inside,5-rod,already closed,-1,0.59,0.62,lane
+20261204,10736.53,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,5.6,0.07,-284,-262,-236,lane,caught,,30,0.74,0.59,lane
+20261204,10747.47,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,2.43,1.17,12,-291,-248,lane,caught,,30,0.74,0.61,lane
+20261204,10755.97,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,shot,1.23,1.17,-271,-16,10,middle,no goal,,19,,0.65,lane
+20261204,10838.7,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,6.1,0.5,-157,-322,-306,wall,5-rod,already closed,-15,0.65,0.62,wall
+20261204,10891.97,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,8.0,0.73,-206,-273,-289,wall,5-rod,already closed,-25,0.59,0.63,lane
+20261204,10941.8,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,12.87,1.0,-174,-281,-274,lane,caught,,14,0.66,0.59,lane
+20261204,10971.53,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,3.27,0.47,-211,-131,-111,middle,caught,,27,,0.63,lane
+20261204,11099.3,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,39.5,0.03,-277,-280,-304,wall,lost later,own 3-rod not there,-16,0.6,0.64,inside
+20261204,11137.03,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,0.77,0.77,-293,-58,10,middle,lost later,own 3-rod not there,12,,0.59,lane
+20261204,11214.97,"Dec 2026, sun print","Dec 2026, black T-shirt and white glove",4,pass,5.27,0.0,-283,-283,-257,lane,lost later,own 3-rod not there,23,0.78,0.64,lane
+20261204,14311.07,"Dec 2026, sun print","Dec 2026, olive T-shirt",4,pass,3.73,0.17,-174,-295,-327,wall,caught,,23,0.63,0.57,lane
+20261204,12407.27,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,5.63,0.53,-220,-271,-316,wall,caught,,-20,0.74,0.69,wall
+20261204,12461.07,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,5.33,0.77,-233,-288,-309,wall,caught,,34,0.76,0.67,inside
+20261204,12501.73,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,1.8,0.47,-176,-299,-268,lane,5-rod,closed before the hit,-8,0.69,0.69,wall
+20261204,12536.3,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,1.9,0.4,-248,-260,-275,wall,5-rod,looked open,11,0.68,0.61,wall
+20261204,12560.43,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,3.97,0.27,26,-65,-89,middle,lost later,own 3-rod not there,2,,0.63,wall
+20261204,12600.93,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,6.9,0.8,-205,-278,-281,wall,caught,,6,0.71,0.66,wall
+20261204,12641.2,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,3.3,0.27,-243,-260,-160,inside,5-rod,closed before the hit,0,0.69,0.66,wall
+20261204,12665.07,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,1.03,0.17,-318,-285,-262,lane,5-rod,already closed,4,0.56,0.67,wall
+20261204,12678.4,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,5.47,0.47,-184,-280,-293,wall,5-rod,closed before the hit,-7,0.76,0.67,wall
+20261204,12687.9,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,5.77,0.6,-213,-292,-331,wall,caught,,119,0.72,0.64,wall
+20261204,12749.2,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,2.13,0.6,-206,-276,-304,wall,caught,,59,0.64,0.64,lane
+20261204,12766.87,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,2.13,1.07,-2,-290,-309,wall,caught,,36,0.76,0.66,wall
+20261204,12793.47,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,2.6,0.27,-251,-280,-315,wall,caught,,6,0.73,0.62,wall
+20261204,12947.23,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,6.1,0.33,-250,-282,-296,wall,caught,,49,0.73,0.63,wall
+20261204,12976.9,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,3.0,0.83,-116,-294,-322,wall,caught,,90,0.61,0.64,lane
+20261204,13041.43,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,shot,10.77,0.13,-321,-291,-248,lane,no goal,,6,0.67,0.64,lane
+20261204,13103.07,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,4.17,0.43,-242,-281,-300,wall,5-rod,closed before the hit,-13,0.76,0.67,wall
+20261204,13122.23,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,9.5,0.53,-214,-268,-303,wall,5-rod,already closed,-15,0.75,0.66,wall
+20261204,13230.6,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,5.03,0.6,-214,-275,-322,wall,lost later,3-rod did not hold it,35,0.68,0.61,wall
+20261204,13248.23,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,6.67,0.63,-206,-275,-290,wall,5-rod,closed before the hit,-6,0.68,0.63,wall
+20261204,13270.23,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,4.1,0.63,-232,-280,-250,lane,caught,,-6,0.56,0.65,wall
+20261204,13290.93,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,6.77,0.53,-238,-273,-250,lane,5-rod,closed before the hit,-17,0.77,0.64,lane
+20261204,13333.77,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,5.17,0.13,-171,-294,-322,wall,caught,,24,0.69,0.61,wall
+20261204,13359.07,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,5.27,0.5,-223,-270,-279,wall,lost later,3-rod did not hold it,9,0.69,0.68,lane
+20261204,13406.37,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,7.4,0.07,-269,-260,-211,lane,caught,,24,0.64,0.67,wall
+20261204,13457.4,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,3.63,0.47,-227,-275,-228,lane,5-rod,the 5-rod got there,-12,0.7,0.61,lane
+20261204,13478.37,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,6.87,0.57,-205,-261,-269,lane,5-rod,the 5-rod got there,0,0.59,0.64,wall
+20261204,13852.03,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,8.13,0.5,-199,-247,-220,lane,lost later,3-rod did not hold it,13,0.72,0.67,lane
+20261204,13942.97,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,8.97,0.5,-215,-255,-225,lane,5-rod,the 5-rod got there,2,0.67,0.67,inside
+20261204,13948.67,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,4.93,0.57,-182,-258,-234,lane,caught,,-16,0.69,0.65,lane
+20261204,13964.63,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,2.17,0.0,-280,-280,-172,inside,lost later,own 3-rod not there,-12,0.62,0.64,wall
+20261204,14187.63,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,8.57,0.33,-233,-260,-292,wall,caught,,-9,0.77,0.67,wall
+20261204,14282.3,"Dec 2026, olive T-shirt","Dec 2026, sun print",3,pass,4.5,0.57,-223,-272,-239,lane,caught,,25,0.82,0.56,lane
+20261204,14307.13,"Dec 2026, olive T-shirt","Dec 2026, sun print",3,pass,6.2,0.53,-223,-266,-299,wall,5-rod,closed before the hit,-12,0.76,0.64,wall
+20261204,14381.27,"Dec 2026, olive T-shirt","Dec 2026, sun print",3,shot,9.13,0.8,-208,-269,-218,lane,no goal,,25,0.79,0.78,wall
+20261204,14415.73,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,5.03,0.03,-274,-273,-291,wall,caught,,50,0.86,0.69,wall
+20261204,14451.1,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,11.63,0.63,-223,-253,-282,wall,caught,,18,0.66,0.66,inside
+20261204,14532.3,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,9.4,0.07,-267,-259,-223,lane,5-rod,already closed,-7,0.6,0.67,inside
+20261204,14568.77,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,2.3,0.43,-228,-271,-296,wall,caught,,4,0.74,0.66,wall
+20261204,14651.4,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,2.67,0.03,-267,-270,-322,wall,lost later,own 3-rod not there,19,0.73,0.65,wall
+20261204,14669.73,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,2.13,0.63,-214,-285,-304,wall,5-rod,closed before the hit,-17,0.74,0.7,wall
+20261204,14673.27,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,3.1,0.47,-315,-271,-235,lane,5-rod,closed before the hit,-17,0.77,0.67,lane
+20261204,14684.63,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,6.63,0.53,-235,-275,-255,lane,lost later,3-rod did not hold it,32,0.81,0.56,lane
+20261204,14771.43,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,2.27,0.47,-227,-273,-294,wall,5-rod,closed before the hit,-6,0.78,0.73,wall
+20261204,14838.1,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,5.03,0.03,-255,-257,-286,wall,caught,,8,0.67,0.6,wall
+20261204,14866.57,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,3.73,0.13,-186,-302,-327,wall,caught,,27,0.71,0.66,wall
+20261204,14927.43,"Dec 2026, olive T-shirt","Dec 2026, white T-shirt",3,pass,3.3,0.53,-188,-262,-242,lane,caught,,25,0.56,0.67,wall

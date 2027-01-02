@@ -7,7 +7,15 @@
   stats.json        the numbers of every rod, both teams and every game;  report.txt: the same to read
   table.json        camera, measures of the table, teams: turns metres into picture points and back
   possessions.npz   every time a 3-rod had the ball, for the goalie and shooter analysis
+  holds.npz         every time a 5-rod had the ball, for the analysis of passers and 5-rod defenders
   notes.json        moments that are worth looking at, and your own notes
+  before/           only if the game was measured again: the numbers of the first time
+
+"format" in about.json says what a file holds:
+  1   until 28 December 2026. Some have no holds.npz and no values for the 5-rods, see FIELDS in tape.py
+  2   also: "program" that measured it, "link" and "begins_at" (where it is in the original video), the pauses ("pauses" in about.json,
+      "playing" for every line of track.npz: 1 = the ball was in play), and "before/"
+What is missing in an old file can be added with "Measure again" (again.py), as long as the video is in it.
 
 All times are seconds from the first picture of the video. Everything needed to train or test something later is in it:
 the pictures, and what the program saw in each of them.
@@ -17,12 +25,16 @@ import cv2
 import numpy as np
 from ..game import Game
 from ..goalie import Goalie, save as save_possessions
-from ..report import COLUMNS, inside, match_report, part, rods, table, text_for
+from ..fiverod import save as save_holds
+from .. import fast, playtime, program
+from ..report import COLUMNS, inside, match_report, part, rods, spans, table, text_for
 from .tape import AT, FIELDS, unpack
 from .video import clean, run
 from .view import Table, between, steady
 
-FORMAT = 1
+FORMAT = 2
+ENOUGH = .97                                                 # share of the pictures that has to be measured, else it is worth measuring them again
+NUMBERS = ("about.json", "events.json", "stats.json", "table.json", "notes.json", "report.txt", "track.npz", "possessions.npz", "holds.npz")
 TIMES = ("t", "hit_at", "seen", "marked", "played", "put", "since", "ready", "last", "t0", "t1", "at")
 
 
@@ -53,11 +65,13 @@ def moved(se, by):
     s = copy.copy(se)
     s.game = copy.copy(se.game)
     s.log, s.game.holds = [shift(e, by) for e in list(se.log)], [shift(h, by) for h in list(se.game.holds)]
+    s.line, s.begin, s.last = se.line.shifted(by), (se.begin or 0) - by, dict(se.last, t=se.last["t"] - by)
     return s
 
 
-def write(folder, tape, se, t0, t1, kind="match", match=None, names=None, source="", title="", note=None, done=True):
-    """Cuts a game out of the running tape. -> path of the new file, or None. se: the Session"""
+def write(folder, tape, se, t0, t1, kind="match", match=None, names=None, source="", title="", note=None, done=True, more=None, out=None, before=None):
+    """Cuts a game out of the running tape. -> path of the new file, or None. se: the Session. more: also for about.json
+    out: name of the file. before: files with the numbers of the first time, name -> content"""
     os.makedirs(folder, exist_ok=True)
     tmp = os.path.join(folder, ".new-%d" % (time.time() * 1000))
     try:
@@ -72,18 +86,28 @@ def write(folder, tape, se, t0, t1, kind="match", match=None, names=None, source
             games = [{k: g[k] for k in ("no", "t0", "t1", "score", "winner", "done")} for g in match["games"]]
             result = dict(match["won"])
         else:
-            v, where = moved(se, T), [(t0 - T, t1 - T)]
+            where = [(t0 - T, t1 - T)]
+            v = moved(se, T)
             data = part(v, where)
             text, games, result = "\n".join(text_for(v, where, data)), [], None
+        v, where = moved(se, T), spans(match) if match else [(t0 - T, t1 - T)]
+        P = [p for a, b in where for p in v.pauses(max(a, 0), min(b, end - T))]
+        G = [g for a, b in where for g in playtime.playing([p for p in P if a <= p[0] < b], max(a, 0), min(b, end - T))]
         goals = {k: sum(e["team"] == k for e in data["goals"]) for k in ("red", "blue")}
         about = dict(format=FORMAT, made_by="FoosEye", created=time.strftime("%Y-%m-%dT%H:%M:%S"), kind=kind, title=title, source=str(source), names=names or {}, result=result, goals=goals,
                      games=games, complete=bool(done and (not match or match["games"][-1]["done"])), seconds=round(end - T, 1), play=[round(max(t0 - T, 0), 2), round(min(t1, end) - T, 2)], pictures=len(c["times"]), measured=len(c["rows"]),
-                     width=tape.w, height=tape.h, fps=round((len(c["times"]) - 1) / max(end - T, 1e-3), 3))
+                     width=tape.w, height=tape.h, fps=round((len(c["times"]) - 1) / max(end - T, 1e-3), 3),
+                     program=program(), compiled=fast.ON, in_play=round(sum(b - a for a, b in G), 1), pauses=P)
+        about.update(more or {})
+        if about.pop("begins", None):                        # a file or a link: at this second of it the first picture is found
+            about["begins_at"] = round(T, 2)
+        about["wanted"] = bool(about.get("wanted") and about["measured"] < ENOUGH * about["pictures"])
         R = c["rows"].copy()
         R[:, 0] -= T
         A = {k: (R[:, AT[k]][:, 0] if n == 1 else R[:, AT[k]]) for k, n in FIELDS}
-        A = {k: np.round(v, 4) if k == "t" else v.astype(np.int32) if k == "frame" else np.nan_to_num(v, nan=-1).astype(np.int8) if k in ("seen", "hand", "reach", "phase", "goalie", "score", "sets")
-             else np.round(v, 1 if k == "angle" else 2 if k in ("conf", "soon", "soon_chip") else 4).astype(np.float32) for k, v in A.items()}
+        A = {k: np.round(v, 4) if k == "t" else v.astype(np.int32) if k == "frame" else np.nan_to_num(v, nan=-1).astype(np.int8) if k in ("seen", "hand", "reach", "phase", "goalie", "score", "sets", "ways", "ways_side")
+             else np.round(v, 1 if k == "angle" else 2 if k in ("conf", "soon", "soon_chip", "ways_soon") else 4).astype(np.float32) for k, v in A.items()}
+        A["playing"] = playtime.within(A["t"], G).astype(np.int8)
         buf = io.BytesIO()
         np.savez_compressed(buf, video_t=np.round(c["times"] - T, 4), **A)
         men = se.scout.shooters(se.log)
@@ -91,18 +115,24 @@ def write(folder, tape, se, t0, t1, kind="match", match=None, names=None, source
         S = [(p, g.name, who.get(id(p))) for g in se.scout.all() for p in g.p if T <= p.t0 <= end]
         pos = io.BytesIO()
         save_possessions(pos, sorted(S, key=lambda r: r[0].t0))
+        B, M = se.scout.fives(se.log)
+        who, five = {id(p): m.name for m in M for p in m.p}, io.BytesIO()
+        save_holds(five, sorted(((p, b.name, who.get(id(p))) for b in B for p in b.p if T <= p.t0 <= end), key=lambda r: r[0].t0))
         about["possessions_begin_at"] = round(T, 3)          # their times are still those of the whole recording
-        out = os.path.join(folder, clean("%s_%s%s" % (time.strftime("%Y-%m-%d_%H%M%S"), kind, ("_" + title) if title else "")) + ".foos")
+        out = out or os.path.join(folder, clean("%s_%s%s" % (time.strftime("%Y-%m-%d_%H%M%S"), kind, ("_" + title) if title else "")) + ".foos")
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
             js = lambda n, o: z.writestr(n, json.dumps(plain(o), indent=1, ensure_ascii=False))
             js("about.json", about)
-            js("events.json", [shift(e, T) for e in E])
+            js("events.json", [dict(e, pause=True) if playtime.in_pause(e, P) else e for e in (shift(e, T) for e in E)])
             js("stats.json", data)
             js("table.json", Table.of(se.tr).data())
             js("notes.json", [shift(n, T) for n in note or []])
             z.writestr("report.txt", text)
             z.writestr("track.npz", buf.getvalue(), zipfile.ZIP_STORED)
             z.writestr("possessions.npz", pos.getvalue(), zipfile.ZIP_STORED)
+            z.writestr("holds.npz", five.getvalue(), zipfile.ZIP_STORED)
+            for n, b in (before or {}).items():
+                z.writestr("before/" + n, b, zipfile.ZIP_STORED if n.endswith(".npz") else zipfile.ZIP_DEFLATED)
             z.write(tmp + ".mp4", "video.mp4", zipfile.ZIP_STORED)
         os.replace(tmp, out)
         return out
@@ -134,6 +164,34 @@ def change(path, **files):
     os.replace(tmp, path)
 
 
+def first_numbers(path):
+    """The numbers of the first time, to keep them when a game is measured again: name -> content"""
+    with zipfile.ZipFile(path) as z:
+        L = z.namelist()
+        d = "before/" if "before/about.json" in L else ""
+        return {n: z.read(d + n) for n in NUMBERS if d + n in L}
+
+
+def back(path):
+    """Take the numbers of the first time again. Your notes, the title and the names stay as they are now. -> False if there are none"""
+    with zipfile.ZipFile(path) as z:
+        if "before/about.json" not in z.namelist():
+            return False
+        now, old = json.loads(z.read("about.json")), first_numbers(path)
+        a, notes = json.loads(old["about.json"]), json.loads(z.read("notes.json"))
+        a.update({k: now[k] for k in ("title", "names") if k in now}, wanted=False)
+        old["about.json"] = json.dumps(a, indent=1, ensure_ascii=False)
+        old["notes.json"] = json.dumps(sorted([n for n in json.loads(old["notes.json"]) if not n.get("mine")] + [n for n in notes if n.get("mine")], key=lambda n: n["t"]), indent=1, ensure_ascii=False)
+        with zipfile.ZipFile(path + ".tmp", "w") as b:
+            for n, v in old.items():
+                b.writestr(n, v, zipfile.ZIP_STORED if n.endswith(".npz") else zipfile.ZIP_DEFLATED)
+            with z.open("video.mp4") as x, b.open("video.mp4", "w", force_zip64=True) as y:
+                while q := x.read(1 << 22):
+                    y.write(q)
+    os.replace(path + ".tmp", path)
+    return True
+
+
 def _packed(z, i):
     n = zipfile.ZipInfo(i.filename, i.date_time)
     n.compress_type = i.compress_type
@@ -155,6 +213,34 @@ class Replay:
         self.end = float(self.vt[-1])
         self.game = Game(self.table.prof, self.table.team)
         self._cap, self._i, self._tmp, self._last = None, 0, None, None
+
+    @property
+    def pauses(self):
+        """When was the ball not in play? [(from, to, why)] For a game of format 1 it is worked out now"""
+        a = self.about
+        if "pauses" not in a:
+            t0, t1 = a.get("play") or (0, self.end)
+            a["pauses"] = [p for x, y in (spans(a) if a["games"] else [(t0, t1)]) for p in playtime.pauses(self.events, playtime.of_track(self.track), max(x, 0), min(y, self.end))] if len(self.t) else []
+        return a["pauses"]
+
+    @property
+    def playing(self):
+        """For every measured picture: was the ball in play?"""
+        if "playing" in self.track:
+            return self.track["playing"] > 0
+        a = self.about
+        return playtime.within(self.t, [g for x, y in (spans(a) if a["games"] else [a.get("play") or (0, self.end)]) for g in playtime.playing([p for p in self.pauses if x <= p[0] < y], max(x, 0), min(y, self.end))])
+
+    @property
+    def time(self):
+        """How long, and how long in play? Like report.balance, also for a game of format 1"""
+        a, on = self.about, self.playing
+        W = [(max(x, 0), min(y, self.end)) for x, y in (spans(a) if a["games"] else [a.get("play") or (0, self.end)])]
+        n, out = sum(y - x for x, y in W), dict(why={})
+        for x, y, w in self.pauses:
+            q = out["why"].setdefault(w, [0, 0.0])
+            q[0], q[1] = q[0] + 1, round(q[1] + y - x, 1)
+        return dict(out, seconds=round(n, 1), in_play=round(n - sum(y - x for x, y, _ in self.pauses), 1), seen=round(100 * float((self.track["seen"][on] > 0).mean()), 1) if on.any() else None)
 
     @property
     def report(self):
@@ -194,8 +280,8 @@ class Replay:
             m = dict(self.row(b), t=t)
         else:
             m = between(self.row(a), self.row(b), t)
-        i, j = np.searchsorted(self.t, [t - .2, t + .2])
-        return steady(m, [self.row(q, way=False) for q in range(i, j)])
+        i, j = np.searchsorted(self.t, [t - .35, t + .2])
+        return steady(m, [self.row(q) for q in range(i, j)])
 
     def trail(self, t, long=.6):
         a, b = np.searchsorted(self.t, [t - long, t + 1e-3])
@@ -226,6 +312,11 @@ class Replay:
         from ..goalie import load
         return load(io.BytesIO(self.z.read("possessions.npz")))
 
+    def holds(self):
+        """The same for the 5-rods. Games saved before 28 December 2026 do not have it"""
+        from ..fiverod import load
+        return load(io.BytesIO(self.z.read("holds.npz"))) if "holds.npz" in self.z.namelist() else []
+
     def close(self):
         if self._cap is not None:
             self._cap.release()
@@ -243,16 +334,18 @@ class Replay:
         os.makedirs(folder, exist_ok=True)
         out, p = [], lambda n: os.path.join(folder, n)
         if "tables" in what:
-            for n in ("about.json", "events.json", "stats.json", "table.json", "notes.json", "report.txt", "track.npz", "possessions.npz"):
-                out.append(self.z.extract(n, folder))
+            for n in NUMBERS:
+                if n in self.z.namelist():
+                    out.append(self.z.extract(n, folder))
             T = self.track
             with open(p("track.csv"), "w", newline="", encoding="utf-8") as fh:
                 w = csv.writer(fh)
-                w.writerow(["seconds", "picture", "ball_x_m", "ball_y_m", "ball_m_s"] + ["%s_%d_%s" % (n, i, k) for i, n in enumerate(self.table.names) for k in ("slide_m", "angle_deg", "hand")] + ["possession_rod", "red", "blue"])
+                w.writerow(["seconds", "picture", "ball_x_m", "ball_y_m", "ball_m_s"] + ["%s_%d_%s" % (n, i, k) for i, n in enumerate(self.table.names) for k in ("slide_m", "angle_deg", "hand")] + ["possession_rod", "red", "blue", "in_play"])
+                on = self.playing
                 for i in range(len(self.t)):
                     b, s = T["ball"][i], T["seen"][i] > 0
                     w.writerow([round(float(self.t[i]), 3), int(T["frame"][i])] + ([round(float(b[0]), 4), round(float(b[1]), 4), round(float(T["speed"][i]), 2)] if s else ["", "", ""])
-                               + [v for r in range(8) for v in (round(float(T["slide"][i][r]), 4), round(float(T["angle"][i][r]), 1), int(T["hand"][i][r]))] + [int(T["has"][i][0]), *(int(v) for v in T["score"][i])])
+                               + [v for r in range(8) for v in (round(float(T["slide"][i][r]), 4), round(float(T["angle"][i][r]), 1), int(T["hand"][i][r]))] + [int(T["has"][i][0]), *(int(v) for v in T["score"][i]), int(on[i])])
             with open(p("events.csv"), "w", newline="", encoding="utf-8") as fh:
                 w = csv.writer(fh)
                 keys = ("t", "kind", "team", "rod", "to", "by", "result", "hit", "style", "grip", "speed_kmh", "section", "entry_cm", "waited", "lane", "level", "own_goal")
@@ -307,6 +400,10 @@ class Replay:
             fh.write("path: .\ntrain: images\nval: images\nnames:\n  0: ball\n  1: red figure\n  2: blue figure\n")
         return out
 
+    def hits(self, t):
+        """Shots and passes of the last seconds, for their speed"""
+        return [e for e in self.events if e["kind"] in ("shot", "GOAL", "pass", "pass lost") and 0 <= t - e["t"] < 3]
+
     def clip(self, t0, t1, out, overlay=None, rate=1.0):
         """A piece as its own video. overlay: with graphics. rate: .5 = slow motion"""
         from .video import Writer
@@ -320,7 +417,7 @@ class Replay:
                 break
             if overlay:
                 t = float(self.vt[i])
-                f = overlay.draw(f.copy(), self.table, self.moment(t), [e for e in ev if abs(e["t"] - t) < 13], self.trail(t))
+                f = overlay.draw(f.copy(), self.table, self.moment(t), [e for e in ev if abs(e["t"] - t) < 13], self.trail(t), hits=self.hits(t))
             n += 1 / rate
             while w.n < n:
                 w.put(f)

@@ -1,0 +1,158 @@
+{
+ "name": "April 2026, white T-shirt",
+ "holds": 34,
+ "passes": 23,
+ "enough": true,
+ "rolled_away": 8,
+ "shots": {
+  "shots": 3,
+  "goals": 1,
+  "from_pass_place": {
+   "shots": 2,
+   "goals": 1
+  },
+  "from_middle": {
+   "shots": 1,
+   "goals": 0
+  },
+  "low": 0.07825661547924023,
+  "high": 0.7464900338957624
+ },
+ "ends": [
+  {
+   "end": "caught",
+   "times": 12,
+   "share": 0.5217391304347826,
+   "usual": 0.47,
+   "low": 0.357362695149163,
+   "high": 0.6815386908099652
+  },
+  {
+   "end": "5-rod",
+   "times": 9,
+   "share": 0.391304347826087,
+   "usual": 0.37,
+   "low": 0.24398810736871138,
+   "high": 0.5615049628356473
+  },
+  {
+   "end": "lost later",
+   "times": 2,
+   "share": 0.08695652173913043,
+   "usual": 0.16,
+   "low": 0.029202900951139477,
+   "high": 0.23167076582542356
+  }
+ ],
+ "ways": [
+  {
+   "way": "wall",
+   "passes": 10,
+   "caught": 4,
+   "low": 0.19421393174129786,
+   "high": 0.6483804280210985,
+   "why": {
+    "already closed": 1,
+    "closed before the hit": 1,
+    "the 5-rod got there": 3,
+    "looked open": 1,
+    "own 3-rod not there": 0,
+    "3-rod did not hold it": 0,
+    "cannot be told": 0
+   }
+  },
+  {
+   "way": "lane",
+   "passes": 11,
+   "caught": 8,
+   "low": 0.4794884082013069,
+   "high": 0.8853146619813319,
+   "why": {
+    "already closed": 2,
+    "closed before the hit": 1,
+    "the 5-rod got there": 0,
+    "looked open": 0,
+    "own 3-rod not there": 0,
+    "3-rod did not hold it": 0,
+    "cannot be told": 0
+   }
+  },
+  {
+   "way": "inside",
+   "passes": 2,
+   "caught": 0,
+   "low": 0.0,
+   "high": 0.5750128824220015,
+   "why": {
+    "already closed": 0,
+    "closed before the hit": 0,
+    "the 5-rod got there": 0,
+    "looked open": 0,
+    "own 3-rod not there": 2,
+    "3-rod did not hold it": 0,
+    "cannot be told": 0
+   }
+  },
+  {
+   "way": "middle",
+   "passes": 0,
+   "caught": 0,
+   "low": 0.0,
+   "high": 1.0,
+   "why": {
+    "already closed": 0,
+    "closed before the hit": 0,
+    "the 5-rod got there": 0,
+    "looked open": 0,
+    "own 3-rod not there": 0,
+    "3-rod did not hold it": 0,
+    "cannot be told": 0
+   }
+  }
+ ],
+ "when": {
+  "p10": 3.1,
+  "p25": 5.0,
+  "p50": 6.9,
+  "p75": 8.6,
+  "p90": 10.0
+ },
+ "too_late": 3,
+ "starts_at": [
+  -0.255,
+  -0.235,
+  -0.21
+ ],
+ "run_up": 0.1333333333355995,
+ "favourite": {
+  "way": "lane",
+  "share": 0.5238095238095238,
+  "sure": false
+ },
+ "again": {
+  "same": 0.3,
+  "chance": 0.49215,
+  "sure": false,
+  "pairs": 20
+ },
+ "reading": {
+  "passes": 23,
+  "gain": -0.004246984568072842,
+  "se": 0.031143857840371998,
+  "habits": 0.0016322113511125756,
+  "possible": 0.14348911864999583,
+  "best": 10
+ },
+ "timing": {
+  "usual": 0.644,
+  "decision": 0.652,
+  "hit": 0.565,
+  "there": 0.696,
+  "passes": 23
+ },
+ "tell": {
+  "lane": -0.8730140432286292,
+  "wall": -8.115965059343903,
+  "seen": false
+ }
+}

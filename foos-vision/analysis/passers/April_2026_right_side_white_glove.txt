@@ -1,0 +1,28 @@
+OFFENCE WITH THE 5-ROD: April 2026, right side, white glove
+13 passes and 0 shots at goal in 16 holds. 3 more balls rolled away or cannot be told.
+
+WHAT BECOMES OF THE PASSES?   (range: with other passes it could have been this)
+  caught by the own 3-rod            6   46%  (26% to 68%)   usual 47%
+  stopped by the other 5-rod         2   15%  (5% to 37%)   usual 37%
+  past the 5-rod, but not caught     5   38%  (20% to 61%)   usual 16%
+
+WHICH WAYS, AND WHY DO THEY FAIL?
+  way     passes  caught            already   closed    5-rod     looked    3-rod     3-rod did cannot    
+                                   closed    too soon  got there open      not there not hold  be told   
+  wall         4  25% (6% to 64%)   -         -         -         1         -         2         -         
+  lane         5  40% (14% to 73%)  -         -         -         1         1         1         -         
+  inside       3  67% (25% to 92%)  -         -         -         -         1         -         -         
+  middle       1  100% (27% to 100%)-         -         -         -         -         -         -         
+  Already closed = the way was closed at the time to decide (0.3 s before the ball ran). Closed too soon = it closed before the hit.
+  5-rod got there = open at the hit, then closed. Looked open = stopped, although the pictures show room. One pass can be judged wrong: look at the totals.
+
+DOES THE PASSER READ THE OTHER 5-ROD?
+  The chosen ways are open -1 points more often than any way at any moment (15 were possible).
+  Took the best of the three ways 4 of 12 times.
+  The line of the pass is open 62% of the time. At the decision it was open in 62% of the passes, at the hit in 92%, when the ball got there in 92%.
+
+WHAT CAN A DEFENDER LEARN FROM THIS?
+  Passes after 6.1 s (half of the passes between 5.0 and 6.9 s).
+  The last run of the ball starts 15 cm from the side wall (half between 8 and 27) and takes 0.33 s.
+  Wall or lane: lane 56% (can be luck).
+  Same way twice in a row: 50% (54% would be chance), no habit.

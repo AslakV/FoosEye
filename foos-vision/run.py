@@ -19,7 +19,8 @@ from foos.session import Session
 from foos.source import Live, VideoFile, SourceError, cameras, is_live
 from foos.table import CalibrationError
 from foos.draw import screen, goal_map
-from foos import goalie, shooter
+from foos import fiverod, goalie, shooter
+from foos.fivewords import sheet_blocker, sheet_passer, tell_blocker, tell_passer
 from foos.scout import tell, sheet as goalie_sheet
 from foos.report import hit_name, summary, match_report, match_sheet, spans, inside, table
 
@@ -201,28 +202,35 @@ def save_all(se, t, base):
 
 
 def save_players(scout, log, base):
-    """Both sides of every shot from the 3-rods: a report for each goalie and each shooter, and everything as tables"""
+    """Both sides of every shot from the 3-rods and of every pass from the 5-rods: a report for each player, and everything as tables"""
     men, G = scout.shooters(log), scout.all()                # the shooters first: they tell where every goalie was shot at
     A = [dict(kind="goalie", tell=tell, sheet=goalie_sheet, h=g.habits(), least=5) for g in G]
     A += [dict(kind="shooter", tell=shooter.tell, sheet=shooter.sheet, h=m.habits(), least=5) for m in men]
+    B, P = scout.fives(log)
+    A += [dict(kind="5-rod_defence", tell=tell_blocker, sheet=sheet_blocker, h=b.habits(), least=5) for b in B]
+    A += [dict(kind="5-rod_offence", tell=tell_passer, sheet=sheet_passer, h=p.habits(), least=5) for p in P]
     for a in A:
         h = a["h"]
-        if h["possessions"] >= a["least"]:
+        if h.get("possessions", h.get("holds")) >= a["least"]:
             name = "%s_%s_%s" % (base, a["kind"], h["name"].replace(" ", "_"))
             with open(name + ".txt", "w", encoding="utf-8") as fh:
                 fh.write(a["tell"](h))
             with open(name + ".json", "w", encoding="utf-8") as fh:
                 json.dump(h, fh, indent=1, default=float)
             cv2.imwrite(name + ".png", a["sheet"](h))
-    R = [r for m in men for r in m.rows()]
-    if R:
-        with open(base + "_shots.csv", "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, list(R[0]))
-            w.writeheader()
-            w.writerows(sorted(R, key=lambda r: r["seconds"]))
+    for name, L in (("shots", men), ("passes", P)):
+        R = [r for m in L for r in m.rows()]
+        if R:
+            with open("%s_%s.csv" % (base, name), "w", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, list(R[0]))
+                w.writeheader()
+                w.writerows(sorted(R, key=lambda r: r["seconds"]))
     who = {id(p): m.name for m in men for p in m.p}
     if G:
         goalie.save(base + "_possessions.npz", sorted(((p, g.name, who.get(id(p))) for g in G for p in g.p), key=lambda r: r[0].t0))
+    if B:
+        who = {id(p): m.name for m in P for p in m.p}
+        fiverod.save(base + "_holds.npz", sorted(((p, b.name, who.get(id(p))) for b in B for p in b.p), key=lambda r: r[0].t0))
 
 
 def describe(e):

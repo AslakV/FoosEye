@@ -9,14 +9,16 @@
   python fooseye.py games show FILE             report of one game
   python fooseye.py games export FILE ...       take games apart: tables, video, clips, pictures with labels for training
   python fooseye.py games render FILE OUT.mp4   the whole game as a video with graphics
+  python fooseye.py games again FILE ...        measure every picture of these games again (--back: take the first numbers again)
   python fooseye.py fetch LINK                  only save the video behind a link
   python fooseye.py value [FILE ...]            what is the ball worth on each rod? Built-in, or counted in your own games
   python fooseye.py cameras                     which cameras are there?
   python fooseye.py check                       is everything installed?
+  python fooseye.py --version
 
 SOURCE is a camera number (0, 1, ...), a video file, or a link: YouTube, Facebook, Twitch, rtsp://..., ...m3u8
 """
-import argparse, json, os, signal, sys, threading, time
+import argparse, json, multiprocessing, os, signal, sys, threading, time
 for _k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):      # small sums are quicker without help. Must be set before numpy is loaded
     os.environ.setdefault(_k, "1")
 
@@ -71,6 +73,10 @@ def parser():
     q.add_argument("out")
     q.add_argument("--start", type=float, default=0)
     q.add_argument("--seconds", type=float, default=0)
+    q = p.add_parser("again", help="measure every picture again")
+    q.add_argument("file", nargs="+")
+    q.add_argument("--back", action="store_true", help="take the numbers of the first time again")
+    q.add_argument("--to", help=argparse.SUPPRESS)
     p = s.add_parser("fetch", help="save the video behind a link")
     p.add_argument("link")
     p = s.add_parser("value", help="what is the ball worth on each rod?")
@@ -127,6 +133,7 @@ def window(o, headless=False):
     except KeyboardInterrupt:
         print("\nFinishing")
     cmd.review(None)
+    cmd.later.close()
     g.close()
     speed.stop()
     if g.note != said:
@@ -138,7 +145,7 @@ def analyse(o):
     """Like the engine, but without showing anything: only the tracker, the tape and the reports"""
     from run import clock, describe, save_all
     from foos.app.engine import Engine
-    from foos.app.settings import HOME, Settings
+    from foos.app.settings import FILMS, Settings
     st = Settings()
     st["save"] = st["save"] and not o.no_save
     g = Engine(st)
@@ -164,7 +171,7 @@ def analyse(o):
         print("            %s" % g.note)
     if g.se is None or not g.se.last:
         return 1
-    out = o.out or os.path.join(HOME, "results")
+    out = o.out or os.path.join(FILMS, "results")
     os.makedirs(out, exist_ok=True)
     from foos.app.video import clean
     base = os.path.join(out, clean(g.title))
@@ -195,6 +202,25 @@ def games(o):
     from foos.app.settings import Settings
     from foos.app.video import clean
     st = Settings()
+    if o.do == "again":
+        from foos.app import again, speed
+        if o.to:                                             # started by the window
+            return again.child(o.file[0], o.to)
+        speed.prepare()
+        for f in saved(o.file, st["games"]):
+            n, t = os.path.basename(f), time.time()
+            if o.back:
+                print("%s: %s" % (n, "the first numbers are back" if archive.back(f) else "there are no other numbers"))
+                continue
+            new = os.path.join(os.path.dirname(os.path.abspath(f)), ".again-%d.foos" % (t * 1000))
+            try:
+                d = again.measure(f, new, tell=lambda part: print("\r%s: %3.0f%%" % (n, 100 * part), end="", flush=True))
+                again.put(new, f)
+            finally:
+                if os.path.exists(new):
+                    os.remove(new)
+            print("\r%s: measured %d of %d pictures, before %d. Goals red %d, blue %d, before %d, %d. %.0f s" % (n, d["measured"][1], d["pictures"], d["measured"][0], d["goals"][1]["red"], d["goals"][1]["blue"], d["goals"][0]["red"], d["goals"][0]["blue"], time.time() - t))
+        return 0
     find = lambda f: saved([f], st["games"])[0]
 
     def dressed(r):
@@ -279,10 +305,11 @@ def value(o):
 def check():
     from importlib import metadata
     import cv2
+    from foos import fast
     from foos.app.video import codec, ffmpeg
     from foos.app.window import browser
     v = lambda n: next((metadata.version(k) for k in (n,) if _has(k)), None)
-    rows = [("Python", sys.version.split()[0], True, ""), ("OpenCV", cv2.__version__, True, ""), ("Pillow", v("pillow"), True, "pip install pillow"), ("ffmpeg", ffmpeg(), True, "pip install imageio-ffmpeg"), ("video encoder", codec(), True, ""),
+    rows = [("Python", sys.version.split()[0], True, ""), ("OpenCV", cv2.__version__, True, ""), ("Pillow", v("pillow"), True, "pip install pillow"), ("tracker", fast.KIND, False, "" if fast.ON else "slower: the compiled part cannot be loaded here"), ("ffmpeg", ffmpeg(), True, "pip install imageio-ffmpeg"), ("video encoder", codec(), True, ""),
             ("yt-dlp (links)", v("yt-dlp"), False, "pip install -r requirements-extra.txt"), ("deno (YouTube links)", v("deno"), False, "pip install -r requirements-extra.txt"), ("pyvirtualcam (virtual camera)", v("pyvirtualcam"), False, "pip install -r requirements-extra.txt, and OBS"), ("browser for the window", browser(), False, "Edge or Chrome")]
     for n, x, need, how in rows:
         print("  %-32s %s" % (n, x or ("MISSING" if need else "not there") + ("  (%s)" % how if how else "")))
@@ -299,6 +326,12 @@ def _has(name):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["--ask"]:                                # the program starts itself for choosing a file, see inputs.ask
+        from foos.app.window import asked
+        return asked(*argv[1:5])
+    if argv[:1] == ["--version"]:
+        from foos import VERSION
+        return print("FoosEye " + VERSION)
     if argv[:1] == ["track"]:
         import run
         sys.argv = ["fooseye.py track"] + argv[1:]
@@ -335,4 +368,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    multiprocessing.freeze_support()                         # as an .exe, the second process starts this file again: it must not open a second window
     sys.exit(main())

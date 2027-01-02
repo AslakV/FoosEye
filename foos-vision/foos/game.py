@@ -261,7 +261,9 @@ class Game:
         if pl:
             same = self.side[pl["rod"]] == self.side[rod]
             if pl["rod"] == rod:
-                pass
+                z = self._thrown_back(pl)
+                if z is not None:                            # it was stopped, and the shooter has it again
+                    self._finish(t, "saved", by=z)
             elif same and not pl["touched"]:
                 self._finish(t, "pass", to=rod)
             else:
@@ -271,6 +273,21 @@ class Game:
                 self.emit(t, "loose ball caught", rod=rod, team=tm, level="hard" if hard else "easy", speed=round(c["vin"], 1))
         self.play = None
         self.last_control = rod
+
+    def _thrown_back(self, pl):
+        """The 3-rod has the ball again at once: was that a shot that came back from a player of the other team? -> that rod, or None"""
+        rod = pl["rod"]
+        if self.names[rod] != "3-rod" or self.kick(rod, pl["t"], .25) < 45:
+            return None
+        d = self.attacks(rod)
+        z = [k for k in pl.get("came", {}) if self.side[k] != self.side[rod] and self.ys[k] * d > self.ys[rod] * d]
+        if not z:
+            return None
+        if not pl["shot"]:
+            pl["shot"] = "on goal"
+            if pl["vmax"] < 1.8:                             # nobody saw it fly
+                pl["unseen"] = True
+        return max(z, key=lambda k: self.ys[k] * d)
 
     def _close(self, t):
         if self.pos:
@@ -393,7 +410,7 @@ class Game:
     def retract(self, t):
         """The players did not count this goal: take it out of the statistics."""
         for e in self.events:
-            if e["kind"] == "GOAL" and abs(e["t"] - t) < .02:
+            if e["kind"] == "GOAL" and abs(e["t"] - t) < .06:
                 e["counted"] = False
                 self.score[e["team"]] -= 1
             if e["kind"] == "shot" and e["result"] == "goal" and abs(e["t"] - t) < 1.5:
@@ -423,6 +440,8 @@ class Game:
             hard, rod = 0.0, self.pos["rod"] if self.pos else None
             if self.play and t1 - self.play["t"] < .15 and not (self.pos and self.pos["control"]):
                 rod = self.play["rod"]                       # it was on its way from this rod
+            if into and rod is not None and self.pos and self.pos["control"] and side == -self.attacks(rod) and np.hypot(*v) < 1.0 and self.kick(rod, t1 + .05) > 45:
+                into = False                                 # it only rolled a little towards the own goal, then it was shot the other way
             if rod is not None and self.names[rod] != "goalkeeper" and not into and t1 - self.reach_t > .8 and (
                     self.pos is None or self.pos["control"] or self.play and rod == self.play["rod"]):
                 swung = self.kick(rod, t1 + .05) > 45
@@ -433,7 +452,14 @@ class Game:
                         self.play = dict(rod=rod, t=t1, wait=t1 - self.pos["t0"], x=x, y=y, v=np.zeros(2), vmax=0.0, touched=False,
                                          aim=None, shot="on goal", turn=self.kick(rod, t1 + .05), n=0, unseen=True)
                         self._close(t1)
-            self.brk = dict(t=t1, side=side, into=into, near=near, hard=hard, x=x, y=y, play=self.play, last=self.last_control,
+            pl, u, aimed = self.play, self._hop_v(), False
+            if not into and pl and t1 - pl["t"] < .15 and not pl["touched"] and self._hop() > 1.5 and self.names[pl["rod"]] != "goalkeeper" and t1 - self.reach_t > .8:
+                # it crosses the whole table: in the last two pictures it flew towards the goal, and it did not come back
+                _, end, xe = self.path(x, y, *u)
+                aimed = u[1] * self.attacks(pl["rod"]) > 0 and end is not None and abs(xe) < self.gx + .04      # two pictures do not tell the direction exactly
+                if aimed:
+                    side, pl["shot"], pl["aim"], pl["vmax"] = float(self.attacks(pl["rod"])), "on goal", "goal", max(pl["vmax"], self._hop())
+            self.brk = dict(t=t1, side=side, into=into, near=near, hard=hard, x=x, y=y, play=self.play, last=self.last_control, aimed=aimed,
                             still=0.0, tp=None, hand=False)
         if self.brk and "origin" not in self.brk:
             self.brk["origin"] = self._origin(self.brk["side"])
@@ -443,7 +469,7 @@ class Game:
             # something yellow in the goal box, and it was not there before the ball vanished
             t0 = self.brk["t"]
             now = sum(t0 < u <= t0 + .45 for u in self.box)
-            if now >= 1 and sum(t0 - .6 < u < t0 - .12 for u in self.box) < 3 and self.brk["y"] > .1:
+            if now >= 1 and sum(t0 - .6 < u < t0 - .12 for u in self.box) < 3 and (self.brk["y"] > .1 or self.brk["hard"] > .3 and self.brk["side"] > 0):
                 self.brk["box"], self.brk["side"] = now, 1.0
                 first = min(u for u in self.box if u > t0)
                 if self.brk.get("play") and first - t0 < .12:    # distance to the goal / time until seen in it
@@ -490,7 +516,7 @@ class Game:
         self.brk = self.threat = None
         scorer = "L" if k["side"] < 0 else "R"               # L teams score in the near goal
         kick = 4 if scorer == "L" else 3                     # 5-rod of the team that conceded
-        sure = .55 * k["into"] + .35 * k["near"] + k["hard"] + (.15 if k["y"] * k["side"] > .15 else -.15)
+        sure = .55 * k["into"] + .35 * k["near"] + k["hard"] + (.15 if k["y"] * k["side"] > .15 or k.get("aimed") else -.15)
         if not k["into"] and not k["hand"] and k["vmax"] > 2.0:
             sure -= .5                                       # kicked there by a player, not put there by hand
         if k.get("box") and not any(k["t"] + 1.0 < u < k["t"] + 2.2 for u in self.box):
@@ -509,6 +535,10 @@ class Game:
         if k.get("taken") and not (z == kick and abs(x) < .18):
             return                                           # just moved or cleaned, no goal
         if sure < .55:
+            if k.get("aimed"):                               # a shot all the same. If the counter is moved for it, it was a goal
+                now, self.play = self.play, k["play"]
+                self._finish(k["t"], "unclear")
+                self.play = now
             why = "between the 5-rods" if abs(k["y"]) < .08 and z in (3, 4) else "off the table or dead ball" if z in (1, 6) else "stopped"
             if k["gone"] > 2 or k["hand"]:
                 self.emit(k["t"], "break", why=why, seconds=round(t - k["t"], 1), served_from=z,

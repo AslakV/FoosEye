@@ -39,3 +39,15 @@ def until_closed(w, cmd):
         silent, before = 0 if cmd.seen != before else silent + 1, cmd.seen
         if silent > (8 if w.poll() is not None and before else 90):
             return cmd.quit.set()
+
+
+def asked(what, title, answer, films):
+    """The small program behind inputs.ask(). It writes the path into the file answer: an installed program has no other way to say it"""
+    import tkinter
+    from tkinter import filedialog as d
+    r = tkinter.Tk()
+    r.withdraw()
+    r.attributes("-topmost", True)
+    v = d.askdirectory(title=title) if what == "folder" else d.askopenfilename(title=title, filetypes=[("Video", films), ("All files", "*.*")])
+    with open(answer, "w", encoding="utf-8") as fh:
+        fh.write(v or "")

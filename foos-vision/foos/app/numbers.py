@@ -1,6 +1,6 @@
-"""Statistics for the screen: the rods, both teams, the goals, the goalies and the shooters."""
+"""Statistics for the screen: the rods, both teams, the goals, and the players: goalies, shooters, and both sides of the 5-rods."""
 from .. import value
-from ..report import clock, inside
+from ..report import balance, clock, inside, played
 from ..stats import rods, teams
 from .speed import aside, habits
 
@@ -20,12 +20,13 @@ def where(se, scope):
 def count(se, tb, scope="match"):
     w, m = where(se, scope)
     log, holds = list(se.log), list(se.game.holds)
-    R = rods(log, holds, se.game, w)
+    E, H, P = played(se, w)
+    R = rods(E, H, se.game, w)
     G = [e for e in log if e["kind"] == "GOAL" and inside(e["t"], w) and e.get("counted") is not False]
-    S = [e for e in log if e["kind"] == "shot" and inside(e["t"], w)]
+    S = [e for e in E if e["kind"] == "shot" and inside(e["t"], w)]
     B = value.balls(holds, log, se.game, w)
     return dict(earned=value.rate(B), worth=worth(B[-1]["players"] if B else "doubles"), scope=scope if m else "all", match=m and m["no"], rods=R, teams=teams(log, R, se.game, w), goals=[slim(e) for e in G], shots=[slim(e) for e in S],
-                games=[dict(no=g["no"], score=g["score"], winner=g["winner"], done=g["done"]) for g in m["games"]] if m else [], sets=m["won"] if m else None, seconds=round(sum(b - max(a, 0) for a, b in w)))
+                games=[dict(no=g["no"], score=g["score"], winner=g["winner"], done=g["done"]) for g in m["games"]] if m else [], sets=m["won"] if m else None, seconds=round(sum(b - max(a, 0) for a, b in w)), time=balance(se, w, P))
 
 
 def worth(kind="doubles"):
@@ -67,13 +68,16 @@ def card(n):
     return dict(kind="stats", title="Match statistics" if n.get("match") else "Statistics", rows=compare(n))
 
 
+PEOPLE = ("goalies", "shooters", "blockers", "passers")
+
+
 def people(se, kept={}):
-    """Goalies and shooters: everything that is known about them. Slow, so it is only worked out when somebody looks."""
-    out, new = dict(goalies=[], shooters=[]), {}
-    men = se.scout.shooters(list(se.log))
-    for kind, L in (("goalies", se.scout.all()), ("shooters", men)):
+    """The players: everything that is known about them. Slow, so it is only worked out when somebody looks."""
+    out, new, log = {k: [] for k in PEOPLE}, {}, list(se.log)
+    men, (blockers, passers) = se.scout.shooters(log), se.scout.fives(log)
+    for kind, L in zip(PEOPLE, (se.scout.all(), men, blockers, passers)):
         for q in L:
-            k = (id(se), id(q), len(q.p), sum(p.goal is not None and p.goal for p in q.p))
+            k = (id(se), id(q), len(q.p), sum(bool(p.goal) for p in q.p), sum(getattr(p, "log", None) is not None for p in q.p))
             new[k] = kept.get(k)
             if new[k] is None:
                 h = aside(habits, q)

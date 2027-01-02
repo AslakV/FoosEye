@@ -85,6 +85,19 @@ def notes(log, scout, tb, t0, t1, shooting=False):
     return out
 
 
+def everything(se, tb, t0, t1, kind="match", match=None):
+    """All notes for a saved game. What happened in a pause is no note: there a ball is only fetched and put down"""
+    from ..playtime import without
+    from ..report import inside, spans
+    E, H = without([e for e in list(se.log) if t0 <= e["t"] <= t1], list(se.game.holds), se.pauses(t0, t1))
+    out = notes(E, se.scout, tb, t0, t1, kind == "shooting")
+    if kind != "shooting":
+        out = sorted(out + long_ones(H, tb, t0, t1), key=lambda n: n["t"])
+    if match:                                                # shots for fun between two games are not part of it
+        out = [n for n in out if inside(n["t"], spans(match))]
+    return out
+
+
 def long_ones(holds, tb, t0, t1):
     """Every time a rod kept the ball too long"""
     return [dict(t=h["t0"] + LIMIT, t0=h["t0"] + LIMIT - 3, t1=min(h["t1"] + 1, h["t0"] + LIMIT + 6), kind="time", title="More than %d s with the %s" % (LIMIT, tb.names[h["rod"]]),

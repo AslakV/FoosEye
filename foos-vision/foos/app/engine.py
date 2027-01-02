@@ -2,7 +2,8 @@
 
   worker    takes pictures from the source and tracks them. If the camera is faster, only the newest one is tracked, but all are kept.
   press     compresses every picture once (for the window and for replays) and puts it on the tape
-  show      plays the pictures a second later at an even pace. By then shots and goals are known, so the graphics are in time
+  show      plays the pictures a second later at an even pace. By then shots are known, so the graphics are in time. A goal is
+            certain only when the ball is served again, 4 to 6 s later: a video file is measured that far ahead (AHEAD)
   counting  statistics, once a second
 
 Two pictures with graphics are made, each with its own switches and replays (Screen): "live" goes out, for OBS and the like, and
@@ -10,15 +11,15 @@ Two pictures with graphics are made, each with its own switches and replays (Scr
 """
 import os, queue, threading, time, traceback
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
-from ..report import inside, spans
 from ..session import Session
 from ..source import Ahead, SourceError, shrink
 from ..table import CalibrationError
 from . import archive, numbers, review, speed
 from .inputs import open_source
-from .overlay import Overlay
+from .overlay import HITS, Overlay
 from .settings import HOME, Settings
 from .tape import Tape, sweep
 from .video import Writer, clean, codec
@@ -26,6 +27,8 @@ from .view import Table, between, moment, steady
 
 ROOM = 700e6                                                 # bytes of uncompressed pictures that may wait to be shown
 RING = 16.0                                                  # seconds of pictures in memory, for replays
+AHEAD = 6.5                                                  # a video file is measured this many seconds before it is shown, so that every goal is known in time
+LATE = 7.0                                                   # a goal that is known only after this many seconds gets no replay any more
 MEMORY = 600.0                                               # seconds on the tape before it is known whether they belong to a match
 EVENTS = ("shot", "GOAL", "pass", "pass lost", "kick-off", "loose ball caught", "ball lost", "break", "match started", "match over", "game over", "possession over 12 s", "table left")
 
@@ -64,13 +67,18 @@ class Screen:
 
     def reset(self):
         self.scene, self.card, self.replayed = None, None, set()
+        self.item = self.version = self.numbers = None       # what the last picture was made of
+
+    def stop(self):
+        """End of a replay: back to the game"""
+        self.scene = self.item = None
 
 
 class Item:
-    __slots__ = ("t", "im", "m", "jpg")
+    __slots__ = ("t", "im", "m", "jpg", "size")
 
     def __init__(self, t, im, m=None):
-        self.t, self.im, self.m, self.jpg = t, im, m, None
+        self.t, self.im, self.m, self.jpg, self.size = t, im, m, None, (im.shape[1], im.shape[0])
 
 
 def packet(tb, m, w, h, extra=None):
@@ -79,7 +87,7 @@ def packet(tb, m, w, h, extra=None):
     o = dict(t=round(m["t"], 3), size=[w, h])
     if tb is not None:
         r = tb.prof["ball_diameter"] / 2
-        o.update(ball=q(tb.px(*m["ball"], r))[0] if m["ball"] else None, speed=round(3.6 * m["speed"], 1) if m["speed"] else None, pos=m["pos"], goalie=m["goalie"],
+        o.update(ball=q(tb.px(*m["ball"], r))[0] if m["ball"] else None, speed=round(3.6 * m["speed"], 1) if m["speed"] else None, pos=m["pos"], goalie=m["goalie"], ways=m.get("ways"),
                  hands=[int(v[2]) for v in m["rods"]], figures=[None if f is None else [q(f[0]), q(f[1])] for f in tb.figures(m)], score=m["score"], sets=m["sets"], phase=m["phase"])
         if m.get("way") and m["way"]["end"]:
             P = np.array(m["way"]["points"], float)
@@ -98,8 +106,10 @@ def lines(tb, w, h):
 
 
 class Engine:
-    def __init__(self, st=None):
+    def __init__(self, st=None, look_after=True):
+        """look_after: also save what a crash has left"""
         self.st = st or Settings()
+        self.after = lambda path: None                       # told every saved game that should be measured again, see again.py
         self.public, self.private = self.screens = Screen("live"), Screen("analytics")
         self.overlay, self.clean, self.program = self.public.overlay, Channel(), self.public.out
         self.state, self.note, self.name, self.live = "idle", "", "", False
@@ -112,8 +122,13 @@ class Engine:
         self.numbers, self.player, self.speed, self.threads = {}, None, 0.0, []
         self.loading, self.swap = None, None                 # what is being loaded; the next video, while the last one is still being saved
         self.watch, self.rate, self.lead = speed.Watch(os.path.join(HOME, "speed.log")), 1.0, 1.5
+        self.pos = self.at = self.clip = self.shown = None   # time and moment on the screen; the pictures of the last goal; the last picture
+        self.delay, self.raw, self.ready, self.added, self.ring = self.st["delay"], 1e9, deque(), -9.0, deque()
+        self.version, self.big, self.one = 0, None, threading.Lock()      # changes with every switch; the picture that both views draw on
+        self.pool = ThreadPoolExecutor(1)
         self.apply()
-        threading.Thread(target=lambda: codec() and sweep(self.st["games"], self.say), daemon=True).start()
+        if look_after:
+            threading.Thread(target=lambda: codec() and sweep(self.st["games"], self.say), daemon=True).start()
 
     def apply(self):
         """Settings that the drawing uses"""
@@ -122,6 +137,16 @@ class Engine:
             o = v.overlay
             o.look.update(look)
             o.names, o.place, o.limit, o.title = s["names"], s["place"], s["limit"], s["title"]
+        self.touch()
+
+    def touch(self):
+        """Something on the picture has changed: draw it again, also while the video is paused or when it is over"""
+        self.version += 1
+        i = self.shown
+        if self.state == "ended" and i is not None and not any(t.is_alive() for t in self.threads if t.name == "_show"):
+            for v in self.screens:
+                if v.out.wanted:
+                    self._draw(v, i)
 
     def say(self, s):
         self.note = s
@@ -147,10 +172,18 @@ class Engine:
             self.swap = None
 
     def _begin(self, name, start, seconds, fast):
+        self._fresh(name, start, seconds, fast)
+        self.threads = [threading.Thread(target=self._guard, args=(f,), daemon=True, name=f.__name__) for f in (self._worker, self._press, self._show, self._count)]
+        for t in self.threads:
+            t.start()
+
+    def _fresh(self, name, start, seconds, fast):
         self.name, self.state, self.on, self.paused, self.fast, self.quit = str(name), "opening", True, False, fast, False
         self.first, self.long, self.title = start, seconds, ""
         self.load("Opening the video")
         self.items, self.ring, self.shown, self.rate = deque(), deque(), None, 1.0
+        self.delay, self.raw, self.big, self.clip, self.at, self.ready = self.st["delay"], 1e9, None, None, None, deque()
+        self.added = -9.0                                    # time of the newest picture for the screen
         self.in_press, self.trail, self.events, self.pos = queue.Queue(60), deque(maxlen=400), deque(maxlen=400), None
         self.se = self.table = self.src = self.tape = None
         self.kept, self.waiting, self.busy, self.numbers, self.early, self.closing = {}, [], [], {}, [], False
@@ -158,9 +191,6 @@ class Engine:
         for v in self.screens:
             v.reset()
             v.overlay.more = more                            # one score for both
-        self.threads = [threading.Thread(target=self._guard, args=(f,), daemon=True, name=f.__name__) for f in (self._worker, self._press, self._show, self._count)]
-        for t in self.threads:
-            t.start()
 
     def _guard(self, f):
         try:
@@ -231,7 +261,10 @@ class Engine:
         if not self.live:
             self.src = Ahead(self.src)
             h, w = shrink(F[0]).shape[:2]
-            self.lead = float(np.clip(ROOM / (w * h * 3 * self.src.fps) - self.st["delay"], 1.0, 5.0))      # seconds that may be ready in advance
+            if not self.fast:
+                self.delay = max(self.st["delay"], AHEAD)
+            self.raw = ROOM / (w * h * 3 * self.src.fps)     # so many seconds of uncompressed pictures may wait, the others wait as jpg
+            self.lead = float(np.clip(self.raw - 1, 2.5, 4.0))      # seconds that may be ready beyond that
         self.watch.begin(self.title or self.name, self.src, ", %d x %d, %s" % (*shrink(F[0]).shape[1::-1], "live" if self.live else "file"))
         self.loading = dict(text="Getting the first pictures ready", part=None, more="")
         self.state = "running"
@@ -276,14 +309,16 @@ class Engine:
                     if f is not None:
                         self._add(t, f, None)
                 r = r[-1]
-            elif not self.fast and not self.st["every"] and self.pos is not None:
+            elif not self.fast and self.st["every"] != "all" and self.pos is not None:
                 # a file on a slow computer: like with a camera, some pictures are only recorded and used for the close look
-                room = r[0] - self.pos - self.st["delay"]
+                room = r[0] - self.pos - self.delay
                 for _ in range(sum(room < v * self.lead for v in (.6, .4, .25, .1))):
                     q = clock()
                     f, r2 = se.extra(r[1], r[0]), src.read()
                     if f is not None:
                         self._add(r[0], f, None)
+                    else:
+                        self._still(r[0])
                     watch.note("extra", clock() - q)
                     if r2 is None:
                         break
@@ -304,6 +339,8 @@ class Engine:
                 self._add(t, f, m)
                 count.append(time.perf_counter())
                 self.speed = (len(count) - 1) / max(count[-1] - count[0], 1e-6)
+            else:
+                self._still(t)
             self._happened(s, t)
             # has the camera or the table been moved?
             if t - t_keep > .5 and not s.get("repeat"):
@@ -325,14 +362,32 @@ class Engine:
                 t_feet = t
                 self._table()
             if not self.live and not self.fast:              # a file: do not run ahead of the screen
-                while self.on and self.pos is not None and t - self.pos > self.st["delay"] + self.lead:
+                while self.on and t - self._shown_to(t) > self.delay + self.lead and self.added > self._shown_to(t) + self.delay + .1:      # only while the screen has something to show
                     time.sleep(.005)
         if self.on:
             self.state = "ended"
             self.say("The video has ended" if not self.live else "The stream has ended")
 
+    def _until(self, m, t):
+        """Up to here a finished match is kept. If they kicked off once more after the last goal that was found, the winning goal
+        was not seen: then until the counters were set back, so that it is in the video"""
+        L = [e for e in list(self.se.log) if m["t1"] < e["t"] <= t]
+        back = next((e["t"] for e in L if e["kind"] in ("game over", "set point", "new match")), None)
+        if back and back - m["t1"] < 300 and any(e["kind"] == "kick-off" and (e.get("played") or e["t"]) < back - 3 for e in L):
+            return back + 3
+        return m["t1"] + 5
+
+    def _shown_to(self, t):
+        """Up to here a video file has been shown. Before the first picture: its beginning"""
+        return self.pos if self.pos is not None else self.ring[0].t if self.ring else t
+
+    def _still(self, t):
+        """The picture of the video stands still: nothing to measure, but the time on the screen has to go on"""
+        if t - self.added > .2 and self.se.last and "frame" in self.se.last:
+            self._add(t, self.se.last["frame"], None)
+
     def _add(self, t, f, m):
-        i = Item(t, f, m)
+        i, self.added = Item(t, f, m), t
         self.items.append(i)
         try:
             self.in_press.put(i, block=not self.live, timeout=20)
@@ -341,7 +396,9 @@ class Engine:
 
     def _happened(self, s, t):
         """New events: for the graphics, for replays, for saving"""
-        back = t - self.st["delay"]                          # what the screen shows right now
+        back = t - self.delay                                # what the screen shows right now
+        if not self.live and not self.fast:
+            back = min(back, self._shown_to(t))
         g = s.get("goal_now")
         if g:
             g["known"] = max(g["t"], back)
@@ -349,7 +406,7 @@ class Engine:
             self.events.append(g)
         for e in s["events"]:
             if e["kind"] == "GOAL":
-                q = next((x for x in self.early if abs(x["t"] - e["t"]) < 1.2), None)
+                q = next((x for x in self.early if abs(x["t"] - e["t"]) < 3 and "done" not in x), None)
                 if q:                                        # we said so already
                     q.update({k: v for k, v in e.items() if v is not None and k != "t"})
                     q["done"] = t
@@ -357,6 +414,9 @@ class Engine:
             if e["kind"] in EVENTS:
                 e["known"] = max(e["t"], back)
                 self.events.append(e)
+                if e["kind"] == "GOAL":                      # the counter goes up only now, but the screen is still before that
+                    e["done"] = t
+                    self.early.append(e)
             if e["kind"] == "match started":
                 k = self.task
                 if k and k["kind"] == "match" and k["state"] == "waiting" and e["t"] > k["t0"] - 90:
@@ -365,7 +425,7 @@ class Engine:
             if e["kind"] == "match over":
                 m = next((m for m in self.se.matches if m["no"] == e["number"]), None)
                 if m:
-                    self.keep(m["t0"] - 3, m["t1"] + 5, "match", m)
+                    self.keep(m["t0"] - 3, self._until(m, t), "match", m)
                     self.say("Match %d is over" % e["number"])
         # an early goal stays on the screen until the real one takes over. If the ball came back without a goal, it is taken away
         for x in self.early:
@@ -386,12 +446,10 @@ class Engine:
     def _save(self, w):
         se, k = self.se, w["match"]["no"] if w["match"] else None
         try:
-            note = review.notes(se.log, se.scout, self.table, w["t0"], w["t1"], w["kind"] == "shooting")
-            if w["kind"] != "shooting":
-                note = sorted(note + review.long_ones(se.game.holds, self.table, w["t0"], w["t1"]), key=lambda n: n["t"])
-            if w["match"]:                                   # shots for fun between two games are not part of it
-                note = [n for n in note if inside(n["t"], spans(w["match"]))]
-            new = archive.write(self.st["games"], self.tape, se, w["t0"], w["t1"], w["kind"], w["match"], dict(self.st["names"]), getattr(self, "title", self.name), w["title"], note, w["done"])
+            note = review.everything(se, self.table, w["t0"], w["t1"], w["kind"], w["match"])
+            file = not self.live and "://" not in self.name
+            more = dict(link=None if file or self.live and "://" not in self.name else self.name, file=os.path.basename(self.name) if file else None, begins=not self.live, wanted=self.st["every"] != "skip")
+            new = archive.write(self.st["games"], self.tape, se, w["t0"], w["t1"], w["kind"], w["match"], dict(self.st["names"]), getattr(self, "title", self.name), w["title"], note, w["done"], more)
             if new:
                 old = self.kept.get(k) if k else None
                 if old and old != new and os.path.exists(old):       # the same match, now with its real end
@@ -400,6 +458,8 @@ class Engine:
                     self.kept[k] = new
                 self.saved.append(dict(file=os.path.basename(new), kind=w["kind"], at=time.time()))
                 self.say("Saved: %s" % os.path.basename(new))
+                if archive.about(new)["wanted"]:
+                    self.after(new)
         except Exception as x:
             traceback.print_exc()
             self.say("The game could not be saved: %s" % x)
@@ -443,7 +503,7 @@ class Engine:
                 k, t = self.task, self.se.last["t"]
                 for m in self.se.matches:
                     if m["no"] not in self.kept and not any(w["match"] and w["match"]["no"] == m["no"] for w in self.waiting) and (m["t1"] - m["t0"] > 45 or len(m["games"]) > 1):
-                        self.keep(m["t0"] - 3, (m["t1"] + 5) if m["done"] else t, "match", m, m["done"])
+                        self.keep(m["t0"] - 3, self._until(m, t) if m["done"] else t, "match", m, m["done"])
                 if self.task and self.task["state"] == "running":
                     self.keep(k["t0"], t, "practice" if k["kind"] == "match" else "shooting", None, k["kind"] == "shooting")
                 self.task = None
@@ -473,7 +533,9 @@ class Engine:
             self.watch.note("tape", q2 - q)
             self.watch.note("jpeg", time.perf_counter() - q2)
             self.ring.append(i)
-            while self.ring and self.ring[0].t < i.t - RING:
+            if i.t > (self.ring[0].t if self.pos is None else self.pos) + self.raw:
+                i.im = None                                  # it is shown later: compressed it needs a tenth of the memory
+            while self.ring and self.ring[0].t < i.t - RING - (self.delay if not self.live else 0):
                 self.ring.popleft()
 
     # ------------------------------------------------------------ show
@@ -490,14 +552,16 @@ class Engine:
                 if self.state in ("error", "ended"):
                     break
                 continue
-            end = newest - (0 if self.state == "ended" else st["delay"] if self.table is not None else .15)
+            end = newest - (0 if self.state == "ended" else self.delay if self.table is not None else .15)
             if now - told > 10 and self.state == "running":
                 told = now
                 self.watch.tell("behind the video: %.1f s ready, speed %.2f, %s%s" % (end - (self.pos or end), self.rate, "+".join(v.name for v in self.screens if v.out.wanted) or "no picture", ", paused" if self.paused else ""))
             if self.pos is None:
                 if not self.live and not self.fast:          # first have some pictures ready
                     begun = begun or now
-                    if end - self.ring[0].t < .5 * self.lead and now - begun < 3 and self.state == "running":
+                    have, need = newest - self.ring[0].t, self.delay + .3 * self.lead
+                    if have < need and now - begun < 30 and self.state == "running":
+                        self.loading = dict(text="Getting the first pictures ready", part=have / need, more="")
                         continue
                 self.pos = max(end, self.ring[0].t) if self.live or self.fast else self.ring[0].t
             elif self.fast or self.live and abs(end - self.pos) > 1.2:
@@ -518,31 +582,45 @@ class Engine:
                 continue
             fresh = item is not done
             if fresh:
-                done = item
+                done = self.shown = item
                 m, tb = self._moment(item), self.table
+                self.at = m or self.at
+                self._keep_goal()
+                while self.ready and self.ready[0][0] <= self.pos + .05:      # statistics do not know more than the picture shows
+                    self.numbers = self.ready.popleft()[1]
                 if self.clean.wanted:
-                    im = item.im
-                    w, h = (im.shape[1], im.shape[0]) if im is not None else self.shown[1:]
-                    self.shown = (item, w, h)
-                    self.clean.put((packet(tb, m, w, h) if m else dict(t=item.t, size=[w, h]), item.jpg))
-                else:
-                    self.shown = (item, item.im.shape[1], item.im.shape[0]) if item.im is not None else self.shown
+                    self.clean.put((packet(tb, m, *item.size) if m else dict(t=item.t, size=list(item.size)), item.jpg))
+            jobs = []
             for v in self.screens:
-                out = v is self.public and (self.recorder or self.camera_out)
-                if (v.out.wanted or out) and (fresh or v.scene or v.card or out and self.recorder):
-                    q = time.perf_counter()
-                    self._draw(v, item)
-                    self.watch.note("draw", time.perf_counter() - q)
+                sc, out = v.scene, v is self.public and (self.recorder or self.camera_out)
+                if sc and now > sc["began"] + (sc["t1"] - sc["t0"]) / sc["rate"] + .5:
+                    v.stop()                                 # it ran out while nobody was looking
+                if (v.out.wanted or out) and (v.item is not item or v.scene or v.version != self.version or v.numbers is not self.numbers and self._card(v, self.at) or out and self.recorder):
+                    jobs.append(v)
+                elif not (v.out.wanted or out):
+                    self._director(v, now=self.pos)          # goals that nobody sees are not shown later
+            q = time.perf_counter()
+            if len(jobs) == 2:                               # both at the same time
+                f = self.pool.submit(self._draw, jobs[1], item, now)
+                self._draw(jobs[0], item, now)
+                f.result()
+            elif jobs:
+                self._draw(jobs[0], item, now)
+            if jobs:
+                self.watch.note("draw", time.perf_counter() - q)
             if self.paused or not any(v.out.wanted for v in self.screens):
                 self.watch.last = None                       # nobody is looking: that is no freeze
             elif fresh:
                 self.watch.shown()
+        if self.ready:
+            self.numbers = self.ready.pop()[1]
+            self.ready.clear()
 
     def _drop(self):
         """Uncompressed pictures are big: keep only those that are still to come"""
         while self.items and self.items[0].t < self.pos - .2:
             i = self.items.popleft()
-            if self.shown is None or i is not self.shown[0]:
+            if i is not self.shown:
                 i.im = None
 
     def _pick(self, t):
@@ -555,35 +633,42 @@ class Engine:
             a = next((i.m for i in reversed(L) if i.t < item.t), None)
             b = next((i.m for i in L if i.t > item.t), None)
             m = between(a, b, item.t) if a or b else None
-        return steady(m, [i.m for i in L if abs(i.t - item.t) < .3])
+        return steady(m, [i.m for i in L if -.4 < i.t - item.t < .3])
 
     def _full(self, item):
         """The picture in the size that goes out, as a copy to draw on"""
-        im = item.im if item.im is not None else cv2.imdecode(np.frombuffer(item.jpg, np.uint8), 1)
         h = self.st["height"]
-        w = int(round(im.shape[1] * h / im.shape[0] / 2)) * 2
-        return cv2.resize(im, (w, h), interpolation=cv2.INTER_LINEAR if im.shape[0] < h else cv2.INTER_AREA) if im.shape[0] != h else im.copy()
+        with self.one:                                       # both views mostly need the same one
+            if self.big is None or self.big[0] is not item or self.big[1].shape[0] != h:
+                raw = item.im
+                im = raw if raw is not None else cv2.imdecode(np.frombuffer(item.jpg, np.uint8), 1)
+                if im.shape[0] != h:
+                    im = cv2.resize(im, (int(round(im.shape[1] * h / im.shape[0] / 2)) * 2, h), interpolation=cv2.INTER_LINEAR if im.shape[0] < h else cv2.INTER_AREA)
+                self.big = item, im
+            return self.big[1].copy()
 
-    def _draw(self, v, item):
+    def _draw(self, v, item, clock=None):
         """One of the two pictures with graphics"""
-        o, tb, now, m = v.overlay, self.table, self.pos, None
+        o, tb, now, m, clock = v.overlay, self.table, self.pos, None, clock or time.perf_counter()
+        v.item, v.version, v.numbers = item, self.version, self.numbers
         E = [e for e in list(self.events) if e["kind"] in ("shot", "GOAL")]
-        self._director(v, E, now)
+        H = [e for e in list(self.events)[-30:] if e.get("speed_kmh") and e["kind"] in HITS]
+        self._director(v, E, now, clock)
         sc = v.scene
         if sc:                                               # a replay is running
-            t = sc["t0"] + (time.perf_counter() - sc["began"]) * sc["rate"]
+            t = sc["t0"] + (clock - sc["began"]) * sc["rate"]
             if t >= sc["t1"]:
                 v.scene = sc = None
             else:
                 i = next((i for i in reversed(sc["items"]) if i.t <= t), sc["items"][0])
                 im, m = self._full(i), self._moment(i, sc["items"])
                 if m:
-                    o.draw(im, tb, m, [e for e in E if sc["t0"] - 1 < e["t"] <= t], sc["trail"], replay=sc["rate"], goal=sc["event"])
+                    o.draw(im, tb, m, [e for e in E if sc["t0"] - 1 < e["t"] <= t], sc["trail"], replay=sc["rate"], goal=sc["event"], hits=H)
         if not sc:
             im, m = self._full(item), self._moment(item)
             if m and tb is not None:
                 extra = [e for e in list(self.early) if e["t"] <= now < e.get("done", 1e12)]
-                o.draw(im, tb, m, E, list(self.trail), card=self._card(v, m), extra=extra)
+                o.draw(im, tb, m, E, list(self.trail), card=self._card(v, m), extra=extra, hits=H)
         if v is self.private:                                # the window marks rods on it, so it needs the numbers too
             h, w = im.shape[:2]
             return v.out.put((dict(packet(tb, m, w, h) if m and tb is not None else dict(size=[w, h]), t=round(now, 3), replay=bool(sc)), cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tobytes()))
@@ -595,39 +680,62 @@ class Engine:
         if self.program.wanted:
             self.program.put((dict(t=round(now, 3), replay=bool(sc)), cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tobytes()))
 
-    def _director(self, v, E, now):
-        """After a goal: first the banner, then the replay. When the ball is played again during the replay, it goes straight to
-        the shot, so that the goal is always seen, and then back to the game."""
+    def _director(self, v, E=None, now=0.0, clock=None):
+        """After a goal: first the banner, then the replay, by itself. It is over when the ball is played again. In a video file that
+        moment is known, so the replay is made to fit. Live it is not: then the replay goes straight to the shot, so that the goal
+        is always seen, and back to the game."""
         sc = v.scene
         if sc:
-            if sc["goal"] is not None and not sc.get("short") and any(e["kind"] == "kick-off" and sc["goal"] + 1 < e["t"] <= now for e in list(self.events)[-8:]):
+            if sc["auto"] and not v.overlay.look["replay"]:  # switched off while it was running
+                return v.stop()
+            if sc["auto"] and self.live and not sc.get("short") and (self._play_on(sc["goal"]) or 1e12) <= now:
+                clock = clock or time.perf_counter()
                 sc["short"], sc["t1"] = True, min(sc["t1"], sc["goal"] + .4)
-                sc["began"] = min(sc["began"], time.perf_counter() - (sc["goal"] - .7 - sc["t0"]) / sc["rate"])
+                sc["began"] = min(sc["began"], clock - (sc["goal"] - .7 - sc["t0"]) / sc["rate"])
             return
-        if not v.overlay.look["replay"]:
-            return
-        for e in E[-6:]:
-            if e["kind"] == "GOAL" and e["t"] not in v.replayed and now >= e["known"] + 2:
-                v.replayed.add(e["t"])
-                if e["known"] - e["t"] < 4:
-                    self.replay(e, v=v)
+        for e in (E if E is not None else [e for e in list(self.events) if e["kind"] == "GOAL"])[-6:]:
+            if e["kind"] != "GOAL" or e["t"] in v.replayed:
+                continue
+            start = max(e["t"] + 2, e["known"] + .3)
+            if now >= start:
+                v.replayed.add(e["t"])                       # also if it is not shown: an old goal does not come back when the switch is turned on
+                if E is not None and v.overlay.look["replay"] and e["known"] - e["t"] < LATE and now < start + 1.5:
+                    self.replay(e, v=v, auto=True, clock=clock)
 
-    def replay(self, e=None, seconds=8, v=None):
-        """Show a shot again in slow motion, or simply the last seconds"""
+    def _play_on(self, t):
+        """When was the ball played again after this goal? The ball lies on the table some seconds before that. None: not yet known"""
+        return next((e.get("played") or e["t"] for e in list(self.events)[-12:] if e["kind"] == "kick-off" and (e.get("played") or e["t"]) > t + 1), None)
+
+    def _keep_goal(self):
+        """The pictures of the last goal are kept, so that it can be shown again at any time"""
         r = self.st["replay"]
+        e = next((e for e in reversed(list(self.events)) if e["kind"] == "GOAL" and e["t"] + r["after"] <= self.pos), None)
+        if e is not None and (self.clip is None or self.clip["event"] is not e):
+            a, b = e["t"] - r["before"], e["t"] + r["after"]
+            self.clip = dict(event=e, items=[i for i in list(self.ring) if a - .1 <= i.t <= b], trail=[q for q in list(self.trail) if a - 1 < q[0] <= b])
+
+    def replay(self, e=None, seconds=8, v=None, auto=False, clock=None):
+        """Show a shot again in slow motion, or simply the last seconds. auto: by itself after a goal"""
+        r, v = self.st["replay"], v or self.public
         a, b = (e["t"] - r["before"], e["t"] + r["after"]) if e else (self.pos - seconds, self.pos)
-        items = [i for i in list(self.ring) if a - .1 <= i.t <= b]
+        items, trail = [i for i in list(self.ring) if a - .1 <= i.t <= b], [q for q in list(self.trail) if a - 1 < q[0] <= b]
+        c = self.clip
+        if e and c and c["event"] is e and len(c["items"]) > len(items):       # longer ago than the pictures in memory
+            items, trail = c["items"], c["trail"]
         if len(items) < 5:
-            return self.say("There is nothing to replay yet")
-        (v or self.public).scene = dict(t0=max(a, items[0].t), t1=b, rate=r["rate"] if e else max(r["rate"], .5), began=time.perf_counter(), items=items, goal=e["t"] if e else None, event=e if e and e["kind"] == "GOAL" else None,
-                          trail=[q for q in list(self.trail) if a - 1 < q[0] <= b])
+            return None if auto else self.say("There is nothing to replay yet")
+        rate, a = r["rate"] if e else max(r["rate"], .5), max(a, items[0].t)
+        play = self._play_on(e["t"]) if auto and not self.live else None
+        if play:                                             # as long as there is time, but always from a second before the goal
+            a = max(a, min(b - (play + .3 - self.pos) * rate, e["t"] - 1.0))
+        v.scene = dict(t0=a, t1=b, rate=rate, began=clock or time.perf_counter(), items=items, goal=e["t"] if e else None, event=e if e and e["kind"] == "GOAL" else None, trail=trail, auto=auto)
 
     def last_goal(self):
         t = self.pos or 0
         return next((e for e in reversed(list(self.events)) if e["kind"] in ("GOAL", "shot") and e["t"] <= t and (e["kind"] == "GOAL" or e["t"] > t - 8)), None)
 
     def _card(self, v, m):
-        k = v.card or ("stats" if self.st["breaks" if v is self.public else "breaks_analytics"] and m["phase"]["pause"] else None)
+        k = v.card or ("stats" if self.st["breaks" if v is self.public else "breaks_analytics"] and m and m["phase"]["pause"] else None)
         if k == "stats":
             return numbers.card(self.numbers)
         if k == "goals":
@@ -642,10 +750,16 @@ class Engine:
                 self.recount()
                 t = time.time()
 
-    def recount(self, all_=False):
+    def recount(self, all_=False, now=False):
+        """now: show it at once, and not only when the screen is there"""
         try:
             if self.se and self.se.game and self.se.last:
-                self.numbers = numbers.count(self.se, self.table, getattr(self, "scope", "match"))
+                new = numbers.count(self.se, self.table, getattr(self, "scope", "match"))
+                if now or self.live or self.fast or not any(t.is_alive() for t in self.threads if t.name == "_show"):
+                    self.numbers = new
+                    self.ready.clear()
+                else:
+                    self.ready.append((self.se.last["t"], new))
         except (RuntimeError, IndexError, KeyError):         # the lists changed while they were read: next time
             if all_:
                 traceback.print_exc()
@@ -686,8 +800,7 @@ class Engine:
             self.say("Virtual camera is off")
 
     def _size(self):
-        i = next((i for i in reversed(self.ring) if i.im is not None), None) if self.threads else None
-        a = i.im.shape[1] / i.im.shape[0] if i else 16 / 9
+        a = self.ring[-1].size[0] / self.ring[-1].size[1] if self.threads and self.ring else 16 / 9
         return int(round(a * self.st["height"] / 2)) * 2, self.st["height"]
 
     # ------------------------------------------------------------ practice
@@ -725,9 +838,11 @@ class Engine:
     # ------------------------------------------------------------ for the window
     def status(self):
         s, tb = self.st, self.table
-        f = self.se.phase if self.se and self.se.game else None
+        f = (self.at or {}).get("phase") or self.se.phase if self.se and self.se.game else None
         k = self.task
-        rec = [dict(t=e["t"], kind=e["kind"], text=review.line(e, tb), team=e.get("team"), rod=e.get("rod"), early=bool(e.get("early") and not e.get("done"))) for e in sorted(list(self.events)[-40:], key=lambda e: e["t"]) if not (e["kind"] == "shot" and e.get("result") == "goal")] if self.threads and tb else []
+        at, seen, now = self.at if self.threads else None, 1e12 if self.pos is None or self.live or not self.threads else self.pos + .1, self.pos or 0
+        score = at and {c: at["score"][c] + sum(e["team"] == c and e["t"] <= now < e.get("done", 1e12) for e in list(self.early)) for c in ("red", "blue")}
+        rec = [dict(t=e["t"], kind=e["kind"], text=review.line(e, tb), team=e.get("team"), rod=e.get("rod"), early=bool(e.get("early") and not e.get("done"))) for e in sorted(list(self.events)[-40:], key=lambda e: e["t"]) if not (e["kind"] == "shot" and e.get("result") == "goal") and e.get("known", 0) <= seen] if self.threads and tb else []
         if self.swap:                                        # the last video is still being finished
             return dict(state="opening", note="Finishing the last video", source=self.swap, title="", live=False, paused=False, pos=None, speed=0, camera=None, phase=None, more=self.overlay.more, score=None, sets=None, lines=None,
                         team=None, sides=None, loading=dict(text="Finishing the last video", part=None, more="A match that is running is saved first"), recording=None, virtual=None, card=None, replay=False,
@@ -735,7 +850,7 @@ class Engine:
         busy = self.state in ("opening", "searching") or self.state == "running" and self.pos is None
         return dict(loading=self.loading if busy else None, sides=tb.sides() if tb else None, state=self.state, note=self.note, source=self.name, title=getattr(self, "title", ""), live=self.live, paused=self.paused, pos=self.pos if self.threads else None,
                     speed=round(self.speed, 1), rate=round(self.rate, 2) if self.threads and not self.live and self.state == "running" else 1, camera=round(self.src.fps, 1) if self.src and self.threads else None, phase=f, more=self.overlay.more,
-                    score=self.se.match.score() if f else None, sets=self.se.match.sets() if f else None,
+                    score=score or self.se.match.score() if f else None, sets=(at["sets"] if at else self.se.match.sets()) if f else None,
                     lines=lines(tb, tb.cam.w, tb.cam.h) if tb else None, team=tb.team if tb else None,
                     recording=dict(file=os.path.basename(self.recorder.path), seconds=round(time.time() - self.recorder.began), error=self.recorder.error) if self.recorder else None,
                     virtual=self.camera_out.device if self.camera_out else None, card=self.public.card, replay=bool(self.public.scene) if self.threads else False,

@@ -10,13 +10,16 @@ from collections import defaultdict
 _pool, _lock = None, threading.Lock()
 
 
-def prepare():
-    """Windows slows programs down that have no window in front, and runs them on the small cores. FoosEye has its window in
+def prepare(calm=False):
+    """calm: for work in the background, which everything else goes before.
+    Windows slows programs down that have no window in front, and runs them on the small cores. FoosEye has its window in
     the browser, so it would always be hit."""
     import cv2
     cv2.setNumThreads(2)                                     # the work is split into threads already. Many more only wait for each other
     sys.setswitchinterval(.001)                              # threads take turns more often: a long calculation holds up the others less
     if os.name != "nt":
+        if calm:
+            os.nice(10)
         return
     try:
         import ctypes
@@ -33,7 +36,7 @@ def prepare():
         if not k.SetProcessInformation(me, 4, ctypes.byref(s), ctypes.sizeof(s)):
             s = State(1, 1, 0)                               # Windows 10 does not know the timer
             k.SetProcessInformation(me, 4, ctypes.byref(s), ctypes.sizeof(s))
-        k.SetPriorityClass(me, 0x8000)                       # a little above normal
+        k.SetPriorityClass(me, 0x4000 if calm else 0x8000)   # a little below or above normal
     except Exception:
         pass                                                 # it runs without this too
 
@@ -126,6 +129,7 @@ class Watch:
 
     def write(self, line):
         try:
+            os.makedirs(os.path.dirname(self.file), exist_ok=True)
             if os.path.exists(self.file) and os.path.getsize(self.file) > 400000:
                 os.replace(self.file, self.file + ".old")
             with open(self.file, "a", encoding="utf-8") as fh:
@@ -136,7 +140,8 @@ class Watch:
     def begin(self, name, src, extra=""):
         import cv2
         import numpy
-        self.write("--- %s, %.4g pictures/s%s. Python %s, OpenCV %s, numpy %s, %s, %s processors, power: %s" % (name, src.fps, extra, platform.python_version(), cv2.__version__, numpy.__version__, platform.platform(), os.cpu_count(), power()))
+        from .. import VERSION, fast
+        self.write("--- %s, %.4g pictures/s%s. FoosEye %s, tracker %s, Python %s, OpenCV %s, numpy %s, %s, %s processors, power: %s" % (name, src.fps, extra, VERSION, fast.KIND, platform.python_version(), cv2.__version__, numpy.__version__, platform.platform(), os.cpu_count(), power()))
         self.clear()
 
     def tell(self, more):

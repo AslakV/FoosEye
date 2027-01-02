@@ -1,0 +1,56 @@
+DEFENCE WITH THE 5-ROD: April 2026, dark hoodie
+The other 5-rod had the ball 14 times against this player, 69 seconds that count.
+
+SCORES   (0 to 100, 50 = the average player. In brackets: with other holds it would have been in here)
+  Coverage         42  (25 to 58)   the ways are closed 34% of the time, ways that are used more count more. The best place to stand closes 52%
+  Hard to read     47  (27 to 67)   knowing the habits gives a passer 15 points more open way
+  Total            44  (24 to 64)   a passer who knows this player finds a way open 79% of the time
+  Race            +5 mm with the ball 0.27 s after it began to run: not seen.
+  Adaption        a way that got twice its share of the passes is then closed -19 points more. By luck alone up to 12: not seen (yet).
+
+WHAT WAS STOPPED
+  2 of 13 passes stopped, 15% (5% to 37%). Usual is 37%.
+  way       passes  stopped  caught  lost later
+  wall           4      25%     25%         50%
+  lane           5      20%     40%         40%
+  inside         3       0%     67%         33%
+  middle         1       0%    100%          0%
+
+HOW OFTEN IS EACH WAY OPEN?   (range: with other holds it could have been this)
+  wall      78%  (69% to 85%)  ################
+  lane      56%  (51% to 61%)  ###########
+  inside    62%  (51% to 72%)  ############
+
+WHERE DOES THE OUTER MAN STAND?
+  on the wall         22%  (15% to 31%)  closes the wall
+  between             14%  (9% to 21%)  both open, narrow
+  on the lane         44%  (39% to 49%)  closes the lane
+  far from the wall   20%  (11% to 29%)  both open, wide
+
+AND WHEN?   (* = more than chance)
+  seconds       wall    lane  inside   times
+   0 -  1       70%     85%*    53%       14
+   1 -  2       69%     80%*    56%       14
+   2 -  4       82%     55%     58%       14
+   4 -  7       84%     30%*    75%       11
+   7 - 11       66%     51%     67%        3
+
+HOW DOES THE ROD MOVE?
+  Stands still 58% of the time, moves fast 8%.
+  Goes from the wall to the lane or back 11 times in 10 s, half of the times after 0.2 to 0.8 s.
+
+WHAT TO LOOK FOR
+  outer man: far from the wall, 5-rod moves: not
+     -> wall: open 92% (usually 80%). Seen in 8 holds.
+  outer man: on the lane, 5-rod stands still: under 0.3 s, time: 2-5 s
+     -> wall: open 85% (usually 80%). Seen in 12 holds.
+  5-rod moves: to the wall, ball: further in
+     -> wall: open 85% (usually 80%). Seen in 14 holds.
+  Such signs, found in one half of the holds, held 82% of the time in the other half (any way: 64%).
+
+HOW EASY TO READ?   (share of moments with an open way, on holds not used for learning)
+  any way                     64%
+  always the weakest way      80%
+  the widest hole seen        76%
+  knowing the habits          78%
+  ... and waiting for the right moment  85%

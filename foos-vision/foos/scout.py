@@ -3,6 +3,9 @@ import cv2
 import numpy as np
 from .goalie import DEFENDERS, DIAGONAL, ENOUGH, NAMES, SPOTS, Goalie, Recorder, in_points, outlook, room
 from .shooter import Shooter, results
+from . import fiverod
+from .fiverod import Blocker, Holds, open_ways
+from .passer import Passer
 
 GREEN, SAND = (85, 138, 47), (78, 154, 211)                  # FoosEye colours, as blue-green-red
 
@@ -179,13 +182,15 @@ def side_of(rod):
 
 
 class Scout:
-    """Watches both goalies and both shooters while the game goes on. step(s) after every picture; s["scout"] is what the
-    screen shows."""
+    """Watches both goalies and both shooters while the game goes on, and the 5-rods: who passes, and who defends against it.
+    step(s) after every picture; s["scout"] (goal) and s["ways"] (5-rod) are what the screen shows."""
     def __init__(self, prof, ys, team):
         self.rec, self.team, self.no = Recorder(prof, ys), team, {5: 0, 2: 0}
         self.old, self.now = [], {}
         self.old_men, self.men, self.man_no = [], {}, {5: 0, 2: 0}
         self.last = 5                                        # the 3-rod that had the ball last
+        self.holds = Holds(prof, ys)
+        self.old_five, self.passers, self.blockers = [], {}, {}      # by the 5-rod that has the ball
         self.new()
         self.new_shooter()
 
@@ -193,11 +198,31 @@ class Scout:
         """Another person shoots now (new match, everybody left, or key s)"""
         for r in (5, 2) if rod is None else (rod,):
             m = self.men.get(r)
-            if m is None or m.p:
-                if m:
+            five = self.passers.get(3 if r == 5 else 4), self.blockers.get(4 if r == 5 else 3)      # the same player on the 5-rod
+            if m is None or m.p or any(q.p for q in five):
+                if m and m.p:
                     self.old_men.append(m)
+                self.old_five += [q for q in five if q and q.p]
                 self.man_no[r] += 1
-                self.men[r] = Shooter("%s %d" % (self.team["L" if side_of(r) == "R" else "R"], self.man_no[r]))
+                name = "%s %d" % (self.team["L" if side_of(r) == "R" else "R"], self.man_no[r])
+                self.men[r] = Shooter(name)
+                # he also has the 5-rod of his team: he passes with it, and defends with it
+                self.passers[3 if r == 5 else 4], self.blockers[4 if r == 5 else 3] = Passer(name), Blocker(name)
+
+    def take_over(self, old):
+        """The teams have changed sides: other players from now on, but what is known is kept"""
+        self.old, self.old_men = old.all(), old.old_men + [m for m in old.men.values() if m.p]
+        self.old_five = old.old_five + [q for D in (old.passers, old.blockers) for q in D.values() if q.p]
+
+    def fives(self, log):
+        """-> (all defenders, all passers) of the 5-rods. log: the events of the game, they tell what became of the passes"""
+        L = [q for q in self.old_five + list(self.passers.values()) + list(self.blockers.values()) if q.p]
+        B, P = [q for q in L if isinstance(q, Blocker)], [q for q in L if isinstance(q, Passer)]
+        for q in L:
+            fiverod.results(q.p, log)
+        for b in B:
+            b.played()                                       # also tells which ways were tried, for the adaption
+        return B, P
 
     def shooters(self, log):
         """All shooters. log: the events of the game, they tell which shots were goals"""
@@ -218,6 +243,7 @@ class Scout:
                 self.now[r] = Goalie("%s %d" % (self.team[side_of(r)], self.no[r]))
 
     def step(self, s):
+        self._five(s)
         rod = self.rec.now
         p = self.rec.step(s)
         if p is not None:
@@ -243,6 +269,31 @@ class Scout:
         s["scout"] = dict(rod=rod, now=room(g[-1], m[-1], SPOTS), soon=soon, known=len(G.p), name=G.name,
                           diagonal=dict(now=room(g[-1], m[-1], DIAGONAL), soon=side))
         return p
+
+    def _five(self, s):
+        """The same for the 5-rods: which ways past the other one are open now, and when a pass gets there?"""
+        H, s["ways"] = self.holds, None
+        rod = H.now
+        p = H.step(s)
+        if p is not None:
+            self.blockers[rod].add(p)
+            self.passers[rod].add(p, self.blockers[rod])
+        rod = H.now
+        if rod is None or s.get("repeat"):
+            return
+        q = H.rows[-24:]
+        b = next((v[4] for v in q[::-1] if np.isfinite(v[4]) and q[-1][0] - v[0] < .7), None)
+        if len(q) < 4 or not q[-1][6] or b is None:
+            return
+        t, d = np.array([v[0] for v in q]), np.array([v[1] for v in q])
+        side = getattr(H, "side", 1.0)
+        H.side = side = 1.0 if b < -.02 else -1.0 if b > .02 else side
+        j, h = (int(np.abs(t - (t[-1] - x)).argmin()) for x in (.1, .5))
+        soon, B = None, self.blockers[rod]
+        if t[-1] - H.rows[H.first - 1][0] > .3:              # not while the ball just rolls by
+            x = [side * d[-1] / .025, np.clip(side * (d[-1] - d[j]) / max(t[-1] - t[j], 1e-3), -1.2, 1.2) / .35, side * d[h] / .05]
+            soon = fiverod.outlook(B, x)[0]
+        s["ways"] = dict(rod=rod, side=side, now=open_ways(side * d[-1]), soon=soon, known=len(B.p), name=B.name)
 
     def all(self):
         return [g for g in self.old + list(self.now.values()) if g.p]

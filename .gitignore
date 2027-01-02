@@ -9,3 +9,10 @@ videos/
 __pycache__/
 *.pyc
 .venv/
+# FoosEye app: saved games, loaded videos, own settings
+foos-vision/games/
+foos-vision/downloads/
+foos-vision/settings.json*
+foos-vision/.window/
+foos-vision/speed.log*
+*.foos

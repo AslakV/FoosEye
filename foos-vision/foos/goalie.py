@@ -34,6 +34,11 @@ OWN = 12                                                     # possessions after
 DEFENDERS = {5: (6, 7), 2: (1, 0)}                           # 3-rod with the ball -> 2-rod and goalkeeper against it
 
 
+def facing(rod):
+    """1 for a rod of the left team, -1 for the right team: across the table as the player on this rod sees it, near = negative"""
+    return 1 if rod in (0, 1, 3, 5) else -1
+
+
 class Ways:
     """Shots to choose from: where the ball is hit, where it passes the 2-rod and the goalkeeper, and how far from the middle of a
     foot it must stay. goal: where it goes in (m from the centre). angle: degrees, + = towards the far side."""
@@ -88,6 +93,8 @@ class Possession:
 
 class Recorder:
     """Feed it every picture: step(s) with the result of Session.step. Finished possessions are returned."""
+    RODS = (5, 2)                                            # whose possessions
+
     def __init__(self, prof, ys):
         self.ys, self.rb = ys, prof["ball_diameter"] / 2
         self.off = [(np.arange(r["figures"]) - (r["figures"] - 1) / 2) * r["pitch"] for r in prof["rods"]]
@@ -97,7 +104,7 @@ class Recorder:
 
     def row(self, s, rod):
         """goalkeeper, both men, ball: from the shooter's view"""
-        e = 1 if rod == 5 else -1
+        e = facing(rod)
         two, one = DEFENDERS[rod]
         m = np.sort(e * np.array(s["rods"][two]["feet"][:2]))
         b, q = s["ball"], s["rods"]
@@ -107,7 +114,11 @@ class Recorder:
 
     def ahead(self, b, rod):
         """how far the ball is in front of the 3-rod"""
-        return (b["y"] - self.ys[rod]) * (-1 if rod == 5 else 1) if b["seen"] else np.nan
+        return (self.ys[rod] - b["y"]) * facing(rod) if b["seen"] else np.nan
+
+    def after(self, s, q):
+        """one place of the ball on its way after the hit"""
+        return s["t"] - q.t0, facing(q.rod) * s["ball"]["x"], self.ahead(s["ball"], q.rod)
 
     def step(self, s):
         if s.get("repeat"):
@@ -117,8 +128,8 @@ class Recorder:
             if t - q.t0 > q.last + .8:
                 self.tail = None
             elif b["seen"]:
-                q.way.append((t - q.t0, (1 if q.rod == 5 else -1) * b["x"], self.ahead(b, q.rod)))
-        at = next((k for k in (5, 2) if b["seen"] and abs(b["y"] - self.ys[k]) <= self.reach), None)
+                q.way.append(self.after(s, q))
+        at = next((k for k in self.RODS if b["seen"] and abs(b["y"] - self.ys[k]) <= self.reach), None)
         if self.now is not None:
             self.rows.append(self.row(s, self.now))
             if at == self.now:
@@ -274,6 +285,13 @@ def in_points(q):
 
 
 class Goalie:
+    picture, signs, words, rules = staticmethod(picture), staticmethod(signs), staticmethod(in_words), RULES
+
+    @staticmethod
+    def free(p):
+        """at every moment: room at each spot, above 0 it is open"""
+        return room(p.g, p.m, SPOTS)
+
     def __init__(self, name=""):
         self.name, self.p, self._books, self._ans = name, [], {}, (-1, None)
 
@@ -330,7 +348,7 @@ class Goalie:
         for p in P:
             i, y = self._moments(p, ways)
             if len(i) >= 10:
-                X.append(picture(p)[i])
+                X.append(self.picture(p)[i])
                 Y.append(y)
         return (np.concatenate(X), np.concatenate(Y)) if X else None
 
@@ -360,18 +378,18 @@ class Goalie:
         for n, p in enumerate(self.p):
             i, y = self._moments(p)
             if len(i) >= 10:
-                S.append(signs(p)[i])
+                S.append(self.signs(p)[i])
                 Y.append(y)
                 I.append(np.full(len(i), n))
         return (np.concatenate(S), np.concatenate(Y), np.concatenate(I)) if S else None
 
-    @staticmethod
-    def best_rules(S, Y, I, least, seconds=6):
+    @classmethod
+    def best_rules(cls, S, Y, I, least, seconds=6):
         """Every combination of up to three signs, best first: (careful value, share open, possessions, seconds, rule, spot).
         The share is an average over possessions, so that a single long one cannot decide."""
         ids, lab = np.unique(I, return_inverse=True)
         n, out = len(ids), []
-        for c in RULES:
+        for c in cls.rules:
             m = S[:, c[0]].copy()
             for q in c[1:]:
                 m &= S[:, q]
@@ -383,7 +401,7 @@ class Goalie:
             if ok.sum() < least:
                 continue
             w = np.minimum(cnt[ok], 45)
-            for spot in range(5):
+            for spot in range(Y.shape[1]):
                 q = np.bincount(l, Y[m, spot], n)[ok] / cnt[ok]
                 mu = (q * w).sum() / w.sum()
                 se = np.sqrt((w ** 2 * (q - mu) ** 2).sum()) / w.sum()
@@ -518,7 +536,7 @@ class Goalie:
         for p in P or self.p:
             i, y = self._moments(p)
             if len(i) >= 10:
-                B.append((picture(p)[i], y))
+                B.append((self.picture(p)[i], y))
         if len(B) < 4:
             return np.nan, np.nan
         rng, r, n = np.random.default_rng(seed), [], min(5, len(B))
@@ -552,19 +570,19 @@ class Goalie:
     def adaption(self, half=4, pause=1500, seed=0):
         """Is a spot closed more after it was shot at often? In points of closed time, for a spot that lately got twice its usual
         share of the shots. chance: the same shots in another order (95 of 100 are smaller than this). Needs p.spot."""
-        C = []
+        C, places = [], self.free(self.p[0]).shape[1]
         for p in self.p:
             i = (p.t > .3) & (p.t < p.end)
-            C.append((room(p.g, p.m, SPOTS)[i] <= 0).mean(0) if i.sum() >= 20 else np.full(5, np.nan))
+            C.append((self.free(p)[i] <= 0).mean(0) if i.sum() >= 20 else np.full(places, np.nan))
         seq = np.array([-1 if p.spot is None else p.spot for p in self.p])
         at = np.where(seq >= 0)[0]
         if len(at) < 8:
             return None
         C = np.array(C) - np.nanmean(C, 0)
-        base = np.bincount(seq[at], minlength=5) / len(at)
+        base = np.bincount(seq[at], minlength=places) / len(at)
 
         def slope(seq):
-            w, X, Y = np.zeros(5), [], []
+            w, X, Y = np.zeros(places), [], []
             for k, p in enumerate(self.p):
                 if k and p.t0 - self.p[k - 1].t0 > pause:
                     w[:] = 0
@@ -586,7 +604,7 @@ class Goalie:
         if not np.isfinite(a):
             return None
         mid, wide = np.mean(null), 1.645 * np.std(null)
-        return dict(closer=float(.2 * (a - mid)), chance=float(.2 * wide), shots=len(at), seen=bool(abs(a - mid) > 1.2 * wide))
+        return dict(closer=float((a - mid) / places), chance=float(wide / places), shots=len(at), seen=bool(abs(a - mid) > 1.2 * wide))
 
     def scores(self):
         """Points from 0 to 100, 50 = the average of the goalies measured so far. Few possessions pull a score towards 50.
@@ -627,7 +645,7 @@ class Goalie:
             m = S[:, list(r[4])].all(1)
             if any(o["spot"] == r[5] + 1 and (m & o["m"]).sum() > .4 * min(m.sum(), o["m"].sum()) for o in out):
                 continue                                     # nearly the same moments as a better one
-            out.append(dict(signs=in_words(r[4]), rule=list(r[4]), spot=r[5] + 1, open=float(r[1]), possessions=r[2], seconds=round(r[3]), usually=float(Y[:, r[5]].mean()), m=m))
+            out.append(dict(signs=self.words(r[4]), rule=list(r[4]), spot=r[5] + 1, open=float(r[1]), possessions=r[2], seconds=round(r[3]), usually=float(Y[:, r[5]].mean()), m=m))
             if len(out) == how_many:
                 break
         for o in out:
@@ -641,7 +659,7 @@ class Goalie:
         for p in self.p:
             i, y = self._moments(p)
             if len(i) >= 10:
-                B.append((picture(p)[i], y, room(p.g, p.m, SPOTS)[i]))
+                B.append((self.picture(p)[i], y, self.free(p)[i]))
         if len(B) < ENOUGH:
             return None
         f = np.random.default_rng(seed).permutation(len(B)) % folds

@@ -1,0 +1,291 @@
+{
+ "name": "April 2026, left side, white glove",
+ "holds": 20,
+ "seconds": 41,
+ "enough": true,
+ "open": [
+  {
+   "way": "wall",
+   "share": 0.6604616530156366,
+   "low": 0.588139542314841,
+   "high": 0.725575871122415
+  },
+  {
+   "way": "lane",
+   "share": 0.5651526433358154,
+   "low": 0.5252518718883532,
+   "high": 0.6104133541068627
+  },
+  {
+   "way": "inside",
+   "share": 0.5011169024571854,
+   "low": 0.4282121174348521,
+   "high": 0.567186436315938
+  }
+ ],
+ "stands": [
+  {
+   "zone": "on the wall",
+   "share": 0.33953834698436336,
+   "low": 0.274424128877585,
+   "high": 0.411860457685159
+  },
+  {
+   "zone": "between",
+   "share": 0.1377513030528667,
+   "low": 0.11046526205056509,
+   "high": 0.16550283050283052
+  },
+  {
+   "zone": "on the lane",
+   "share": 0.43484735666418467,
+   "low": 0.3895866458931373,
+   "high": 0.47474812811164685
+  },
+  {
+   "zone": "far from the wall",
+   "share": 0.08786299329858525,
+   "low": 0.032687210766356146,
+   "high": 0.15462861594172383
+  }
+ ],
+ "when": [
+  {
+   "start": 0,
+   "end": 1,
+   "holds": 20,
+   "share": [
+    0.693,
+    0.476,
+    0.571
+   ],
+   "unusual": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "start": 1,
+   "end": 2,
+   "holds": 19,
+   "share": [
+    0.607,
+    0.656,
+    0.432
+   ],
+   "unusual": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "start": 2,
+   "end": 4,
+   "holds": 12,
+   "share": [
+    0.685,
+    0.547,
+    0.511
+   ],
+   "unusual": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "start": 4,
+   "end": 7,
+   "holds": 2,
+   "share": [
+    0.696,
+    0.609,
+    0.5
+   ],
+   "unusual": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "start": 7,
+   "end": 11,
+   "holds": 0,
+   "share": [
+    null,
+    null,
+    null
+   ],
+   "unusual": [
+    false,
+    false,
+    false
+   ]
+  }
+ ],
+ "moves": {
+  "still": 0.3670886075949367,
+  "fast": 0.1303052866716307,
+  "changes_per_10s": 18.9873417721519,
+  "stays": [
+   0.3,
+   0.4,
+   0.5
+  ],
+  "with_ball": 0.3518473524132095
+ },
+ "race": {
+  "shots": 14,
+  "during_run_mm": 12.773620828334632,
+  "after_mm": -3.081244817718036,
+  "z": [
+   1.5,
+   -0.4
+  ]
+ },
+ "stopped": {
+  "passes": 19,
+  "stopped": 7,
+  "usual": 0.37,
+  "low": 0.2137180180568112,
+  "high": 0.555931192243094
+ },
+ "ways": [
+  {
+   "way": "wall",
+   "passes": 7,
+   "stopped": 4,
+   "caught": 3,
+   "lost_later": 0,
+   "why": {
+    "already closed": 0,
+    "closed before the hit": 2,
+    "the 5-rod got there": 1,
+    "looked open": 1
+   }
+  },
+  {
+   "way": "lane",
+   "passes": 7,
+   "stopped": 2,
+   "caught": 3,
+   "lost_later": 2,
+   "why": {
+    "already closed": 0,
+    "closed before the hit": 0,
+    "the 5-rod got there": 1,
+    "looked open": 1
+   }
+  },
+  {
+   "way": "inside",
+   "passes": 4,
+   "stopped": 1,
+   "caught": 3,
+   "lost_later": 0,
+   "why": {
+    "already closed": 0,
+    "closed before the hit": 1,
+    "the 5-rod got there": 0,
+    "looked open": 0
+   }
+  },
+  {
+   "way": "middle",
+   "passes": 1,
+   "stopped": 0,
+   "caught": 1,
+   "lost_later": 0,
+   "why": {
+    "already closed": 0,
+    "closed before the hit": 0,
+    "the 5-rod got there": 0,
+    "looked open": 0
+   }
+  }
+ ],
+ "shots": {
+  "shots": 0,
+  "goals": 0
+ },
+ "reads": [
+  {
+   "signs": "outer man: on the lane, 5-rod moves: not",
+   "rule": [
+    2,
+    5
+   ],
+   "spot": 2,
+   "open": 0.7542857142857143,
+   "possessions": 14,
+   "seconds": 6,
+   "usually": 0.6398026315789473
+  },
+  {
+   "signs": "5-rod moves: away from the wall, ball: further in",
+   "rule": [
+    6,
+    15
+   ],
+   "spot": 1,
+   "open": 0.7395833333333334,
+   "possessions": 12,
+   "seconds": 6,
+   "usually": 0.5748355263157895
+  },
+  {
+   "signs": "time: 0-2 s, ball: in front of the lane",
+   "rule": [
+    10,
+    14
+   ],
+   "spot": 2,
+   "open": 0.7432950191570882,
+   "possessions": 16,
+   "seconds": 9,
+   "usually": 0.6398026315789473
+  }
+ ],
+ "reads_held": 0.5640534449930132,
+ "average": 0.5688048245614035,
+ "test": {
+  "any_spot": 0.569,
+  "same_spot": 0.573,
+  "widest_hole": 0.62,
+  "habits": 0.556,
+  "habits_best_moments": 0.471
+ },
+ "scores": {
+  "cover": {
+   "score": 58,
+   "low": 43,
+   "high": 73,
+   "raw": 0.4012
+  },
+  "random": {
+   "score": 64,
+   "low": 45,
+   "high": 84,
+   "raw": 0.0119
+  },
+  "total": {
+   "score": 69,
+   "low": 49,
+   "high": 90,
+   "raw": 0.5793
+  },
+  "race": {
+   "mm": 6.6,
+   "passes": 14
+  },
+  "adaption": {
+   "closer": 0.0047165844718349325,
+   "chance": 0.10717453809159329,
+   "shots": 18,
+   "seen": false
+  }
+ }
+}

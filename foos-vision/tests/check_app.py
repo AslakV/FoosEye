@@ -2,17 +2,19 @@
 
   python tests/check_app.py
 """
-import json, os, sys, tempfile, threading, time, urllib.error, urllib.request
+import json, os, sys, tempfile, threading, time, urllib.error, urllib.request, zipfile
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 os.environ["FOOSEYE_HOME"] = HOME = tempfile.mkdtemp(prefix="fooseye-test-")
 sys.path.insert(0, ROOT)
-from foos.app import archive, inputs, overlay, review, speed, tape, video
+from foos.app import again, archive, inputs, overlay, review, speed, tape, video
 from foos.app.engine import Engine, Item, lines, packet
 from foos.app.server import OPEN, serve
 from foos.app.settings import Settings
 from foos.app.view import Table, between, steady
+from foos import fiverod, playtime
 from foos.goalie import Goalie, load
+from foos.passer import Passer
 from foos.shooter import Shooter
 from foos.source import Ahead
 from foos.table import load_profile
@@ -31,7 +33,8 @@ def moment(t):
     """A made up game: the ball goes round, the rods slide"""
     s = np.sin(t)
     return dict(t=t, ball=(.2 * s, .4 * np.cos(t)) if t % 5 > .5 else None, speed=2.5, missing=0.0, last=[0.0, 0.0], rods=[(.05 * s, 40 * s, i % 2 == 0, .9) for i in range(8)], reach=False,
-                pos=(5, t % 9, True), way=None, goalie=dict(rod=5, now=[.01, -.01, .02, 0, .01], soon=[.8, .2, .5, .3, .9], known=20, diagonal=dict(now=[.01, -.02], soon=[.4, .8])), score=dict(red=1, blue=2), sets=dict(red=0, blue=1),
+                pos=(5, t % 9, True), way=None, goalie=dict(rod=5, now=[.01, -.01, .02, 0, .01], soon=[.8, .2, .5, .3, .9], known=20, diagonal=dict(now=[.01, -.02], soon=[.4, .8])),
+                ways=dict(rod=3, side=-1, now=[.01, -.01, .02], soon=[.8, .4, .6], known=7), score=dict(red=1, blue=2), sets=dict(red=0, blue=1),
                 phase=dict(kind="match", match=1, game=2, pause=False))
 
 
@@ -44,6 +47,9 @@ class FakeScout:
 
     def all(self):
         return [self.G]
+
+    def fives(self, log):
+        return [self.B], [self.F]
 
 
 class FakeSession:
@@ -58,10 +64,45 @@ class FakeSession:
         self.log = [dict(t=6.0, kind="shot", rod=5, team="blue", result="saved", by=6, hit="squared", style="pull", grip="snake", speed_kmh=30.0, section=5, path=[[0, .16], [.05, .6]], hit_at=5.98),
                     dict(t=11.0, kind="GOAL", rod=5, team="blue", own_goal=False, hit="straight", speed_kmh=41.0, section=1, entry_cm=-8.0, path=[[0, -.16], [-.08, -.61]], known=12.0),
                     dict(t=13.0, kind="pass lost", rod=4, team="red", by=3, lane="wall"), dict(t=14.0, kind="loose ball caught", rod=3, team="blue", level="hard")]
+        self.line, self.begin, self.last = playtime.Timeline(), 0.0, dict(t=29.9)
+        for i in range(30 * FPS):
+            m = moment(i / FPS)
+            self.line.t.append(m["t"])
+            self.line.n.extend((m["ball"] is not None, 8, 5, False))
         self.scout = FakeScout(Shooter("blue 1"), Goalie("red 1"))
         for p, g, s in load(os.path.join(ROOT, "tests", "shooters.npz"))[:20]:
             self.scout.G.add(p)
             self.scout.P.add(p, self.scout.G)
+        s = self.scout
+        s.B, s.F = fiverod.Blocker("red 1"), Passer("blue 1")
+        for i, (p, b, f) in enumerate(fiverod.load(os.path.join(ROOT, "tests", "holds.npz"))[:12]):
+            p.t0 = 6.0 + i                                   # so that all of them are in the game that is saved
+            s.B.add(p)
+            s.F.add(p, s.B)
+
+    def pauses(self, t0, t1):
+        return playtime.pauses(self.log, self.line.lines(), t0, t1)
+
+
+def pauses():
+    """A made up minute: kick-off, play, goal, kick-off, play, time-out, play, the ball leaves the table and comes back, play"""
+    t = np.arange(0, 100, 1 / 25)
+    seen, hands, rod, reach = np.ones(len(t), bool), np.full(len(t), 8), np.full(len(t), 5), np.zeros(len(t), bool)
+    seen[(t > 20) & (t < 24)] = seen[(t > 70) & (t < 77)] = seen[(t > 85) & (t < 86)] = False
+    rod[(t > 70) & (t < 77)] = -1
+    hands[(t > 50) & (t < 60)] = 0
+    E = [dict(t=4.0, kind="kick-off", put=1.0, played=5.0), dict(t=20.0, kind="shot", rod=5, result="goal"), dict(t=20.0, kind="GOAL", rod=5), dict(t=25.0, kind="loose ball caught", rod=4), dict(t=27.0, kind="kick-off", put=24.5, played=30.0),
+         dict(t=40.0, kind="loose ball caught", rod=4), dict(t=70.0, kind="break", seconds=9.0), dict(t=80.0, kind="pass", rod=4)]
+    P = playtime.pauses(E, (t, seen, hands, rod, reach), 0, 99)
+    near = lambda a, b: len(a) == len(b) and all(abs(p[0] - q[0]) < .15 and abs(p[1] - q[1]) < .15 and p[2] == q[2] for p, q in zip(a, b))
+    check("the pauses are found: before the kick-off, goal, time-out, ball away", near(P, [(1, 5, "waiting"), (20, 30, "goal"), (50, 60, "no hands"), (70, 77, "break")]))
+    G = playtime.playing(P, 0, 99)
+    check("what is left is play, and nothing is lost or counted twice", abs(sum(b - a for a, b in G) + sum(b - a for a, b, _ in P) - 99) < .1 and len(G) == 5)
+    E2, H = playtime.without(E, [dict(rod=5, t0=5.0, t1=19.0), dict(rod=4, t0=24.5, t1=29.0), dict(rod=5, t0=45.0, t1=63.0)], P)
+    check("the ball that is put down is no loose ball, the goal stays", [e["kind"] for e in E2] == ["kick-off", "shot", "GOAL", "kick-off", "loose ball caught", "break", "pass"])
+    check("a rod does not have the ball during a pause", [round(h["t1"] - h["t0"]) for h in H] == [14, 8])
+    alone = playtime.pauses([dict(t=20.0, kind="GOAL", rod=5)], (t, seen, hands // 8, rod, reach), 0, 45)
+    check("one player alone: it goes on when the ball is back", len(alone) == 1 and abs(alone[0][1] - 24) < .3)
 
 
 def main():
@@ -90,11 +131,14 @@ def main():
     G.forecast(np.zeros(5))
     check("long sums come back the same from the second process", json.dumps(archive.plain(speed.aside(speed.habits, G))) == json.dumps(archive.plain(G.habits())) and speed._pool is not None)
     speed.stop()
+    print("pauses")
+    pauses()
     print("numbers")
     m = moment(3.3)
     q = tape.unpack(tape.pack(m))
     check("a moment comes back as it was", np.allclose(q["ball"], m["ball"]) and q["pos"] == m["pos"] and q["phase"] == m["phase"] and q["score"] == m["score"] and np.allclose([r[:2] for r in q["rods"]], [r[:2] for r in m["rods"]]))
     check("... with the diagonal shots", np.allclose(q["goalie"]["diagonal"]["soon"], [.4, .8], atol=.01) and np.allclose(q["goalie"]["soon"], m["goalie"]["soon"], atol=.01))
+    check("... with the ways of the 5-rod", q["ways"]["rod"] == 3 and q["ways"]["side"] == -1 and np.allclose(q["ways"]["soon"], m["ways"]["soon"], atol=.01) and tape.unpack(tape.pack(dict(m, ways=None)))["ways"] is None)
     b = between(moment(1.0), moment(1.1), 1.05)
     check("in between is in between", abs(b["ball"][0] - .2 * np.sin(1.05)) < .001)
     print("graphics")
@@ -142,6 +186,29 @@ def main():
         x = [np.where((P[0][q] != 90).any(1))[0] for q in (y, y + (-28 if rod == 2 else 28) * 720 // 1080)]
         check("... and lean from the outside into the centre", np.diff(x[0]).max() > np.diff(x[1]).max() + 5)
         check("... it shows how much, and nothing blinks when a way closes", (P[0] == P[2]).all() and (P[0] != P[3]).any() and not len(rows[5]) and 0 < np.abs(P[4].astype(int) - 90).max() < np.abs(P[0].astype(int) - 90).max())
+    # the line of the ball: no single flash, no holes, and it fades out
+    way = dict(points=[(0, 0), (.1, .5)], end="goal", meets=None)
+    M = [dict(moment(i / 30), way=way if i == 3 or 20 <= i < 40 and i not in (28, 29) else None) for i in range(60)]
+    v = np.array([(lambda q: q["line"] if q["way"] else 0.0)(steady(q, M)) for q in M])
+    check("the line of the ball does not flash", v[:18].max() == 0 and v[22:40].min() > .8 and 0 < v[46] < v[42] < 1 and v[52:].max() == 0)
+    # the speed of a pass can be read for a second, also when the ball is hidden
+    o.look = {k: k == "speed" for k in o.look}
+    lost = dict(m, ball=None, speed=None, last=[0.0, 0.0])
+    P = [o.draw(np.full((720, 1280, 3), 90, np.uint8), tb, lost, [], [], hits=[dict(t=m["t"] - a, kind="pass", team="red", speed_kmh=v)]) for a, v in ((.1, 21.0), (.9, 21.0), (1.4, 21.0), (.3, 5.0), (-.2, 21.0))]
+    check("the speed of a shot or pass stays for a second", [bool((q != 90).any()) for q in P] == [True, True, False, False, False])
+    o.look = {k: k == "ways" for k in o.look}
+    for rod in (3, 4):                                       # the strips between the 5-rods: on the side of the ball, and only there
+        box = []
+        for side in (1, -1):
+            for g in (dict(m["ways"], rod=rod, side=side), dict(m["ways"], rod=rod, side=side, soon=None)):
+                im = np.full((720, 1280, 3), 90, np.uint8)
+                o.draw(im, tb, dict(m, ways=g), [], [])
+                y, x = np.where((im != 90).any(2))
+                box.append((x.min(), x.max(), y.min(), y.max()) if len(x) else None)
+        (_, a), (_, b) = ((0, tb.scaled(1280, 720).px(0, tb.rods[i].y)[1]) for i in (3, 4))
+        ok = box[1] is None and box[3] is None and all(min(a, b) < q[2] < q[3] < max(a, b) for q in (box[0], box[2]))
+        left, right = sorted((box[0], box[2]))
+        check("open ways of rod %d: between the 5-rods, on the side of the ball" % rod, ok and left[1] < 640 < right[0] and (box[0] == left) == (rod == 3))
     # a calm forecast: jumps are spread, a gap of a moment is not seen, and it fades out
     at = lambda i, q: dict(moment(i / 30), goalie=q and dict(m["goalie"], soon=[q] * 5))
     M = [at(i, None if i in (20, 21, 22) or i > 45 else .2 if i % 2 else .8) for i in range(70)]
@@ -168,6 +235,8 @@ def main():
     pr.st["games"] = os.path.join(HOME, "practice")
     pr.se, pr.table, pr.tape, pr.state, pr.name = se, tb, T, "running", "test"
     pr.early, pr.events, pr.waiting, pr.busy, pr.kept = [], [], [], [], {}
+    todo = []
+    pr.after = todo.append
     se.last, se.phase, se.matches = dict(t=1.0), dict(kind="practice", match=None, game=None), []
     pr.practice("match")
     waits = pr.task["state"] == "waiting"
@@ -180,6 +249,12 @@ def main():
     pr._look_after_tape(29.0, True)
     G = archive.listing(pr.st["games"]) if hasattr(archive, "listing") else [archive.about(os.path.join(HOME, "practice", q)) for q in os.listdir(os.path.join(HOME, "practice")) if q.endswith(".foos")]
     check("a practice match waits, runs, and is kept when it is over", waits and runs and pr.task is None and len(G) == 1 and G[0]["kind"] == "practice" and G[0]["complete"] and pr.saved[0]["kind"] == "practice")
+    check("a third of its pictures was skipped: it waits to be measured again, and knows where it is in the video", G[0]["wanted"] and [os.path.basename(q) for q in todo] == [G[0]["file"]] and G[0]["begins_at"] == 4.0)
+    log, se.log = se.log, [dict(t=23.0, kind="kick-off", played=24.0), dict(t=60.0, kind="game over")]
+    a = pr._until(M, 70)
+    se.log = [dict(t=26.0, kind="game over"), dict(t=40.0, kind="kick-off", played=41.0)]
+    check("a match is kept until its winning goal, also if that was not seen", a == 63.0 and pr._until(M, 70) == 25.0)
+    se.log = log
     T.forget(20)
     check("old pieces are thrown away", not os.path.exists(T.piece(0)) and os.path.exists(T.piece(6)))
     T.close()
@@ -193,11 +268,18 @@ def main():
     f = r.frame(30)
     check("and one can jump back", abs(int(np.argmax(f[H // 2, :, 1])) - W * (30 / FPS + 4) / 30) < 15)
     a, b = r.moment(7.0), moment(11.0)
+    kept = r.holds()
+    check("the holds of the 5-rods are in it", len(kept) == 12 and kept[0][1:] == ("red 1", "blue 1") and fiverod.judge(kept[0][0]) == fiverod.judge(se.scout.B.p[0]))
     check("the numbers fit the pictures", abs(a["ball"][0] - b["ball"][0]) < .003 and a["score"] == b["score"])
     check("times of events count from the first picture", [e["t"] for e in r.events] == [2.0, 7.0, 9.0, 10.0] and "known" not in r.events[1])
     kinds = {q["kind"] for q in r.notes}
     check("notes for both teams: %s" % ", ".join(sorted(kinds)), kinds >= {"goal", "shot", "pass", "catch", "time"})
     review.summary(r)
+    a, on = r.about, r.playing
+    check("it says what measured it, and when the ball was in play", a["format"] == 2 and a["program"] and a["wanted"] is False and [p[2] for p in a["pauses"]] == ["goal"] and len(on) == a["measured"] and not on[np.searchsorted(r.t, a["pauses"][0][0] + 1)] and on[np.searchsorted(r.t, 3.0)])
+    old = {k: v for k, v in r.track.items() if k != "playing"}
+    now, r.track, r.about = (r.pauses, r.playing.copy()), old, {k: v for k, v in r.about.items() if k != "pauses"}
+    check("... and for a game of format 1 it is worked out", [q[2] for q in r.pauses] == ["goal"] and np.allclose(r.pauses[0][:2], now[0][0][:2], atol=.1) and (r.playing == now[1]).mean() > .99)
     d = os.path.join(HOME, "out")
     r.export(d, ["tables", "video", 5])
     check("taken apart: tables, video, labelled pictures", all(os.path.exists(os.path.join(d, q)) for q in ("track.csv", "events.csv", "video.mp4", "data.yaml")) and len(os.listdir(os.path.join(d, "images"))) == 5)
@@ -208,6 +290,62 @@ def main():
     r = archive.Replay(p)
     check("notes can be changed, the video stays", r.notes[0]["title"] == "mine" and len(r.vt) == n and r.frame(200) is not None)
     r.close()
+    print("measuring again")
+    st = Settings(os.path.join(HOME, "none.json"))
+    check("skipped pictures: measured again after the match, if nothing else was chosen", st["every"] == "after")
+    for v, w in ((False, "after"), (True, "all")):
+        with open(os.path.join(HOME, "old.json"), "w") as fh:
+            json.dump(dict(every=v), fh)
+        check("... an old setting %s becomes %s" % (v, w), Settings(os.path.join(HOME, "old.json"))["every"] == w)
+    a, first = archive.about(p), archive.first_numbers(p)
+    new = os.path.join(HOME, "games", ".again-1.foos")
+    rows = again.Rows(None, None, W, H)
+    with zipfile.ZipFile(p) as z:
+        rows.video = z.extract("video.mp4", HOME)
+        rows.times = np.load(z.open("track.npz"))["video_t"].astype(float)
+    for i, t in enumerate(rows.times):
+        rows.rows.append(tape.pack(moment(t)))
+        rows.rows[-1][tape.AT["frame"]] = i
+    archive.change(p, about=dict(a, title="a new title"), notes=[dict(t=3, title="my own", mine=True)])
+    archive.write(HOME, rows, se, 1, 18, "clip", None, a["names"], a["source"], a["title"], [dict(t=2, title="found")], True, dict(created=a["created"], again="now"), new, first)
+    again.put(new, p)
+    b, r = archive.about(p), archive.Replay(p)
+    check("every picture is measured now, the title, the notes and the video are kept", b["measured"] == b["pictures"] > 1.4 * a["measured"] and b["title"] == "a new title" and [n["title"] for n in r.notes] == ["found", "my own"] and r.frame(200) is not None and not os.path.exists(new))
+    r.close()
+    check("the first numbers are kept, also the next time", archive.first_numbers(p) == first)
+    archive.back(p)
+    r = archive.Replay(p)
+    check("... and one can go back to them", r.about["measured"] == a["measured"] and r.about["title"] == "a new title" and r.notes[-1]["title"] == "my own" and r.frame(200) is not None)
+    r.close()
+    old = dict(games=[dict(no=1, t0=1.0, t1=12.0, score=dict(red=0, blue=1), winner="blue", done=True), dict(no=2, t0=14.0, t1=28.0, score=dict(red=1, blue=0), winner="red", done=True)], play=[0, 29], complete=True)
+    se.matches = [dict(t0=1.2, t1=27.0, games=[dict(no=1, t0=1.2, t1=12.1, score=dict(red=0, blue=1), winner="blue", done=True), dict(no=2, t0=14.0, t1=27.0, score=None, winner=None, done=False)])]
+    m = again.the_match(se, old)
+    ok = [g["t0"] for g in m["games"]] == [1.2, 14.0] and m["won"] == dict(red=1, blue=1) and m["t1"] == 28.0
+    se.matches[0]["games"][0]["score"] = dict(red=4, blue=1)
+    check("each game has the score that fits its goals", ok and again.the_match(se, old)["games"][0]["t0"] == 1.0)
+    log = list(se.log)
+    n = again.adopt(se, [dict(t=20.0, kind="GOAL", team="red", rod=2), dict(t=20.0, kind="shot", team="red", rod=2, result="goal"), dict(t=11.2, kind="GOAL", team="blue", rod=5), dict(t=5.0, kind="GOAL", team="blue", rod=5)], m)
+    check("a goal that the score proves is taken over from the first time, no other", n == 1 and [e["kind"] for e in se.log if e.get("first_time")] == ["GOAL", "shot"])
+    se.log = log
+
+    class Busy:
+        st, state, threads, said = dict(games=os.path.join(HOME, "none"), every="after"), "running", [1], []
+
+        def say(self, s):
+            self.said.append(s)
+    busy, bad_file = Busy(), os.path.join(HOME, "broken.foos")
+    open(bad_file, "w").close()
+    q = again.Later(busy)
+    busy.after(bad_file)
+    time.sleep(1.2)
+    waits = q.status()["waiting"] == ["broken.foos"] and q.status()["held"] and q.now is None
+    busy.state = "ended"
+    for _ in range(300):
+        time.sleep(.1)
+        if q.last:
+            break
+    check("it waits while a video is running, and a broken file is said, not kept", waits and bool(q.last and q.last.get("error")) and not q.todo and os.path.exists(bad_file) and not [f for f in os.listdir(HOME) if f.startswith(".again")])
+    q.close()
     print("the window")
     st = Settings()
     st["games"] = os.path.join(HOME, "games")

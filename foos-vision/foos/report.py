@@ -1,6 +1,7 @@
 """The report after a game, a match or a whole recording: text, data, and a picture with the numbers of every rod."""
 import cv2
 import numpy as np
+from .playtime import playing, within, without
 from .stats import HITS, STYLES, GRIPS, LANES, inside, rods, teams
 from . import value
 
@@ -56,7 +57,7 @@ def text_for(se, where, data):
         L.append("%-5s %-11s %11s %6s %14s %14s   stopped %d of %d shots on goal (%s)" % (
             tm, "ALL", clock(q["possession_s"]), pc(q["possession_share"]), "%d/%d" % (q["passes_ok"], q["passes"]), "%d/%d" % (q["goals"], q["shots"]),
             q["saves"], q["saves"] + sum(r["goals"] for r in R if r["team"] != tm), pc(q["save_success"])))
-    L += value.text(data["earned"])
+    L += timing(data.get("time")) + value.text(data["earned"])
     wide = [max(len(h), 5) + 2 for h in HITS + ("not seen",)]
     row = lambda v: "".join("%*s" % q for q in zip(wide, v))
     for title, key, n in (("HOW THE BALL WAS HIT: SHOTS", "shot_types", "shots"), ("HOW THE BALL WAS HIT: PASSES", "pass_types", "passes")):
@@ -85,22 +86,61 @@ def text_for(se, where, data):
     return L
 
 
+def played(se, where):
+    """Events and holds without those of a pause: a ball that is put down for the kick-off is no "loose ball". -> events, holds, pauses"""
+    if not hasattr(se, "line"):
+        return list(se.log), list(se.game.holds), []
+    P = [p for a, b in where for p in se.pauses(max(a, se.begin or 0), min(b, se.last["t"]) if se.last else b)]
+    return (*without(list(se.log), list(se.game.holds), P), P)
+
+
+def balance(se, where, P):
+    """How long was it, how long was the ball in play, and how often was it seen then?"""
+    if not hasattr(se, "line"):
+        return None
+    t, seen, *_ = se.line.lines()
+    W = [(max(a, se.begin or 0), min(b, se.last["t"]) if se.last else b) for a, b in where]
+    W = [(a, b) for a, b in W if b > a]
+    G = [g for a, b in W for g in playing([p for p in P if a <= p[0] < b], a, b)]
+    on = within(t, G)
+    out = dict(seconds=round(sum(b - a for a, b in W), 1), in_play=round(sum(b - a for a, b in G), 1), seen=round(100 * float(seen[on].mean()), 1) if on.any() else None, why={})
+    for a, b, w in P:
+        q = out["why"].setdefault(w, [0, 0.0])
+        q[0], q[1] = q[0] + 1, round(q[1] + b - a, 1)
+    return out
+
+
+WHY = dict(goal="after a goal", waiting="ball ready, not played yet", **{"break": "off the table or stopped", "no hands": "nobody at the rods", "ball away": "ball away"})
+
+
+def timing(q):
+    """The balance in words"""
+    if not q or not q["seconds"]:
+        return []
+    L = ["", "IN PLAY %s of %s (%d%%)%s" % (clock(q["in_play"]), clock(q["seconds"]), round(100 * q["in_play"] / q["seconds"]), "" if q["seen"] is None else ", the ball was seen in %.0f%% of these pictures" % q["seen"])]
+    if q["why"]:
+        L.append("pauses, not counted above: " + ", ".join("%s %dx (%s)" % (WHY[k], n, clock(s)) for k, (n, s) in sorted(q["why"].items(), key=lambda v: -v[1][1])))
+    return L
+
+
 def part(se, where):
     """Numbers for a list of (from, to)"""
-    R = rods(se.log, se.game.holds, se.game, where)
+    E, H, P = played(se, where)
+    R = rods(E, H, se.game, where)
     G = [{k: v for k, v in e.items() if k not in ("score", "side")} for e in sorted(se.log, key=lambda e: e["t"])
          if e["kind"] == "GOAL" and inside(e["t"], where) and e.get("counted") is not False]
     B = value.balls(se.game.holds, se.log, se.game, where)
-    return dict(rods=R, teams=teams(se.log, R, se.game, where), goals=G, earned=value.rate(B), balls=value.words(B))
+    return dict(rods=R, teams=teams(se.log, R, se.game, where), goals=G, earned=value.rate(B), balls=value.words(B), time=balance(se, where, P))
 
 
 def match_report(se, m):
     """-> text, data for one match"""
     d = part(se, spans(m))
+    E, H, _ = played(se, spans(m))
     of = lambda g: value.rate(value.balls(se.game.holds, se.log, se.game, [(g["t0"] - .5, g["t1"] + 1.5)]))
     d.update(no=m["no"], start=round(m["t0"], 1), end=round(m["t1"], 1), from_start=m["from_start"], done=m["done"], games_won=m["won"],
              games=[dict(no=g["no"], start=round(g["t0"], 1), end=round(g["t1"], 1), done=g["done"], score=g["score"], winner=g["winner"],
-                         earned=of(g), rods=rods(se.log, se.game.holds, se.game, [(g["t0"] - .5, g["t1"] + 1.5)])) for g in m["games"]])
+                         earned=of(g), rods=rods(E, H, se.game, [(g["t0"] - .5, g["t1"] + 1.5)])) for g in m["games"]])
     L = ["MATCH %d   %s to %s   %s" % (m["no"], clock(m["t0"]), clock(m["t1"]), result(m))]
     if not m["from_start"]:
         L.append("(it was already running when the recording began)")

@@ -8,7 +8,8 @@ PIECE = 4                                                    # seconds
 PHASES = ("practice", "maybe", "match", "over")
 # one line of numbers for every measured picture
 FIELDS = [("t", 1), ("frame", 1), ("seen", 1), ("ball", 2), ("speed", 1), ("last", 2), ("reach", 1), ("slide", 8), ("angle", 8), ("hand", 8), ("conf", 8),
-          ("has", 3), ("score", 2), ("sets", 2), ("phase", 4), ("goalie", 1), ("known", 1), ("open", 5), ("soon", 5), ("velocity", 2), ("open_chip", 2), ("soon_chip", 2)]      # until 28 December "open_diagonal" and "soon_diagonal", for another shot
+          ("has", 3), ("score", 2), ("sets", 2), ("phase", 4), ("goalie", 1), ("known", 1), ("open", 5), ("soon", 5), ("velocity", 2), ("open_chip", 2), ("soon_chip", 2),      # until 28 December "open_diagonal" and "soon_diagonal", for another shot
+          ("ways", 1), ("ways_side", 1), ("ways_known", 1), ("ways_open", 3), ("ways_soon", 3)]      # since 28 December: the 5-rods
 SIZE = sum(n for _, n in FIELDS)
 AT, _i = {}, 0
 for _k, _n in FIELDS:
@@ -45,6 +46,14 @@ def pack(m, v=(0, 0)):
         for k, n in (("open_chip", "now"), ("soon_chip", "soon")):
             if g.get("diagonal") and g["diagonal"][n]:
                 put(k, g["diagonal"][n])
+    w = m.get("ways")
+    put("ways", w["rod"] if w else -1)
+    if w:
+        put("ways_side", w["side"])
+        put("ways_known", w["known"])
+        put("ways_open", w["now"])
+        if w["soon"]:
+            put("ways_soon", w["soon"])
     put("velocity", v)
     return o
 
@@ -66,6 +75,7 @@ def unpack(o, path=None):
                 pos=(int(h[0]), float(h[1]), bool(h[2])) if h[0] >= 0 else None, way=way,
                 goalie=dict(rod=int(g("goalie")[0]), now=g("open").tolist(), soon=several("soon"), known=int(g("known")[0]),
                             diagonal=dict(now=several("open_chip"), soon=several("soon_chip")) if several("open_chip") else None) if g("goalie")[0] >= 0 else None,
+                ways=dict(rod=int(g("ways")[0]), side=int(g("ways_side")[0]), now=several("ways_open"), soon=several("ways_soon"), known=int(g("ways_known")[0])) if g("ways")[0] >= 0 else None,
                 score=dict(red=int(g("score")[0]), blue=int(g("score")[1])), sets=dict(red=int(g("sets")[0]), blue=int(g("sets")[1])),
                 phase=dict(kind=PHASES[int(ph[0])], match=int(ph[1]) or None, game=int(ph[2]) or None, pause=bool(ph[3])))
 

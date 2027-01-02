@@ -3,7 +3,7 @@
 A recorded video behind a link is first saved to the folder "downloads", because it is looked at from several places.
 A live stream is watched directly. Use links only for your own videos, or if the owner allows it.
 """
-import os, re, subprocess, sys
+import os, re, subprocess, sys, tempfile
 from ..source import Live, SourceError, VideoFile, is_live
 from .video import QUIET
 
@@ -107,18 +107,16 @@ def open_source(name, st, start=0, seconds=0, tell=lambda s, part=None, more="":
     return Live(name, size, None, st.get("exposure"), st.get("focus")), True, "Camera %s" % name if k == "camera" else name.split("@")[-1]
 
 
-ASK = """import sys, tkinter, tkinter.filedialog as d
-r = tkinter.Tk(); r.withdraw(); r.attributes('-topmost', True)
-v = d.askdirectory(title=sys.argv[2]) if sys.argv[1] == 'folder' else d.askopenfilename(title=sys.argv[2], filetypes=[('Video', '%s'), ('All files', '*.*')])
-sys.stdout.buffer.write((v or '').encode('utf-8'))
-""" % " ".join("*" + e for e in FILES)
-
-
 def ask(what="file", title="Choose a video"):
     """The normal window of the computer for choosing a file or folder. -> path, or None. It runs as its own small program,
-    because such a window must not be opened from a thread."""
-    exe = sys.executable.replace("pythonw.exe", "python.exe")
-    r = subprocess.run([exe, "-c", ASK, what, title], capture_output=True, **QUIET)
-    if r.returncode:
-        raise SourceError("The window for choosing a file could not be opened. Type the path instead.")
-    return r.stdout.decode("utf-8").strip() or None
+    because such a window must not be opened from a thread: FoosEye starts itself with --ask, see asked() in window.py"""
+    f, name = tempfile.mkstemp(prefix="fooseye-", suffix=".txt")
+    os.close(f)
+    try:
+        me = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fooseye.py"))]
+        if subprocess.run(me + ["--ask", what, title, name, " ".join("*" + e for e in FILES)], capture_output=True, **QUIET).returncode:
+            raise SourceError("The window for choosing a file could not be opened. Type the path instead.")
+        with open(name, encoding="utf-8") as fh:
+            return fh.read().strip() or None
+    finally:
+        os.remove(name)

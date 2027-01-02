@@ -46,7 +46,7 @@ class Player:
             u = float(self.rep.vt[i])
             m, h, w = self.rep.moment(u), f.shape[0], f.shape[1]
             if m and self.graphics:
-                f = self.overlay.draw(f.copy(), self.rep.table, m, [e for e in self.ev if abs(e["t"] - u) < 13], self.rep.trail(u))
+                f = self.overlay.draw(f.copy(), self.rep.table, m, [e for e in self.ev if abs(e["t"] - u) < 13], self.rep.trail(u), hits=self.rep.hits(u))
             self.out.put((dict(packet(self.rep.table, m, w, h) if m else dict(size=[w, h]), t=round(u, 3), playing=self.playing, rate=self.rate, clip=self.clip), cv2.imencode(".jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 85])[1].tobytes()))
 
     def do(self, t=None, play=None, rate=None, clip=None, graphics=None, step=0, look=None):
@@ -80,7 +80,7 @@ class Player:
         n, B = dict(r.stats, match=True), r.stats.get("balls")
         return dict(about=r.about, end=r.end, events=[dict(t=e["t"], kind=e["kind"], team=e.get("team"), rod=e.get("rod"), text=review.line(e, tb)) for e in r.events if e["kind"] in ("GOAL", "shot", "pass", "pass lost", "loose ball caught", "match started", "match over", "kick-off")],
                     notes=r.notes, summary=review.summary(r), earned=value.rate(value.back(B)) if B else None, worth=worth(B[-1].get("players", "doubles") if B else "doubles"), rods=r.stats["rods"], teams=r.stats["teams"], compare=compare(n), goals=r.stats["goals"], shots=[e for e in r.events if e["kind"] == "shot"],
-                    lines=lines(tb, tb.cam.w, tb.cam.h), team=tb.team, sides=tb.sides(), report=r.report, file=r.about.get("file"))
+                    lines=lines(tb, tb.cam.w, tb.cam.h), team=tb.team, sides=tb.sides(), report=r.report, file=r.about.get("file"), pauses=r.pauses, time=r.stats.get("time") or r.time)
 
     def close(self):
         self.on = False

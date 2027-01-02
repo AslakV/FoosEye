@@ -1,0 +1,32 @@
+OFFENCE WITH THE 5-ROD: 2025, left side, from 0:22
+24 passes and 4 shots at goal in 38 holds. 10 more balls rolled away or cannot be told.
+
+WHAT BECOMES OF THE PASSES?   (range: with other passes it could have been this)
+  caught by the own 3-rod            9   38%  (23% to 54%)   usual 47%
+  stopped by the other 5-rod         8   33%  (20% to 50%)   usual 37%
+  past the 5-rod, but not caught     7   29%  (17% to 46%)   usual 16%
+
+WHICH WAYS, AND WHY DO THEY FAIL?
+  way     passes  caught            already   closed    5-rod     looked    3-rod     3-rod did cannot    
+                                   closed    too soon  got there open      not there not hold  be told   
+  wall         8  12% (3% to 41%)   3         2         -         -         -         2         -         
+  lane        14  57% (36% to 76%)  1         -         1         -         2         2         -         
+  inside       2  0% (0% to 58%)    -         -         -         1         1         -         -         
+  middle       0  -                 -         -         -         -         -         -         -         
+  Already closed = the way was closed at the time to decide (0.3 s before the ball ran). Closed too soon = it closed before the hit.
+  5-rod got there = open at the hit, then closed. Looked open = stopped, although the pictures show room. One pass can be judged wrong: look at the totals.
+
+SHOTS AT GOAL FROM THE 5-ROD
+  4 shots, 0 goals (0% to 40%). From the passing place through the lane: 2, 0 goals. From further in: 2, 0 goals.
+
+DOES THE PASSER READ THE OTHER 5-ROD?
+  The chosen ways are open +6 points more often than any way at any moment (15 were possible).
+  Took the best of the three ways 14 of 24 times.
+  The line of the pass is open 62% of the time. At the decision it was open in 57% of the passes, at the hit in 67%, when the ball got there in 86%.
+
+WHAT CAN A DEFENDER LEARN FROM THIS?
+  Passes after 4.6 s (half of the passes between 3.0 and 6.6 s).
+  The last run of the ball starts 13 cm from the side wall (half between 9 and 17) and takes 0.23 s.
+  Wall or lane: lane 64% (can be luck).
+  Same way twice in a row: 45% (54% would be chance), no habit.
+  Own 3-rod in the last 0.3 s before the hit: +18 mm on lane passes, -6 mm on wall passes. It gives nothing away.

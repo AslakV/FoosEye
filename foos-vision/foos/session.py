@@ -3,6 +3,8 @@ from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
+from . import fast
+from .playtime import Timeline, pauses
 from .table import calibrate, find, load_profile, CalibrationError
 from .tracker import Tracker
 from .beads import BeadReader
@@ -47,6 +49,7 @@ class Session:
         self.scout = None                                    # the goalies: what do they do again and again?
         self._away = None                                    # since when nobody has had a hand on a rod
         self._glimpsed = None                                # the vanished ball that was judged already
+        self.line = Timeline()                               # for the question when the ball was in play
 
     # ------------------------------------------------------------ start-up
     def setup(self, frames, upright=False):
@@ -77,7 +80,7 @@ class Session:
             self._g = 0
             old, self.scout = self.scout, Scout(self.prof, self.game.ys, tr.team)
             if old:                                          # the teams have changed sides: other goalies
-                self.scout.old, self.scout.old_men = old.all(), old.old_men + [m for m in old.men.values() if m.p]
+                self.scout.take_over(old)
         return err
 
     def find_again(self, frames):
@@ -104,7 +107,10 @@ class Session:
     def repeated(self, frame):
         """Is this the same picture as before, apart from small compression noise?"""
         s = max(1, round(frame.shape[1] / 240))
-        small = cv2.resize(frame, (frame.shape[1] // s, frame.shape[0] // s), interpolation=cv2.INTER_AREA)
+        if fast.ON and 1 < s <= 16 and frame.shape[1] <= 4096 and not (frame.shape[1] % s or frame.shape[0] % s):
+            small = fast.smaller(frame, s)
+        else:
+            small = cv2.resize(frame, (frame.shape[1] // s, frame.shape[0] // s), interpolation=cv2.INTER_AREA)
         if self.thumb is not None and self.thumb.shape == small.shape:
             d = cv2.absdiff(small, self.thumb)
             if d.mean() < .4 and d.max() < 24:
@@ -131,6 +137,7 @@ class Session:
             self.busy = t                                    # the ball rolls: no moment for small corrections
         read = self.beads.read(frame) if self.n % 8 == 0 else None
         self.understand(s, t, read, moved)
+        self.line.add(s, self.game.pos)
         self.n += 1
         s["path"] = self.intended_path(s["ball"])
         s["goal_now"] = self.glimpse(t, s)
@@ -581,6 +588,10 @@ class Session:
         if not c:
             return None
         return dict(rod=c["rod"], team=self.tr.team[self.game.side[c["rod"]]], seconds=t - c["t0"], control=c["control"])
+
+    def pauses(self, t0, t1):
+        """When was the ball not in play? -> list of (from, to, why), see playtime.py"""
+        return pauses(list(self.log), self.line.lines(), t0, t1)
 
     def intended_path(self, b):
         """Where the ball ends up if nobody touches it, and which rod would meet it first."""

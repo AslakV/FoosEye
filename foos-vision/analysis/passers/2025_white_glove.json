@@ -1,0 +1,158 @@
+{
+ "name": "2025, white glove",
+ "holds": 67,
+ "passes": 48,
+ "enough": true,
+ "rolled_away": 18,
+ "shots": {
+  "shots": 1,
+  "goals": 0,
+  "from_pass_place": {
+   "shots": 0,
+   "goals": 0
+  },
+  "from_middle": {
+   "shots": 1,
+   "goals": 0
+  },
+  "low": 0.0,
+  "high": 0.7301691165062297
+ },
+ "ends": [
+  {
+   "end": "caught",
+   "times": 28,
+   "share": 0.5833333333333334,
+   "usual": 0.47,
+   "low": 0.46490842737698124,
+   "high": 0.6928637505841191
+  },
+  {
+   "end": "5-rod",
+   "times": 16,
+   "share": 0.3333333333333333,
+   "usual": 0.37,
+   "low": 0.23296469832635905,
+   "high": 0.45149094575144033
+  },
+  {
+   "end": "lost later",
+   "times": 4,
+   "share": 0.08333333333333333,
+   "usual": 0.16,
+   "low": 0.03795971694441848,
+   "high": 0.17317939325008008
+  }
+ ],
+ "ways": [
+  {
+   "way": "wall",
+   "passes": 21,
+   "caught": 12,
+   "low": 0.3958791201851557,
+   "high": 0.7306709868024139,
+   "why": {
+    "already closed": 2,
+    "closed before the hit": 1,
+    "the 5-rod got there": 4,
+    "looked open": 2,
+    "own 3-rod not there": 0,
+    "3-rod did not hold it": 0,
+    "cannot be told": 0
+   }
+  },
+  {
+   "way": "lane",
+   "passes": 19,
+   "caught": 11,
+   "low": 0.3945010933304989,
+   "high": 0.743709380489558,
+   "why": {
+    "already closed": 3,
+    "closed before the hit": 1,
+    "the 5-rod got there": 1,
+    "looked open": 1,
+    "own 3-rod not there": 0,
+    "3-rod did not hold it": 2,
+    "cannot be told": 0
+   }
+  },
+  {
+   "way": "inside",
+   "passes": 6,
+   "caught": 4,
+   "low": 0.3469913715515573,
+   "high": 0.8827345940871814,
+   "why": {
+    "already closed": 0,
+    "closed before the hit": 0,
+    "the 5-rod got there": 0,
+    "looked open": 0,
+    "own 3-rod not there": 1,
+    "3-rod did not hold it": 1,
+    "cannot be told": 0
+   }
+  },
+  {
+   "way": "middle",
+   "passes": 2,
+   "caught": 1,
+   "low": 0.12085198061245211,
+   "high": 0.8791480193875478,
+   "why": {
+    "already closed": 0,
+    "closed before the hit": 0,
+    "the 5-rod got there": 0,
+    "looked open": 1,
+    "own 3-rod not there": 0,
+    "3-rod did not hold it": 0,
+    "cannot be told": 0
+   }
+  }
+ ],
+ "when": {
+  "p10": 1.5,
+  "p25": 2.5,
+  "p50": 4.9,
+  "p75": 6.6,
+  "p90": 9.0
+ },
+ "too_late": 3,
+ "starts_at": [
+  -0.255,
+  -0.205,
+  -0.136
+ ],
+ "run_up": 0.2666666666730748,
+ "favourite": {
+  "way": "wall",
+  "share": 0.525,
+  "sure": false
+ },
+ "again": {
+  "same": 0.46511627906976744,
+  "chance": 0.4968139534883721,
+  "sure": false,
+  "pairs": 43
+ },
+ "reading": {
+  "passes": 46,
+  "gain": 0.03644190820941621,
+  "se": 0.030058369068319466,
+  "habits": 0.017832246348513964,
+  "possible": 0.19430618037978184,
+  "best": 24
+ },
+ "timing": {
+  "usual": 0.655,
+  "decision": 0.558,
+  "hit": 0.558,
+  "there": 0.744,
+  "passes": 43
+ },
+ "tell": {
+  "lane": -4.030292014467005,
+  "wall": -1.3912645895964932,
+  "seen": false
+ }
+}

@@ -10,7 +10,8 @@ picture (and nothing else) can also be seen from other computers in the same net
 import json, os, struct, subprocess, sys, threading, time, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
-from . import archive, numbers
+from .. import VERSION
+from . import again, archive, numbers
 from .inputs import ask
 from .overlay import LAYERS
 from .settings import START
@@ -20,7 +21,7 @@ from .video import QUIET, clean, codec
 WEB = os.path.join(HERE, "web")
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".ttf": "font/ttf"}
 OPEN = ("/live", "/live.mjpg", "/feed/program", "/icon.svg")             # what other computers may see with --lan
-SET = ("save", "quality", "delay", "fps", "height", "title", "place", "limit", "breaks", "breaks_analytics", "exposure", "focus", "size", "theme")
+SET = ("save", "every", "quality", "delay", "fps", "height", "title", "place", "limit", "breaks", "breaks_analytics", "exposure", "focus", "size", "theme")
 
 
 class Wrong(Exception):
@@ -32,6 +33,7 @@ class Commands:
     def __init__(self, engine, lan=False):
         self.g, self.player, self.lan, self.quit, self.file, self.seen = engine, None, lan, threading.Event(), None, 0
         self.lock = threading.RLock()
+        self.later = again.Later(engine, self._put)
 
     # --- input
     def open(self, source, start=0, seconds=0, fast=False):
@@ -90,6 +92,7 @@ class Commands:
     def score(self, team, by):
         if team in ("red", "blue"):
             self.g.overlay.more[team] += int(by)
+            self.g.touch()
 
     def replay(self, seconds=None):
         if not self.g.threads:
@@ -98,10 +101,12 @@ class Commands:
         self.g.replay(e, float(seconds or 8))
 
     def stop_replay(self):
-        self.g.public.scene = None
+        self.g.public.stop()
+        self.g.touch()
 
     def card(self, kind=None):
         self.g.public.card = kind if kind in ("stats", "goals") else None
+        self.g.touch()
 
     def record(self, on):
         self.g.record(bool(on))
@@ -111,7 +116,7 @@ class Commands:
 
     def scope(self, scope):
         self.g.scope = scope if scope in ("game", "match", "all") else "match"
-        self.g.recount()
+        self.g.recount(now=True)
 
     # --- practice
     def practice(self, kind):
@@ -181,8 +186,33 @@ class Commands:
                 self.review(f)
                 self.player.do(t=pos)
 
+    # --- measuring again
+    def measure(self, files):
+        """These games are measured again, one after the other, while no camera and no video is running"""
+        for f in files:
+            self.later.add(self.path(f))
+
+    def measure_stop(self, file=None):
+        self.later.forget(self.path(file) if file else None)
+
+    def _put(self, new, path):
+        """The new numbers are ready. If the game is open, it is opened again"""
+        with self.lock:
+            f, pos = self.file, self.player.pos if self.player else 0
+            mine = bool(self.player) and f == os.path.basename(path)
+            if mine:
+                self.player.close()
+                self.player = None
+            try:
+                again.put(new, path)
+            finally:
+                if mine:
+                    self.review(f)
+                    self.player.do(t=pos)
+
     def delete(self, file):
         p = self.path(file)
+        self.later.forget(p)
         if self.file == os.path.basename(p):
             self.review(None)
         os.remove(p)
@@ -232,7 +262,7 @@ class Commands:
     # --- questions
     def about(self):
         have = lambda n: __import__("importlib.util").util.find_spec(n) is not None
-        return dict(layers=[dict(id=a, name=b, text=c) for a, b, c, _ in LAYERS], settings=dict(self.g.st), encoder=codec(), links=have("yt_dlp"), virtual=have("pyvirtualcam"), lan=self.lan)
+        return dict(layers=[dict(id=a, name=b, text=c) for a, b, c, _ in LAYERS], settings=dict(self.g.st), version=VERSION, encoder=codec(), links=have("yt_dlp"), virtual=have("pyvirtualcam"), lan=self.lan)
 
     def cameras(self):
         from ..source import cameras
@@ -283,11 +313,11 @@ def handler(cmd):
                     return self.mjpeg()
                 if p == "/api/status":
                     cmd.seen += 1                            # the window asks all the time while it is open
-                    return self.js(g.status())
+                    return self.js(dict(g.status(), again=cmd.later.status()))
                 if p == "/api/numbers":
                     return self.js(dict(g.numbers, compare=numbers.compare(g.numbers)))
                 if p == "/api/people":
-                    return self.js(numbers.people(g.se) if g.se and g.se.scout else dict(goalies=[], shooters=[]))
+                    return self.js(numbers.people(g.se) if g.se and g.se.scout else {k: [] for k in numbers.PEOPLE})
                 if p in ("/api/about", "/api/games", "/api/cameras"):
                     return self.js(getattr(cmd, p[5:])())
                 if p == "/api/file":                         # one saved game, to take it somewhere else

@@ -6,8 +6,9 @@ and a saved game from last year all look the same.
 import os
 import cv2
 import numpy as np
-from ..goalie import DIAGONAL, SPOTS
-from .text import HERE, panel, paste, put, width
+from ..fiverod import AT as WAYS_AT
+from ..goalie import DIAGONAL, SPOTS, facing
+from .text import HERE, _mask, panel, paste, put, width
 
 GREEN, SAND, DARK, PANEL, INK, SOFT = (85, 138, 47), (78, 154, 211), (23, 17, 13), (41, 33, 27), (243, 237, 230), (184, 173, 163)
 OPEN = (154, 217, 127)                                       # the light green of the trainer
@@ -20,7 +21,7 @@ LAYERS = [
     ("score", "Scoreboard", "Points and games won of both teams", True),
     ("clock", "Possession clock", "Which rod has the ball, and for how long", True),
     ("trail", "Line behind the ball", "Where the ball has just been", True),
-    ("speed", "Ball speed", "Beside the ball when it is fast", True),
+    ("speed", "Ball speed", "Beside the ball, after every shot and pass from 8 km/h", True),
     ("shot", "Type of shot", "Grip, hit, style, speed and result", True),
     ("way", "Way of the shot", "The line of the last shot or goal, with every touch", True),
     ("goal", "Goal banner", "Who scored, how, and where it went in", True),
@@ -28,15 +29,18 @@ LAYERS = [
     ("direction", "Where the ball is going", "The line it takes if nobody touches it", False),
     ("rod", "Rod with the ball", "Marks the rod that has the ball", False),
     ("open", "Open goal", "How likely each spot is open for the 3-rod: five straight shots, in front of them the chips back into the centre", False),
+    ("ways", "Open ways", "How likely each way past the other 5-rod is open for a pass: at the wall, in the lane, and further in", False),
     ("table", "Small table", "The table from above, in the corner", False),
     ("figures", "Figures", "What the program sees: rods, feet and ball", False),
     ("logo", "FoosEye logo", "Small, at the bottom", True),
 ]
 DEFAULT = {k: on for k, _, _, on in LAYERS}
-ANALYTICS = {k: k in ("trail", "speed", "direction", "rod", "open") for k in DEFAULT}      # the same switches for the analytics view
+ANALYTICS = {k: k in ("trail", "speed", "direction", "rod", "open", "ways") for k in DEFAULT}      # the same switches for the analytics view
 GRIP = dict(snake="Snake", open="Open hand", closed="Closed hand")
 RESULT = {"goal": "goal", "saved": "saved", "blocked": "blocked", "off target": "beside the goal"}
-SHOW = dict(shot=3.0, goal=5.0, way=2.6)                     # seconds on the screen
+SHOW = dict(shot=3.0, goal=5.0, way=2.6, speed=1.3)                     # seconds on the screen
+HITS = ("shot", "GOAL", "pass", "pass lost")                  # events with a speed
+FAST = 8                                                     # km/h, from here on the speed is shown beside the ball
 _logo = {}
 
 
@@ -57,12 +61,14 @@ class Overlay:
         self.more = dict(red=0, blue=0)                      # corrections of the score by hand
         self.title = ""                                      # a line above the score, for example the name of the event
         self._board = None                                   # where the scoreboard is: left, bottom and right edge
+        self._kept = None                                    # the last card, painted
 
     # ------------------------------------------------------------ the whole picture
-    def draw(self, im, tb, s, events=(), trail=(), replay=None, card=None, extra=None, goal=None):
+    def draw(self, im, tb, s, events=(), trail=(), replay=None, card=None, extra=None, goal=None, hits=()):
         """im: the picture, changed in place. s: the moment. events: shots and goals. trail: [(t, x, y), ...] of the ball.
         replay: speed of a replay, or None. extra: goals that were just seen but are not on the counter yet.
-        goal: the goal that this replay is about. Its banner stays until the replay is over."""
+        goal: the goal that this replay is about. Its banner stays until the replay is over.
+        hits: shots, goals and passes, for their speed beside the ball."""
         k, on, t = im.shape[0] / 1080, self.look, s["t"]
         if tb.cam.w != im.shape[1] or tb.cam.h != im.shape[0]:
             tb = tb.scaled(im.shape[1], im.shape[0])
@@ -72,8 +78,10 @@ class Overlay:
             self._rod(im, tb, s, k)
         if on["open"] and s["goalie"] and not replay:
             self._open(im, tb, s["goalie"], k)
-        if on["direction"] and s["way"] and s["way"]["end"]:
-            self._direction(im, tb, s["way"], k)
+        if on["ways"] and s.get("ways") and not replay:
+            self._ways(im, tb, s["ways"], k)
+        if on["direction"] and s["way"] and s["way"]["end"] and s.get("line", 1) > 0:
+            self._direction(im, tb, s["way"], k, s.get("line", 1))
         near = [e for e in events if -.2 < t - e["t"] < 12]
         last = max((e for e in near if e.get("path") and t >= e["t"]), key=lambda e: (e["t"], e["kind"] == "GOAL"), default=None)
         if on["way"] and last:
@@ -81,8 +89,8 @@ class Overlay:
             self._way(im, tb, last, k, a, t if replay else None)
         if on["trail"] and not (replay and last and on["way"]):
             self._trail(im, tb, trail, t, k)
-        if on["speed"] and s["ball"] and (s["speed"] or 0) > 2.2:
-            self._speed(im, tb, s, k)
+        if on["speed"]:
+            self._speed(im, tb, s, k, hits, t, replay)
         if on["table"]:
             self._table(im, tb, s, k)
         if replay:
@@ -178,8 +186,52 @@ class Overlay:
             cv2.line(o, *(tuple((q * 8).round().astype(int).tolist()) for q in P), c, max(1, round(2 * k)), cv2.LINE_AA, 3)
         part[:] = o if a >= 1 else cv2.addWeighted(o, a, part, 1 - a, 0)
 
-    def _direction(self, im, tb, w, k):
+    def _ways(self, im, tb, g, k):
+        """Three strips on the field between the 5-rods, on the side of the ball: wall, lane and further in. The fuller, the more
+        likely this way is open when a pass gets there; green from 75 %."""
+        a, v = g.get("show", 1), g["soon"]
+        if not v or a <= 0:
+            return
+        e, y0 = facing(g["rod"]), tb.rods[g["rod"]].y
+        strip = lambda u, f: [(e * g["side"] * (u + d), y0 - e * f_, 0.0) for d, f_ in ((-.0155, .035), (.0155, .035), (.0155, f), (-.0155, f))]
+        full = [tb.cam.project(np.array(strip(u, .148))) for u in WAYS_AT]
+        uv = np.concatenate(full)
+        lo, hi = np.maximum(uv.min(0) - 3 * k, 0).astype(int), np.minimum(uv.max(0) + 3 * k + 1, im.shape[1::-1]).astype(int)
+        part = im[lo[1]:hi[1], lo[0]:hi[0]]
+        if not part.size:
+            return
+        o = part.copy()
+        fill = lambda P, c: cv2.fillPoly(o, [((P - lo) * 8).round().astype(np.int32)], c, cv2.LINE_AA, 3)
+        for P in full:
+            fill(P, (0, 0, 0))
+        cv2.addWeighted(o, SEE[0], part, 1 - SEE[0], 0, o)
+        dark, ends = o.copy(), []
+        for u, p in zip(WAYS_AT, v):
+            f = float(np.clip((p - .72) / .06, 0, 1))
+            c = tuple(int(round(x + f * (y - x))) for x, y in zip(SAND, OPEN))
+            P = tb.cam.project(np.array(strip(u, .035 + .113 * max(p, .03))))
+            fill(P, c)
+            ends.append((P[2:], c))
+        cv2.addWeighted(o, SEE[1], dark, 1 - SEE[1], 0, o)
+        for P, c in ends:                                              # a clear line at the end of the strip: how full it is
+            cv2.line(o, *(tuple(((q - lo) * 8).round().astype(int).tolist()) for q in P), c, max(1, round(2 * k)), cv2.LINE_AA, 3)
+        part[:] = o if a >= 1 else cv2.addWeighted(o, a, part, 1 - a, 0)
+
+    def _direction(self, im, tb, w, k, a=1.0):
         P = tb.cam.project(np.c_[np.array(w["points"], float), np.full(len(w["points"]), tb.prof["ball_diameter"] / 2)])
+        if a < 1:                                            # fading: draw on a copy of this part
+            lo, hi = np.maximum(P.min(0) - 22 * k, 0).astype(int), np.maximum(P.max(0) + 22 * k, 0).astype(int)
+            part = im[lo[1]:hi[1], lo[0]:hi[0]]
+            if not part.size:
+                return
+            o = part.copy()
+            self._dashes(o, P - lo, w, k)
+            cv2.addWeighted(o, a, part, 1 - a, 0, part)
+        else:
+            self._dashes(im, P, w, k)
+
+    @staticmethod
+    def _dashes(im, P, w, k):
         c = (120, 235, 140) if w["end"] == "goal" else (235, 235, 235)
         for a, b in zip(P, P[1:]):                           # dashes
             n = max(1, int(np.hypot(*(b - a)) / (18 * k)))
@@ -243,14 +295,21 @@ class Overlay:
             cv2.circle(o, tuple(int(v) for v in q[-1]), round(7 * k * 8), TEAM[e["team"]], -1, cv2.LINE_AA, 3)
         cv2.addWeighted(o, alpha, part, 1 - alpha, 0, part)
 
-    def _speed(self, im, tb, s, k):
-        p, v = tb.px(*s["ball"], tb.prof["ball_diameter"] / 2), s["speed"] * 3.6
+    def _speed(self, im, tb, s, k, hits, t, replay):
+        """After a shot or a pass its speed, for a second. The ball itself is measured so fast only in one or two pictures, which
+        nobody can read. Without a hit: what is measured now."""
+        at = lambda e: e["t"] if replay else max(e["t"], e_known(e))
+        e = max((e for e in hits if (e.get("speed_kmh") or 0) >= FAST and 0 <= t - at(e) < SHOW["speed"]), key=lambda e: e["t"], default=None)
+        b, v = s["ball"] or s["last"], e["speed_kmh"] if e else (s["speed"] or 0) * 3.6 if s["ball"] else 0
+        if not b or v < FAST:
+            return
+        a, p = fade(t - at(e), SHOW["speed"], .06, .3) if e else 1, tb.px(*b, tb.prof["ball_diameter"] / 2)
         n, u = width("%.0f" % v, int(24 * k)), width("km/h", int(15 * k), False)
         w = n + u + 26 * k
         x = p[0] + 30 * k if p[0] + 30 * k + w < im.shape[1] else p[0] - 30 * k - w
-        panel(im, x, p[1] - 17 * k, w, 34 * k, DARK, r=17 * k, see=.8)
-        put(im, "%.0f" % v, x + 12 * k, p[1], 24 * k)
-        put(im, "km/h", x + 17 * k + n, p[1] + 2 * k, 15 * k, SOFT, False)
+        panel(im, x, p[1] - 17 * k, w, 34 * k, DARK, a, r=17 * k, see=.8)
+        put(im, "%.0f" % v, x + 12 * k, p[1], 24 * k, alpha=a)
+        put(im, "km/h", x + 17 * k + n, p[1] + 2 * k, 15 * k, SOFT, False, alpha=a)
 
     # ------------------------------------------------------------ around the table
     def _score(self, im, s, k, extra):
@@ -400,18 +459,35 @@ class Overlay:
             paste(im, _logo[n], im.shape[1] - 24 * k - n, im.shape[0] - 22 * k - n, .9)
 
     # ------------------------------------------------------------ whole cards, for breaks
-    def _frame(self, im, title, k, w=1120, h=640):
+    def _whole(self, im, k, key, title, w, h, paint):
+        """A card in the middle of the picture. It is painted once, and again only when something on it changes"""
         cv2.convertScaleAbs(im, im, .45, 0)
-        x, y = (im.shape[1] - w * k) / 2, (im.shape[0] - h * k) / 2
-        panel(im, x, y, w * k, h * k, DARK, r=18 * k, see=.94)
-        put(im, title, x + w * k / 2, y + 48 * k, 34 * k, INK, align="centre")
-        return x, y
+        W, H, r = int(w * k), int(h * k), int(18 * k)
+        key = (key, title, W, H, tuple(self.names.items()))
+        if self._kept is None or self._kept[0] != key:
+            c = np.full((H, W, 3), DARK, np.uint8)
+            put(c, title, W / 2, 48 * k, 34 * k, INK, align="centre")
+            paint(c)
+            self._kept = key, c, _mask(W, H, r)
+        _, c, m = self._kept
+        x, y = (im.shape[1] - W) // 2, (im.shape[0] - H) // 2
+        a, b = max(-x, 0), max(-y, 0)                        # a small or upright picture: what does not fit is cut off
+        part = im[y + b:y + H - b, x + a:x + W - a]
+        c, m = c[b:b + part.shape[0], a:a + part.shape[1]], m[b:b + part.shape[0], a:a + part.shape[1]]
+        o = cv2.addWeighted(c, .94, part, .06, 0)
+        for i in (slice(0, r), slice(-r, None)):             # the round corners
+            for j in (slice(0, r), slice(-r, None)):
+                q = m[i, j][..., None] / 255.0
+                o[i, j] = o[i, j] * q + part[i, j] * (1 - q)
+        part[:] = o
 
     def _stats(self, im, card, k, sides=("red", "blue")):
         """card: dict(title, rows=[(name, red, blue, text of red, text of blue), ...]). sides: each team is shown where it stands"""
         rows = card["rows"][:9]
         w, h = 1120, 150 + 58 * len(rows)
-        x, y = self._frame(im, card["title"], k, w, h)
+        self._whole(im, k, (tuple(map(tuple, rows)), sides), card["title"], w, h, lambda c: self._stats_on(c, rows, k, sides, w))
+
+    def _stats_on(self, im, rows, k, sides, w, x=0, y=0):
         for c, xx, al in ((sides[0], x + 40 * k, "left"), (sides[1], x + (w - 40) * k, "right")):
             put(im, self.names.get(c) or c.capitalize(), xx, y + 98 * k, 26 * k, LIGHT[c], align=al)
         m, L = x + w * k / 2, 240 * k
@@ -427,10 +503,12 @@ class Overlay:
 
     def _goals(self, im, card, k, sides=("red", "blue")):
         """Where the goals of both teams went in. card: dict(title, goals=[events]). sides: each team is shown where it stands"""
-        w, h = 1120, 470
-        x, y = self._frame(im, card["title"], k, w, h)
+        G = card["goals"]
+        self._whole(im, k, (tuple((e.get("t"), e["team"], e.get("section"), e.get("entry_cm")) for e in G), sides), card["title"], 1120, 470, lambda c: self._goals_on(c, G, k, sides))
+
+    def _goals_on(self, im, goals, k, sides, x=0, y=0):
         for j, c in enumerate(sides):
-            G = [e for e in card["goals"] if e["team"] == c]
+            G = [e for e in goals if e["team"] == c]
             x0, gw, gh, y0 = x + (50 + j * 540) * k, 480 * k, 170 * k, y + 170 * k
             put(im, "%s: %d" % (self.names.get(c) or c.capitalize(), len(G)), x0, y + 122 * k, 28 * k, LIGHT[c])
             for i in range(5):

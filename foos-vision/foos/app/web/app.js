@@ -218,6 +218,13 @@ function goalGraph(g) {
   const side = (q, i) => {const far = q * 1.5 * (W + 5), mid = q * (W / 2 + 3); return box(C + (up ? far : mid) - W / 2, front, up ? mid - far : far - mid, D[i], WAY[5 + i])}      // q: the side it comes from
   return `<svg class="goal" viewBox="0 0 ${2 * C} ${2 * H + gap + no}" role="img" aria-label="How likely each spot of the goal is open">${g.soon.map((v, i) => {const x = C + right * (i - 2) * (W + 5); return box(x - W / 2, foot, 0, v, SPOT[i]) + `<text x="${x}" y="${up ? no - 8 : foot + no - 6}" class="n">${SPOT[i]}</text>`}).join('')}${D ? side(right, 0) + side(-right, 1) : ''}</svg>`
 }
+// The 5-rods from above: the side wall, and the three ways past the outer man. Fuller = more likely open when a pass gets there
+const WAYS = ['wall', 'lane', 'inside'], WAY_AT = [306, 234, 160]      // mm from the middle of the table
+function wayGraph(g) {
+  const left = (g.rod === 3 ? 1 : -1) * g.side > 0, up = g.rod === 4, x = v => left ? 20 + (348 - v) * 1.55 : 410 - (348 - v) * 1.55, H = 116, y0 = up ? H + 24 : 24, e = up ? -1 : 1
+  return `<svg class="goal" viewBox="0 0 430 ${H + 48}" role="img" aria-label="How likely each way is open"><rect x="${left ? 12 : 410}" y="18" width="8" height="${H + 12}" rx="3" class="t"/>${g.soon.map((v, i) => {const c = x(WAY_AT[i]), h = Math.max(v, .03) * H
+    return `<rect x="${c - 26}" y="24" width="52" height="${H}" class="t"/><rect x="${c - 26}" y="${up ? y0 - h : y0}" width="52" height="${h}" class="${v >= .75 ? 'g' : 's'}"/><text x="${c}" y="${24 + H / 2 + 6}" class="p" style="font-size:19px">${five(v)}%</text><text x="${c}" y="${up ? 14 : H + 42}" class="n">${WAYS[i]}</text>`}).join('')}</svg>`
+}
 const heat = f => `background:color-mix(in oklab,var(--g) ${Math.round(100 * Math.min(1, f))}%,var(--track));color:${f > .5 ? '#fff' : 'inherit'}`
 
 function rodCard(n, i, m, L) {                                // everything about one rod
@@ -243,10 +250,11 @@ function rodCard(n, i, m, L) {                                // everything abou
   ${ty.length ? `<p style="margin-top:12px"><b>Hits</b> <span class="soft">goals/shots: ${ty.join(', ')}</span></p>` : ''}${st.length ? `<p><b>Styles</b> <span class="soft">${st.join(', ')}</span></p>` : ''}${lanes.length ? `<p><b>Passes</b> <span class="soft">arrived/tried: ${lanes.join(', ')}${to.length ? '; to ' + to.join(', ') : ''}</span></p>` : ''}`
 }
 // Both teams side by side, each on the side where its players stand in the picture
+const inPlay = t => t?.seconds ? `<p class="soft num" title="${esc(Object.entries(t.why || {}).map(([k, [n, s]]) => `${PAUSE[k]}: ${n}x, ${clock(s)}`).join('\n'))}">In play ${clock(t.in_play)} of ${clock(t.seconds)} (${Math.round(100 * t.in_play / t.seconds)}%). Pauses are not counted here.${t.seen == null ? '' : ` The ball was seen in ${Math.round(t.seen)}% of the pictures in play.`}</p>` : ''
 const compare = (c, o) => (c || []).map(([n, a, b, ta, tb]) => {const t = Math.max(a || 0, b || 0, 1e-9), v = {red: [a, ta], blue: [b, tb]}, bar = c => `<u><s class="${c}" style="width:${100 * (v[c][0] || 0) / t}%"></s></u>`; return `<div class="cmp"><b>${esc(v[o[0]][1])}</b><span>${n}</span><b>${esc(v[o[1]][1])}</b><i>${bar(o[0])}${bar(o[1])}</i></div>`}).join('')
 const teamsBox = n => {
   const o = n.sides || S.sides || ['red', 'blue']
-  return `<div class="row" style="justify-content:space-between;margin-bottom:10px">${o.map(c => `<h3 class="team-${c}">${team(c)}</h3>`).join('')}</div>${compare(n.compare, o)}${(n.games || []).length ? `<p class="soft">Games, ${o.map(team).join(' - ')}: ${n.games.map(g => g.score ? `${g.score[o[0]] ?? '?'}-${g.score[o[1]] ?? '?'}` : 'running').join(', ')}</p>` : ''}`
+  return `<div class="row" style="justify-content:space-between;margin-bottom:10px">${o.map(c => `<h3 class="team-${c}">${team(c)}</h3>`).join('')}</div>${compare(n.compare, o)}${(n.games || []).length ? `<p class="soft">Games, ${o.map(team).join(' - ')}: ${n.games.map(g => g.score ? `${g.score[o[0]] ?? '?'}-${g.score[o[1]] ?? '?'}` : 'running').join(', ')}</p>` : ''}${inPlay(n.time)}`
 }
 const rodsTable = (n, now) => `<div class="scroll"><table><thead><tr><th>Rod</th><th>Ball</th><th>Goals</th><th>Shots</th><th>Passes</th><th>Stopped</th><th>Lost</th><th>Top</th></tr></thead><tbody>${[...(n.rods || [])].sort((a, b) => (a.team === 'blue') - (b.team === 'blue')).map(r => `<tr data-rod="${r.rod}" tabindex="0" class="${r.rod === now ? 'now' : ''}"><td>${chip(r.team)}${r.name}</td><td>${clock(r.possession_s)}</td><td>${r.goals}</td><td>${r.shots}</td><td>${r.passes ? r.passes_ok + '/' + r.passes : '-'}</td><td>${r.shots_stopped}</td><td>${r.balls_lost}</td><td>${dash(r.top_speed_kmh)}</td></tr>`).join('')}</tbody></table></div><p class="soft" style="margin-top:8px">Top: fastest shot in km/h. Press a row to see everything about that rod.</p>`
 const plus = (v, d = 2) => v == null ? '-' : (v < -.5 * 10 ** -d ? '−' : '+') + Math.abs(v).toFixed(d), unitOf = n => n === 'goalkeeper' || n === '2-rod' ? 'defence' : n
@@ -261,16 +269,20 @@ const earnedBox = n => {                                       // which rod won 
 const goalsBox = n => ['red', 'blue'].map(c => {const g = (n.goals || []).filter(e => e.team === c), k = [1, 2, 3, 4, 5].map(i => g.filter(e => e.section === i).length), m = Math.max(...k, 1); return `<h3 class="team-${c}" style="margin:4px 0 7px">${team(c)}: ${g.length} goal${g.length === 1 ? '' : 's'}</h3>${spots(k, v => v || '', v => heat(v / m * .9))}<p class="soft" style="margin:6px 0 18px">${g.length ? g.map(e => `${clock(e.t)} ${e.rod == null ? '' : ROD[e.rod]}${e.speed_kmh ? ' ' + Math.round(e.speed_kmh) + ' km/h' : ''}`).join(', ') : 'No goals yet'}</p>`}).join('') + '<p class="soft">Near post: the post on the side of the shooting player.</p>'
 const ROD = ['goalkeeper', '2-rod', '3-rod', '5-rod', '5-rod', '3-rod', '2-rod', 'goalkeeper']
 const scoreOf = h => h && h.score != null ? `<b class="big num" style="font-size:20px">${h.score}</b> <small>(${h.low} to ${h.high})</small>` : '<small>too few</small>'
-const peopleBox = P => !P ? '<p class="soft">Working it out ...</p>' : (P.goalies.length + P.shooters.length ? '' : '<p class="soft">Nothing yet. A sheet starts with the first time a 3-rod has the ball.</p>') +
+const three = (names, v, text, show) => `<div class="spots plain" style="grid-template-columns:repeat(${v.length},1fr)">${v.map(q => `<div style="${show(q)}">${text(q)}</div>`).join('')}</div><div class="spots under" style="grid-template-columns:repeat(${v.length},1fr)">${names.map(n => `<div>${n}</div>`).join('')}</div>`
+const peopleBox = P => !P ? '<p class="soft">Working it out ...</p>' : sheets(P) || `<p class="soft">${P.goalies.length + P.shooters.length + (P.passers || []).length ? 'Too little to say anything yet. A sheet needs at least three times with the ball.' : 'Nothing yet. A sheet starts with the first time a 3-rod or a 5-rod has the ball.'}</p>`
+const sheets = P =>
   P.goalies.filter(h => h.open).map(h => `<div class="panel" style="margin-bottom:12px"><h3>Goalie: ${esc(h.name)}</h3><p class="soft">${h.possessions} times the 3-rod had the ball${h.enough ? '' : ', a first guess'}</p><p style="margin:9px 0 5px">How often each spot is open</p>${spots(h.open, q => Math.round(100 * q.share) + '%', q => heat((q.share - .2) / .75))}${h.reads?.length ? `<p style="margin-top:10px"><b>What to look for</b></p>${h.reads.map(r => `<p class="soft">${esc(r.signs)}: ${SPOT[r.spot - 1]} open ${Math.round(100 * r.open)}%</p>`).join('')}` : ''}${h.scores ? `<div class="facts" style="margin-top:10px">${[['cover', 'goal coverage'], ['random', 'hard to read'], ['race', 'race'], ['total', 'total']].map(([k, n]) => `<div>${scoreOf(h.scores[k])}<small>${n}</small></div>`).join('')}</div>` : ''}</div>`).join('') +
-  P.shooters.filter(h => h.spots).map(h => `<div class="panel" style="margin-bottom:12px"><h3>Shooter: ${esc(h.name)}</h3><p class="soft">${h.shots} shots, ${h.goals} goals</p><p style="margin:9px 0 5px">Goals / shots</p>${spots(h.spots, q => q.shots ? `${q.goals}/${q.shots}` : '', q => heat(q.shots ? .15 + .75 * q.goals / q.shots : 0))}<p class="soft" style="margin-top:9px">Shoots after ${h.when.p50} s. Reads the goalie: ${h.reading?.score ?? 'too few shots'}. Quick run-up: ${h.quick?.score ?? 'too few shots'}.</p></div>`).join('')
+  P.shooters.filter(h => h.spots).map(h => `<div class="panel" style="margin-bottom:12px"><h3>Shooter: ${esc(h.name)}</h3><p class="soft">${h.shots} shots, ${h.goals} goals</p><p style="margin:9px 0 5px">Goals / shots</p>${spots(h.spots, q => q.shots ? `${q.goals}/${q.shots}` : '', q => heat(q.shots ? .15 + .75 * q.goals / q.shots : 0))}<p class="soft" style="margin-top:9px">Shoots after ${h.when.p50} s. Reads the goalie: ${h.reading?.score ?? 'too few shots'}. Quick run-up: ${h.quick?.score ?? 'too few shots'}.</p></div>`).join('') +
+  (P.blockers || []).filter(h => h.open).map(h => `<div class="panel" style="margin-bottom:12px"><h3>5-rod defence: ${esc(h.name)}</h3><p class="soft">${h.holds} times the other 5-rod had the ball${h.enough ? '' : ', a first guess'}. Stopped ${h.stopped.stopped} of ${h.stopped.passes} passes (usual ${Math.round(100 * h.stopped.usual)}%).</p><p style="margin:9px 0 5px">How often each way is open</p>${three(h.open.map(q => q.way), h.open, q => Math.round(100 * q.share) + '%', q => heat((q.share - .2) / .75))}<p style="margin:12px 0 5px">Where the outer man stands</p>${three(h.stands.map(q => q.zone), h.stands, q => Math.round(100 * q.share) + '%', q => heat(1.4 * q.share))}${h.reads?.length ? `<p style="margin-top:10px"><b>What to look for</b></p>${h.reads.map(r => `<p class="soft">${esc(r.signs)}: ${WAYS[r.spot - 1]} open ${Math.round(100 * r.open)}%</p>`).join('')}` : ''}${h.scores ? `<div class="facts" style="margin-top:10px">${[['cover', 'coverage'], ['random', 'hard to read'], ['total', 'total']].map(([k, n]) => `<div>${scoreOf(h.scores[k])}<small>${n}</small></div>`).join('')}</div>` : ''}</div>`).join('') +
+  (P.passers || []).filter(h => h.ways).map(h => `<div class="panel" style="margin-bottom:12px"><h3>5-rod offence: ${esc(h.name)}</h3><p class="soft">${h.passes} passes, ${h.shots.shots} shots at goal, ${h.shots.goals} of them went in${h.enough ? '' : '. A first guess'}</p><p style="margin:9px 0 5px">Caught / tried</p>${three(h.ways.map(q => q.way), h.ways, q => q.passes ? `${q.caught}/${q.passes}` : '', q => heat(q.passes ? .15 + .75 * q.caught / q.passes : 0))}<p class="soft" style="margin-top:9px">${h.ends.map(e => `${{caught: 'Caught', '5-rod': 'stopped by the 5-rod', 'lost later': 'past it but not caught'}[e.end]} ${Math.round(100 * e.share)}% (usual ${Math.round(100 * e.usual)}%)`).join(', ')}. Passes after ${h.when.p50} s.</p></div>`).join('')
 const events = L => L.length ? L.map(e => `<div class="ev ${e.kind}"><time>${clock(e.t)}</time><span>${e.team ? chip(e.team) : ''}${esc(e.text)}</span></div>`).join('') : '<p class="soft">Nothing has happened yet.</p>'
 
 PAGES.analytics = el => {
   let m = null, last = 0, seen = ''
-  const TABS = [['now', 'Teams'], ['rods', 'Rods'], ['earned', 'Earned'], ['goals', 'Goals'], ['people', 'Goalies and shooters']]
+  const TABS = [['now', 'Teams'], ['rods', 'Rods'], ['earned', 'Earned'], ['goals', 'Goals'], ['people', 'Players']]
   el.innerHTML = `<div class="two half"><div class="stack">${screen('analytics', 'Only you see this picture. Point at a rod for its numbers, click to keep it.', marks(() => S.lines), o => {if (!o.replay) m = o; if (performance.now() - last > 180) {last = performance.now(); card()}})}
-  <div class="panel" id="goalie"><p class="soft">The goal is shown here as soon as a 3-rod has the ball.</p></div>${switches('analytics')}<div class="panel"><h2>What happened</h2><div id="ev" style="margin-top:6px"></div></div></div>
+  <div class="panel" id="goalie"><p class="soft">The goal is shown here as soon as a 3-rod has the ball, and the ways for a pass when a 5-rod has it.</p></div>${switches('analytics')}<div class="panel"><h2>What happened</h2><div id="ev" style="margin-top:6px"></div></div></div>
   <div class="stack"><div class="panel" id="rod"></div>
   <div class="panel"><div class="row" style="margin-bottom:10px"><label class="row">Count <select id="scope"><option value="game">this game</option><option value="match">this match</option><option value="all">everything since the start</option></select></label></div>
   <div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-t="${k}" aria-selected="${k === tab}">${n}</button>`).join('')}</div><div id="box"></div></div></div></div>`
@@ -278,10 +290,13 @@ PAGES.analytics = el => {
   const card = () => {
     const i = sel.hover ?? sel.pinned ?? m?.pos?.[0], h = rodCard(N, i, m, S.lines)
     if (h !== seen) {$('#rod').innerHTML = h; seen = h}
-    const g = m?.goalie?.soon ? m.goalie : null, b = $('#goalie')      // a ball that only rolls by has no forecast
-    b.classList.toggle('old', !g)                              // the last one stays, so that nothing below it jumps
+    const g = m?.goalie?.soon ? m.goalie : null, w = !g && m?.ways?.soon ? m.ways : null, b = $('#goalie')      // a ball that only rolls by has no forecast
+    b.classList.toggle('old', !g && !w)                              // the last one stays, so that nothing below it jumps
     if (g) {
       b.innerHTML = `<h3>Goalie against the ${S.lines?.[g.rod]?.team || ''} 3-rod</h3>${goalGraph(g)}<p class="soft">How often it was open by the time a ball could get there: ${g.known ? `from ${g.known} time${g.known > 1 ? 's' : ''} against this goalie and ` : ''}from what goalies usually do. Leaning: chipped from the outside back into the centre.</p>`
+    }
+    if (w) {
+      b.innerHTML = `<h3>Ways past the ${S.lines?.[7 - w.rod]?.team || ''} 5-rod</h3>${wayGraph(w)}<p class="soft">How often it was open by the time a pass could get there: ${w.known ? `from ${w.known} time${w.known > 1 ? 's' : ''} against this player and ` : ''}from what players usually do. A way changes in about 0.2 s: use it as a hint.</p>`
     }
   }
   const box = () => {
@@ -289,8 +304,8 @@ PAGES.analytics = el => {
     const h = {now: () => teamsBox(N), rods: () => rodsTable(N, now), earned: () => earnedBox(N), goals: () => goalsBox(N), people: () => peopleBox(people)}[tab]()
     if (box.h !== h) {$('#box').innerHTML = h; box.h = h}
   }
-  const load = async () => {people = await get('people'); box()}
-  const tick = async () => {N = await get('numbers'); box(); card()}
+  const load = async () => {people = await get('people'); el.isConnected && box()}
+  const tick = async () => {N = await get('numbers'); if (el.isConnected) {box(); card()}}
   const t = setInterval(tick, 1000), u = setInterval(() => tab === 'people' && load(), 15000)
   off.push(() => {clearInterval(t); clearInterval(u)})
   tick(); if (tab === 'people') load()
@@ -315,8 +330,8 @@ PAGES.analytics = el => {
 PAGES.practice = async el => {
   let list = '', known = null, K = {}
   el.innerHTML = `<div class="two"><div class="stack"><div id="task"></div>${screen('practice')}</div><div class="stack"><div class="panel" id="live"></div><div class="panel"><h2>To review</h2><div id="last" style="margin-top:8px"></div></div></div></div>`
-  const load = async () => {const G = (await get('games')).filter(g => ['practice', 'shooting', 'clip', 'match'].includes(g.kind)).slice(0, 8); $('#last').innerHTML = G.length ? G.map(g => `<button class="note" data-file="${esc(g.file)}"><time>${when(g.created).split(' ')[1]}</time><span><b>${title(g)}</b><small>${when(g.created).split(' ')[0]}, ${clock(g.seconds)}${result(g) ? ', ' + result(g) : ''}</small></span><span class="soft">Review</span></button>`).join('') : '<p class="soft">Nothing yet. A practice game appears here as soon as it is over.</p>'}
-  const tick = async () => {K = await get('numbers'); $('#live').innerHTML = `<h2>${S.practice?.kind === 'shooting' ? 'Shots so far' : 'So far'}</h2><div style="margin-top:12px">${S.practice?.kind === 'shooting' ? shots(K, S.pos - S.practice.seconds) : teamsBox(K)}</div>`}
+  const load = async () => {const G = (await get('games')).filter(g => ['practice', 'shooting', 'clip', 'match'].includes(g.kind)).slice(0, 8); if (!el.isConnected) return; $('#last').innerHTML = G.length ? G.map(g => `<button class="note" data-file="${esc(g.file)}"><time>${when(g.created).split(' ')[1]}</time><span><b>${title(g)}</b><small>${when(g.created).split(' ')[0]}, ${clock(g.seconds)}${result(g) ? ', ' + result(g) : ''}</small></span><span class="soft">Review</span></button>`).join('') : '<p class="soft">Nothing yet. A practice game appears here as soon as it is over.</p>'}
+  const tick = async () => {K = await get('numbers'); if (!el.isConnected) return; $('#live').innerHTML = `<h2>${S.practice?.kind === 'shooting' ? 'Shots so far' : 'So far'}</h2><div style="margin-top:12px">${S.practice?.kind === 'shooting' ? shots(K, S.pos - S.practice.seconds) : teamsBox(K)}</div>`}
   const shots = (n, from) => ['red', 'blue'].map(c => {const L = (n.shots || []).filter(e => e.team === c && e.t >= from - 1), g = L.filter(e => e.result === 'goal'); if (!L.length) return ''; const s = [1, 2, 3, 4, 5].map(i => [g.filter(e => e.section === i).length, L.filter(e => e.section === i).length]); return `<h3 class="team-${c}">${team(c)}</h3><div class="facts" style="margin:8px 0 12px"><div><b>${L.length}</b><small>shots</small></div><div><b>${g.length}</b><small>goals</small></div><div><b>${pc(100 * g.length / L.length)}</b><small>were goals</small></div><div><b>${dash(Math.round(Math.max(0, ...L.map(e => e.speed_kmh || 0))) || null)}</b><small>km/h at most</small></div></div>${spots(s, v => v[1] ? `${v[0]}/${v[1]}` : '', v => heat(v[1] ? .15 + .75 * v[0] / v[1] : 0))}<br>`}).join('') || '<p class="soft">Shoot. Every shot is counted, with its type, speed and spot.</p>'
   update = () => {
     const p = S.practice, on = S.state === 'running', n = (S.saved || []).length + (S.saving ? .5 : 0)
@@ -344,23 +359,37 @@ const KIND = {match: 'Match', practice: 'Practice match', shooting: 'Shooting pr
 const when = s => (s || '').replace('T', ' ').slice(0, 16), title = g => esc(g.title || (g.names?.red || g.names?.blue ? `${g.names.red || 'Red'} - ${g.names.blue || 'Blue'}` : KIND[g.kind] || g.file))
 const result = g => g.kind === 'shooting' ? `${(g.goals?.red || 0) + (g.goals?.blue || 0)} goals` : (g.games || []).filter(q => q.score).map(q => `${q.score.red ?? '?'}-${q.score.blue ?? '?'}`).join(', ') || (g.goals ? `${g.goals.red}-${g.goals.blue}` : '')
 PAGES.games = async el => {
-  el.innerHTML = `<div class="stack"><div class="row"><h1 class="grow">Saved games</h1><button data-folder>Open the folder</button></div><p class="soft">Every match is kept as one file: the video, the place of the ball and every rod in each picture, all events and statistics.</p><div id="list"></div></div>`
+  el.innerHTML = `<div class="stack"><div class="row"><h1 class="grow">Saved games</h1><button data-folder>Open the folder</button></div><p class="soft">Every match is kept as one file: the video, the place of the ball and every rod in each picture, all events and statistics.</p><div id="again"></div><div id="list"></div></div>`
+  let L = [], shown = ''
+  const part = g => g.pictures ? Math.round(100 * g.measured / g.pictures) : 0, few = g => !g.broken && g.measured < .97 * g.pictures
+  const again = () => {
+    const q = S.again, wait = q?.waiting || [], n = L.filter(few).filter(g => g.file !== q?.file && !wait.includes(g.file)).length, name = f => {const g = L.find(g => g.file === f); return g ? `${title(g)}, ${when(g.created)}` : esc(f || '')}
+    const h = q?.file || wait.length ? `<div class="panel row"><div class="grow"><b>${q.held ? 'Waiting until no camera and no video is running' : `Measuring again: ${name(q.file || wait[0])}`}</b><div class="bar"><i style="width:${Math.round(100 * (q.part || 0))}%"></i></div><small class="soft num">${q.part ? Math.round(100 * q.part) + '%' : q.held ? '' : 'Looking at the video'}${q.left && !q.held ? `, about ${q.left > 90 ? Math.round(q.left / 60) + ' minutes' : q.left + ' seconds'} left` : ''}${wait.length ? `, then ${wait.length} more` : ''}</small></div><button data-measurestop>Stop</button></div>`
+      : `${q?.last?.error ? `<p class="soft">${name(q.last.file)} could not be measured again: ${esc(q.last.error)}</p>` : ''}${n ? `<div class="panel row"><p class="grow soft">${n === 1 ? 'In one game' : `In ${n} games`} pictures were skipped. Measured again they get all of them, and also what FoosEye has learned since.</p><button data-measureall>Measure ${n === 1 ? 'it' : 'them'} again</button></div>` : ''}`
+    if (h !== shown && $('#again')) {$('#again').innerHTML = h; shown = h}
+  }
   const load = async () => {
-    const L = await get('games')
-    $('#list').innerHTML = L.length ? `<div class="scroll"><table><thead><tr><th>Game</th><th>Day</th><th>Result (red-blue)</th><th>Length</th><th>Size</th><th></th></tr></thead><tbody>${L.map(g => g.broken ? `<tr><td>${esc(g.file)}</td><td colspan="4" class="soft">cannot be read</td><td><button data-del="${esc(g.file)}">Delete</button></td></tr>` : `<tr tabindex="0" data-file="${esc(g.file)}"><td><b>${title(g)}</b> <small>${[title(g) === KIND[g.kind] ? '' : KIND[g.kind], g.complete ? '' : 'not finished'].filter(Boolean).join(', ')}</small></td><td>${when(g.created)}</td><td>${result(g)}</td><td>${clock(g.seconds)}</td><td>${Math.round(g.megabytes)} MB</td><td><button data-file="${esc(g.file)}">Open</button> <button data-del="${esc(g.file)}">Delete</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="panel"><h2>No games yet</h2><p class="soft">They appear here by themselves as soon as a match is over.</p></div>'
+    L = await get('games')
+    if (!el.isConnected) return
+    again()
+    $('#list').innerHTML = L.length ? `<div class="scroll"><table><thead><tr><th>Game</th><th>Day</th><th>Result (red-blue)</th><th>Length</th><th title="How many of its pictures were measured">Measured</th><th>Size</th><th></th></tr></thead><tbody>${L.map(g => g.broken ? `<tr><td>${esc(g.file)}</td><td colspan="5" class="soft">cannot be read</td><td><button data-del="${esc(g.file)}">Delete</button></td></tr>` : `<tr tabindex="0" data-file="${esc(g.file)}"><td><b>${title(g)}</b> <small>${[title(g) === KIND[g.kind] ? '' : KIND[g.kind], g.complete ? '' : 'not finished'].filter(Boolean).join(', ')}</small></td><td>${when(g.created)}</td><td>${result(g)}</td><td>${clock(g.seconds)}</td><td class="num">${part(g)}%</td><td>${Math.round(g.megabytes)} MB</td><td><button data-file="${esc(g.file)}">Open</button> <button data-measure="${esc(g.file)}" title="Measure every picture again. Notes, title and names stay.">Measure again</button> <button data-del="${esc(g.file)}">Delete</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="panel"><h2>No games yet</h2><p class="soft">They appear here by themselves as soon as a match is over.</p></div>'
   }
   load()
   let n = null
-  update = () => {const k = (S.saved || []).length + S.saving; if (n != null && n !== k) load(); n = k}
+  update = () => {const k = [(S.saved || []).length + S.saving, S.again?.file, S.again?.last?.file].join(); if (n != null && n !== k) load(); n = k; again()}
   el.onclick = async e => {
     const b = e.target.closest('button,[data-file]'); if (!b) return
     if ('folder' in b.dataset) return ask('folder')
+    if ('measureall' in b.dataset) return ask('measure', {files: L.filter(few).map(g => g.file)})
+    if ('measurestop' in b.dataset) return ask('measure_stop')
+    if (b.dataset.measure) {toast(S.state === 'running' ? 'It is measured as soon as nothing is running' : 'Measuring again'); return ask('measure', {files: [b.dataset.measure]})}
     if (b.dataset.del) {if (b.dataset.sure) {await ask('delete', {file: b.dataset.del}); load()} else {b.dataset.sure = 1; b.textContent = 'Really delete?'; b.className = 'stop'; setTimeout(() => {if (b.isConnected) {delete b.dataset.sure; b.textContent = 'Delete'; b.className = ''}}, 4000)} return}
     if (b.dataset.file) go('review', b.dataset.file)
   }
   el.onkeydown = e => {if (e.key === 'Enter' && e.target.matches('tr')) go('review', e.target.dataset.file)}
 }
 
+const PAUSE = {goal: 'after a goal', waiting: 'the ball is ready, but not played yet', break: 'off the table or stopped', 'no hands': 'nobody at the rods', 'ball away': 'the ball is away'}
 PAGES.review = async (el, file) => {
   el.innerHTML = '<p class="soft">Opening ...</p>'
   update = () => {}
@@ -373,7 +402,7 @@ PAGES.review = async (el, file) => {
   const look = {figures: false}, draw = marks(() => D.lines, look)
   el.innerHTML = `<div class="stack"><div class="row"><button data-back>All games</button><h1 class="grow" id="nm">${title(a)}</h1><button data-ren>Rename</button><span class="soft">${KIND[a.kind]}, ${when(a.created)}${result(a) ? ', ' + result(a) : ''}</span><button data-exp>Take apart</button></div>
   <div class="two half"><div class="stack"><div class="screen"><canvas id="pic" width="${a.width}" height="${a.height}"></canvas></div>
-  <div id="line" role="slider" tabindex="0" aria-label="Time" aria-valuemin="0" aria-valuemax="${Math.round(D.end)}">${(a.games || []).map((g, i, G) => `<span class="game" style="left:${100 * g.t0 / D.end}%;width:${100 * ((G[i + 1]?.t0 ?? D.end) - g.t0) / D.end}%">Game ${g.no}${g.score ? ` ${g.score.red ?? '?'}-${g.score.blue ?? '?'}` : ''}</span>`).join('')}<span class="clip" hidden></span>${D.events.filter(e => e.kind === 'GOAL' || e.kind === 'shot').map(e => `<i class="${e.kind === 'GOAL' ? 'goal' : 'shot'} ${e.team}" style="left:${100 * e.t / D.end}%" title="${esc(clock(e.t) + ' ' + e.text)}"></i>`).join('')}<span class="at"></span></div>
+  <div id="line" role="slider" tabindex="0" aria-label="Time" aria-valuemin="0" aria-valuemax="${Math.round(D.end)}">${(a.games || []).map((g, i, G) => `<span class="game" style="left:${100 * g.t0 / D.end}%;width:${100 * ((G[i + 1]?.t0 ?? D.end) - g.t0) / D.end}%">Game ${g.no}${g.score ? ` ${g.score.red ?? '?'}-${g.score.blue ?? '?'}` : ''}</span>`).join('')}${(D.pauses || []).map(([a, b, w]) => `<span class="pause" style="left:${100 * a / D.end}%;width:${100 * (b - a) / D.end}%" title="Not in play: ${PAUSE[w]}, ${Math.round(b - a)} s"></span>`).join('')}<span class="clip" hidden></span>${D.events.filter(e => e.kind === 'GOAL' || e.kind === 'shot').map(e => `<i class="${e.kind === 'GOAL' ? 'goal' : 'shot'} ${e.team}" style="left:${100 * e.t / D.end}%" title="${esc(clock(e.t) + ' ' + e.text)}"></i>`).join('')}<span class="at"></span></div>
   <div class="row"><button class="icon" data-s="-1" aria-label="One picture back">‹</button><button class="go" data-play style="width:84px">Play</button><button class="icon" data-s="1" aria-label="One picture forward">›</button><select id="rate" aria-label="Speed"><option value=".1">0.1x</option><option value=".25">0.25x</option><option value=".5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select><b class="num" id="time"></b><span class="grow"></span><button data-gr class="on" aria-pressed="true">Graphics</button><button data-fig aria-pressed="false">Figures</button></div>
   <div class="panel" id="rod"></div></div>
   <div class="panel"><div class="tabs" role="tablist">${[['notes', 'Clips'], ['sum', 'What stood out'], ['now', 'Teams'], ['rods', 'Rods'], ['earned', 'Earned'], ['goals', 'Goals']].map(([k, v]) => `<button role="tab" data-t="${k}" aria-selected="${k === mode}">${v}</button>`).join('')}</div><div id="box"></div></div></div></div>
@@ -454,25 +483,29 @@ PAGES.review = async (el, file) => {
 }
 
 // ------------------------------------------------------------ settings
+const EVERY = {after: 'If the computer cannot keep up, pictures are skipped. The saved game is measured again with every picture, as soon as no camera and no video is running.',
+  all: 'A video file is played slower instead. A camera cannot wait: its saved games are measured again afterwards.',
+  skip: 'Up to four pictures are skipped for every one that is measured, and it stays like that.'}
 PAGES.settings = el => {
   const s = A.settings, num = (k, n, t, v, a, b, st) => `<label class="f"><b>${n}</b><input type="number" data-set="${k}" value="${v}" min="${a}" max="${b}" step="${st}">${t ? `<small>${t}</small>` : ''}</label>`
   const pick = (k, n, t, v, L) => `<label class="f"><b>${n}</b><select data-set="${k}">${L.map(([a, b]) => `<option value="${a}" ${String(a) === String(v) ? 'selected' : ''}>${b}</option>`).join('')}</select>${t ? `<small>${t}</small>` : ''}</label>`
   el.innerHTML = `<h1 style="margin-bottom:14px">Settings</h1><div class="set">
   <div class="panel"><h2>Saved games</h2>${sw('save', 'Keep every match', 'As one file with video, positions, events and statistics', s.save)}${pick('quality', 'Video quality', 'Normal is about 0.5 GB for an hour of 720p. Best is made for training later.', s.quality, [[0, 'Small'], [1, 'Normal'], [2, 'Best']])}
+  ${pick('every', 'Skipped pictures', EVERY[s.every], s.every, [['after', 'Measure after the match'], ['all', 'Never skip'], ['skip', 'Leave them out']])}
   <div class="f"><b>Folder</b><button data-folder>Change</button><small>${esc(s.games)}</small></div><p class="soft">${A.encoder ? `Video is written with ${esc(A.encoder)}${/264$/.test(A.encoder) && A.encoder.startsWith('lib') ? ' (processor)' : ' (graphics card)'}.` : '<b>ffmpeg is missing, so nothing can be saved: pip install imageio-ffmpeg</b>'}</p></div>
   <div class="panel"><h2>Picture that goes out</h2>${pick('height', 'Size', '', s.height, [[720, '1280 x 720'], [1080, '1920 x 1080']])}${pick('fps', 'Pictures per second', '', s.fps, [[25, '25'], [30, '30'], [50, '50'], [60, '60']])}${num('delay', 'Delay in seconds', 'Shots and goals are known about one second after they happen. With less delay the graphics come late.', s.delay, 0, 5, .1)}
   ${pick('place', 'Scoreboard', '', s.place, [['left', 'Top left'], ['middle', 'Top middle'], ['right', 'Top right']])}${num('limit', 'Possession clock is full after', 'Seconds', s.limit, 5, 60, 1)}</div>
   <div class="panel"><h2>Replay after a goal</h2>${num('replay.rate', 'Speed', '0.4 = 40% of the real speed', s.replay.rate, .1, 1, .05)}${num('replay.before', 'Starts before the shot', 'Seconds', s.replay.before, .5, 8, .1)}${num('replay.after', 'Ends after it', 'Seconds', s.replay.after, .2, 4, .1)}</div>
   <div class="panel"><h2>Camera and video</h2>${pick('size', 'Picture size', 'Used the next time a camera is opened', s.size, [['', 'As big as possible'], ['1920x1080', '1920 x 1080'], ['1280x720', '1280 x 720']])}${num('exposure', 'Exposure', 'Shorter makes a hard shot sharper. On Windows for example -7 (1/128 s). Empty: the camera decides.', s.exposure ?? '', -13, 10000, 1)}${num('focus', 'Focus', 'Empty: the camera decides', s.focus ?? '', 0, 255, 1)}
-  ${sw('every', 'Measure every picture of a video file', 'Most exact, but on a slow computer the video then plays slower than real', s.every)}
   <div class="f"><b>Table was moved</b><button data-find>Find it again</button><small>Normally noticed by itself</small></div></div>
-  <div class="panel"><h2>Program</h2>${pick('theme', 'Colours', '', s.theme, [['auto', 'Like the computer'], ['light', 'Light'], ['dark', 'Dark']])}<div class="f"><b>End FoosEye</b><button data-quit>End</button><small>A match that is running is saved first</small></div></div></div>`
+  <div class="panel"><h2>Program</h2>${pick('theme', 'Colours', '', s.theme, [['auto', 'Like the computer'], ['light', 'Light'], ['dark', 'Dark']])}<div class="f"><b>End FoosEye</b><button data-quit>End</button><small>A match that is running is saved first</small></div><p class="soft">FoosEye ${esc(A.version)}</p></div></div>`
   update = () => {}
   el.onchange = async e => {
     const k = e.target.dataset.set || e.target.dataset.k; if (!k) return
     let v = e.target.type === 'checkbox' ? e.target.checked : e.target.type === 'number' ? (e.target.value === '' ? null : +e.target.value) : /^-?\d+$/.test(e.target.value) ? +e.target.value : e.target.value
     if (k.startsWith('replay.')) {if (v == null) return; s.replay[k.slice(7)] = v; await ask('settings', {replay: s.replay})} else {if (v == null && !['exposure', 'focus'].includes(k)) return; s[k] = v; await ask('settings', {[k]: v})}
     if (k === 'theme') theme()
+    if (k === 'every') $('small', e.target.closest('label')).textContent = EVERY[v]
   }
   el.onclick = async e => {
     const b = e.target.closest('button'); if (!b) return
